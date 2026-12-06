@@ -13,9 +13,9 @@ _Generated 06 December 2026 by Project Redress (UK jurisdiction). Read-only prof
 - **Phone:** +44 20 7386 0888  (+44 20 7386 0888)
 - **Website:** None
 - **About Us:** None
-- **Category:** point_of_interest, medical_clinic, health, establishment
+- **Category:** medical_clinic, health, point_of_interest, establishment
 - **Place ID:** 
-- **Rating:** 4.4
+- **Rating:** 4.4/5 ⭐⭐⭐⭐
 
 ### Services observed
 - Acupuncture

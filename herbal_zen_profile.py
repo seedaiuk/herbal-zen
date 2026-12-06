@@ -92,7 +92,7 @@ def _fetch_places_details(api_key: str, place_id: str) -> dict[str, Any]:
     url = f"https://places.googleapis.com/v1/places/{place_id}"
     headers = {
         "X-Goog-Api-Key": api_key,
-        "X-Goog-FieldMask": "displayName,formattedAddress,internationalPhoneNumber,types,rating,currentOpeningHours",
+        "X-Goog-FieldMask": "displayName,formattedAddress,internationalPhoneNumber,types,rating,currentOpeningHours,reviews",
     }
     req = urllib.request.Request(url, headers=headers, method="GET")
     try:
@@ -152,6 +152,14 @@ def _map_place_result(result: dict[str, Any]) -> dict[str, Any]:
     name = display_name.get("text") if isinstance(display_name, dict) else display_name
     # New API uses weekdayDescriptions instead of weekdayText.
     weekday_text = opening.get("weekdayDescriptions") or opening.get("weekdayText")
+    # Summarise up to 3 most recent reviews.
+    reviews = result.get("reviews", []) or []
+    review_summary = []
+    for rv in reviews[:3]:
+        text = rv.get("text", "")
+        rating = rv.get("rating", 0)
+        if text:
+            review_summary.append(f"{rating}/5 — {text[:200]}")
     return {
         "name": name,
         "address": result.get("formattedAddress"),
@@ -170,6 +178,7 @@ def _map_place_result(result: dict[str, Any]) -> dict[str, Any]:
             else None
         ),
         "hours": weekday_text,
+        "review_summary": review_summary,
         "live": True,
         "source": "live Places API",
         "collected_on": date.today().isoformat(),
@@ -464,7 +473,13 @@ def render_markdown(gmaps: dict[str, Any], socials: dict[str, Any]) -> str:
     if gmaps.get("google_maps_url"):
         lines.append(f"- **Google Maps URL:** {gmaps.get('google_maps_url')}")
     if gmaps.get("rating") is not None:
-        lines.append(f"- **Rating:** {gmaps.get('rating')}")
+        stars = "⭐" * int(round(gmaps.get("rating")))
+        lines.append(f"- **Rating:** {gmaps.get('rating')}/5 {stars}")
+    if gmaps.get("review_summary"):
+        lines.append("")
+        lines.append("### Recent Google Maps reviews")
+        for rv in gmaps["review_summary"]:
+            lines.append(f"- {rv}")
     lines.append("")
     if gmaps.get("services_observed"):
         lines.append("### Services observed")

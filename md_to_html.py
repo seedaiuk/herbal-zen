@@ -582,7 +582,7 @@ def extract_title(markdown: str) -> str:
     text = re.sub(r"\s*—.*$", "", text).strip()
     # Remove trailing parenthetical like "(Fulham)"
     text = re.sub(r"\s*\([^)]*\)$", "", text).strip()
-    return text + " Report" if "Report" not in text else text
+    return text + " Profile" if "Profile" not in text else text
 
 
 def render_page(markdown: str, title: str, carousel_html: str = "", timestamp: str = "") -> str:
