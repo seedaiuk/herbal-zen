@@ -10,9 +10,9 @@ Read-only: writes files to disk only. Never sends emails, never submits web
 forms, never contacts any organisation. No scraping, no active enumeration,
 no unauthorised access (Computer Misuse Act 1990 ss.1-3).
 
-Live Google Maps lookups call the Google Places API (Place Details) via a
-read-only GET. Enable the "Places API" in Google Cloud Console, then set
-GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID and flip USE_LIVE_API = True.
+Live Google Maps lookups call the Google Places API via read-only GETs.
+Enable the "Places API" in Google Cloud Console, set GOOGLE_MAPS_API_KEY
+in your environment, and flip USE_LIVE_API = True.
 Until then the functions return the hardcoded observed details.
 
 Usage:
@@ -39,54 +39,99 @@ from typing import Any
 # Live Google Maps / Places API wiring
 # ---------------------------------------------------------------------------
 # Flip this to True once you have enabled the Places API in Google Cloud and
-# set GOOGLE_MAPS_API_KEY / GOOGLE_MAPS_PLACE_ID in your environment.
+# set GOOGLE_MAPS_API_KEY in your environment. No Place ID is needed now —
+# the script finds Herbal Zen by name + address automatically.
 USE_LIVE_API = False
 
+_PLACES_TEXTSEARCH_URL = "https://maps.googleapis.com/maps/api/place/textsearch/json"
 _PLACES_DETAILS_URL = "https://maps.googleapis.com/maps/api/place/details/json"
 
-_PLACES_FIELDS = (
+_PLACES_DETAILS_FIELDS = (
     "name,formatted_address,formatted_phone_number,"
     "international_phone_number,website,types,rating,opening_hours,place_id"
 )
 
+_SEARCH_QUERY = "Herbal Zen Acupuncture Chinese Massage 415 North End Road London SW6 1NS"
 
-def _fetch_places_details(api_key: str, place_id: str) -> dict[str, Any]:
-    """
-    Call the Google Places API (legacy Place Details) and return the parsed
-    'result' dict, or a dict with an "_error" key on any network/API error
-    (no exceptions raised).
 
-    This is a read-only GET to Google's Places API; it never contacts the
-    target organisation and never writes anything.
+def _fetch_json(url: str) -> dict[str, Any]:
     """
-    params = {
-        "place_id": place_id,
-        "fields": _PLACES_FIELDS,
-        "key": api_key,
-        "language": "en-GB",
-        "region": "gb",
-    }
-    url = _PLACES_DETAILS_URL + "?" + urllib.parse.urlencode(params)
+    Perform a read-only GET to the given URL and return the parsed JSON,
+    or a dict with an "_error" key on any network/API error.
+    """
     try:
         with urllib.request.urlopen(url, timeout=20) as resp:
             body = resp.read().decode("utf-8")
     except (urllib.error.URLError, OSError) as exc:
         return {"_error": f"network error reaching Google Places API: {exc}"}
-    except Exception as exc:  # noqa: BLE001 — any unexpected issue falls back
+    except Exception as exc:  # noqa: BLE001
         return {"_error": f"unexpected error calling Places API: {exc}"}
 
     try:
-        data = json.loads(body)
+        return json.loads(body)
     except json.JSONDecodeError as exc:
         return {"_error": f"invalid JSON from Places API: {exc}"}
 
+
+def _find_place_id(api_key: str) -> dict[str, Any]:
+    """
+    Use Places API Text Search to find Herbal Zen and return its place_id,
+    or a dict with an "_error" key.
+    """
+    params = {
+        "query": _SEARCH_QUERY,
+        "key": api_key,
+        "language": "en-GB",
+        "region": "gb",
+    }
+    url = _PLACES_TEXTSEARCH_URL + "?" + urllib.parse.urlencode(params)
+    data = _fetch_json(url)
+
+    if "_error" in data:
+        return data
+
     status = data.get("status")
     if status != "OK":
-        error_message = data.get("error_message", "")
         return {
             "_error": (
-                f"Places API status '{status}'"
-                + (f": {error_message}" if error_message else "")
+                f"Places textsearch status '{status}'"
+                + (f": {data.get('error_message', '')}" if data.get("error_message") else "")
+            )
+        }
+
+    results = data.get("results", []) or []
+    if not results:
+        return {"_error": "Places textsearch returned no results for Herbal Zen"}
+
+    # Pick the first result — it should be the Herbal Zen clinic in Fulham.
+    first = results[0]
+    return {"place_id": first.get("place_id"), "name": first.get("name")}
+
+
+def _fetch_place_details(api_key: str, place_id: str) -> dict[str, Any]:
+    """
+    Fetch detailed info for a place_id via the Places API (legacy Place Details).
+    Returns the parsed 'result' dict, or a dict with an "_error" key.
+    """
+    params = {
+        "place_id": place_id,
+        "fields": _PLACES_DETAILS_FIELDS,
+        "key": api_key,
+        "language": "en-GB",
+        "region": "gb",
+    }
+    url = _PLACES_DETAILS_URL + "?" + urllib.parse.urlencode(params)
+    data = _fetch_json(url)
+
+    if "_error" in data:
+        return data
+
+    status = data.get("status")
+    if status != "OK":
+        return {
+            "_error": (
+                f"Places details status '{status}'"
+                + (f": {data.get('error_message', '')}" if data.get("error_message") else "")
             )
         }
 
@@ -100,7 +145,7 @@ def _map_place_result(result: dict[str, Any]) -> dict[str, Any]:
     return {
         "name": result.get("name"),
         "address": result.get("formatted_address"),
-        "postcode": None,  # embedded in formatted_address; not parsed out here
+        "postcode": None,
         "phone": result.get("formatted_phone_number"),
         "international_phone": result.get("international_phone_number"),
         "website": result.get("website"),
@@ -188,29 +233,48 @@ def get_google_maps_details() -> dict[str, Any]:
     """
     Return Google Maps business details for Herbal Zen.
 
-    When GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID are set and
-    USE_LIVE_API is True, this calls the Google Places API (Place Details).
-    Otherwise it returns the hardcoded observed details, flagged as such.
-    Any live-lookup failure (key not enabled, quota exceeded, network error)
-    falls back silently to the hardcoded details and records the error.
+    When GOOGLE_MAPS_API_KEY is set and USE_LIVE_API is True, this calls the
+    Google Places API to find Herbal Zen by name+address (text search) and
+    then fetch its details. No Place ID is needed from you.
+
+    Otherwise returns the hardcoded observed details, flagged as such.
+    Any live-lookup failure falls back silently to the hardcoded details and
+    records the error.
     """
     api_key = os.getenv("GOOGLE_MAPS_API_KEY", "")
-    place_id = os.getenv("GOOGLE_MAPS_PLACE_ID", "")
 
-    if USE_LIVE_API and api_key and place_id:
-        result = _fetch_places_details(api_key, place_id)
-        if "_error" in result:
-            # Fall back to hardcoded, recording the live error for transparency.
+    if USE_LIVE_API and api_key:
+        found = _find_place_id(api_key)
+        if "_error" in found:
             details = dict(GOOGLE_MAPS_DETAILS_HARDCODED)
             details["live"] = False
             details["source"] = (
                 "hardcoded (live Places API failed: "
+                f"{found['_error']}); observed from public listings"
+            )
+            details["live_error"] = found["_error"]
+            return details
+
+        place_id = found.get("place_id")
+        if not place_id:
+            details = dict(GOOGLE_MAPS_DETAILS_HARDCODED)
+            details["live"] = False
+            details["source"] = "hardcoded (live Places API found no place_id); observed from public listings"
+            details["live_error"] = "no place_id returned by text search"
+            return details
+
+        result = _fetch_place_details(api_key, place_id)
+        if "_error" in result:
+            details = dict(GOOGLE_MAPS_DETAILS_HARDCODED)
+            details["live"] = False
+            details["source"] = (
+                "hardcoded (live Places details failed: "
                 f"{result['_error']}); observed from public listings"
             )
             details["live_error"] = result["_error"]
             return details
+
         mapped = _map_place_result(result)
-        # Preserve the services list we already know (Places types don't cover all).
         mapped["services_observed"] = GOOGLE_MAPS_DETAILS_HARDCODED[
             "services_observed"
         ]
@@ -219,16 +283,18 @@ def get_google_maps_details() -> dict[str, Any]:
 
     details = dict(GOOGLE_MAPS_DETAILS_HARDCODED)
     details["live"] = False
-    if USE_LIVE_API and not (api_key and place_id):
+    if USE_LIVE_API and not api_key:
         details["note"] = (
-            "USE_LIVE_API=True but GOOGLE_MAPS_API_KEY / GOOGLE_MAPS_PLACE_ID not set. "
+            "USE_LIVE_API=True but GOOGLE_MAPS_API_KEY not set. "
             "Returned hardcoded observed details. Enable the Places API in "
-            "Google Cloud, set the env vars, and flip USE_LIVE_API to use live data."
+            "Google Cloud, set GOOGLE_MAPS_API_KEY, and flip USE_LIVE_API to "
+            "use live data (no Place ID needed)."
         )
     else:
         details["note"] = (
-            "Returned hardcoded observed details. Set USE_LIVE_API=True and provide "
-            "GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID to call the live Places API."
+            "Returned hardcoded observed details. Set USE_LIVE_API=True and "
+            "provide GOOGLE_MAPS_API_KEY to call the live Places API "
+            "(no Place ID needed)."
         )
     return details
 
@@ -456,8 +522,8 @@ def main() -> None:
     print("\nNext steps (you must do these yourself):")
     print("  1. Review the output file")
     print("  2. For live Google Maps data, enable the Places API in Google Cloud Console,")
-    print("     then set GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID and flip")
-    print("     USE_LIVE_API = True at the top of this script.")
+    print("     then set GOOGLE_MAPS_API_KEY and flip USE_LIVE_API = True at the top")
+    print("     of this script. No Place ID is needed.")
 
 
 if __name__ == "__main__":
