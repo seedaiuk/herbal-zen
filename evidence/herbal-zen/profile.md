@@ -119,9 +119,16 @@ Link only; not fetched beyond the search-result link.
 <details>
 <summary>⭐ Trustpilot (directory)</summary>
 
-Listing searched via Trustpilot directory. No public Trustpilot profile page found for Herbal Zen at the time of collection — if a page exists it would appear at trustpilot.com/review/herbalzen.co.uk or via Trustpilot search.
+Trustpilot listing found for Herbalzen:
 
-**URL:** [trustpilot.com](https://www.trustpilot.com/)
+- **Company:** Herbalzen
+- **Website:** www.herbalzen.co.uk
+- **TrustScore:** 3.7 (displayed as 3.5 out of 5 stars)
+- **Total reviews:** 1
+- **Star rating breakdown:** 5-star: 100%, 4-star: 0%, 3-star: 0%, 2-star: 0%, 1-star: 0%
+- **Recent review:** Tomasz Karasiewicz (GB), posted Feb 20, 2026 — 5 stars — "We will definitely come back – highly recommended acupuncture and massage." Attended the Hackney clinic at 419 Mare Street for several weeks; combined massage with acupuncture for spine and joint pain, muscle tension, and adhesions. Recommended Marie for massage and Dr Wong for acupuncture; called prices reasonable for quality provided.
+
+**URL:** [www.trustpilot.com/review/www.herbalzen.co.uk](https://www.trustpilot.com/review/www.herbalzen.co.uk)
 </details>
 
 ## 📍 Google Maps business details
@@ -232,7 +239,17 @@ Registered at Companies House (UK):
 - **Company status:** Dissolved (21 March 2023)
 - **Nature of business (SIC):** 86900 — Other human health activities
 - **Latest accounts made up to:** 30 November 2022
-- **Source:** Companies House [find-and-update.company-information.service.gov.uk/company/13421282]
+
+### Company officers
+
+| Officer | Role | Date of birth | Appointed | Resigned | Nationality | Country of residence | Occupation |
+|---|---|---|---|---|---|---|---|
+| LAM, Yu Fang | Director | May 1971 | 26 May 2021 | None | British | England | Not stated |
+
+- **Total officers:** 1 (0 resignations)
+- **Company secretary:** None listed
+- **Changes in company management:** None recorded — single director appointed at incorporation, no resignations or changes
+- **Source:** Companies House [find-and-update.company-information.service.gov.uk/company/13421282] and [find-and-update.company-information.service.gov.uk/company/13421282/officers]
 
 ## 🔎 Leads to verify
 

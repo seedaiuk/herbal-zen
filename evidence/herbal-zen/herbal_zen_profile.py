@@ -421,6 +421,50 @@ SOCIALS_HARDCODED: dict[str, dict[str, Any]] = {
         "visible_details": "Link only; not fetched.",
         "source": "link only",
     },
+    "trustpilot": {
+        "url": "https://www.trustpilot.com/review/www.herbalzen.co.uk",
+        "company_name": "Herbalzen",
+        "website": "www.herbalzen.co.uk",
+        "trust_score": "3.7 (displayed as 3.5 out of 5 stars)",
+        "total_reviews": 1,
+        "star_breakdown": "5-star: 100%, 4-star: 0%, 3-star: 0%, 2-star: 0%, 1-star: 0%",
+        "recent_review": (
+            "Tomasz Karasiewicz (GB), posted Feb 20, 2026 — 5 stars — "
+            "'We will definitely come back – highly recommended acupuncture and massage.' "
+            "Attended the Hackney clinic at 419 Mare Street for several weeks; combined "
+            "massage with acupuncture for spine and joint pain, muscle tension, and "
+            "adhesions. Recommended Marie for massage and Dr Wong for acupuncture; "
+            "called prices reasonable for the quality provided."
+        ),
+        "source": "observed (Trustpilot public page)",
+    },
+}
+
+
+COMPANIES_HOUSE_HARDCODED: dict[str, Any] = {
+    "company_name": "HERBAL ZEN LTD",
+    "company_number": "13421282",
+    "incorporation_date": "26 May 2021",
+    "registered_office_address": "419 Mare Street, London, England, E8 1HY",
+    "company_status": "Dissolved (21 March 2023)",
+    "nature_of_business": "86900 — Other human health activities",
+    "latest_accounts_made_up_to": "30 November 2022",
+    "officers": [
+        {
+            "name": "LAM, Yu Fang",
+            "role": "Director",
+            "date_of_birth": "May 1971",
+            "appointed": "26 May 2021",
+            "resigned": "None",
+            "nationality": "British",
+            "country_of_residence": "England",
+            "occupation": "Not stated",
+        },
+    ],
+    "total_officers": "1 (0 resignations)",
+    "company_secretary": "None listed",
+    "management_changes": "None recorded — single director appointed at incorporation, no resignations or changes",
+    "source": "Companies House [find-and-update.company-information.service.gov.uk/company/13421282] and [find-and-update.company-information.service.gov.uk/company/13421282/officers]",
 }
 
 
@@ -502,6 +546,35 @@ def render_markdown(gmaps: dict[str, Any], socials: dict[str, Any]) -> str:
             lines.append(f"- {entry}")
         lines.append("")
 
+    lines.append("## 📋 Companies House — HERBAL ZEN LTD")
+    lines.append("")
+    lines.append("Registered at Companies House (UK):")
+    lines.append("")
+    lines.append(f"- **Company name:** {COMPANIES_HOUSE_HARDCODED['company_name']}")
+    lines.append(f"- **Company number:** {COMPANIES_HOUSE_HARDCODED['company_number']}")
+    lines.append(f"- **Incorporation date:** {COMPANIES_HOUSE_HARDCODED['incorporation_date']}")
+    lines.append(f"- **Registered office address:** {COMPANIES_HOUSE_HARDCODED['registered_office_address']} (same as Hackney Clinic branch)")
+    lines.append(f"- **Company status:** {COMPANIES_HOUSE_HARDCODED['company_status']}")
+    lines.append(f"- **Nature of business (SIC):** {COMPANIES_HOUSE_HARDCODED['nature_of_business']}")
+    lines.append(f"- **Latest accounts made up to:** {COMPANIES_HOUSE_HARDCODED['latest_accounts_made_up_to']}")
+    lines.append("")
+    lines.append("### Company officers")
+    lines.append("")
+    lines.append("| Officer | Role | Date of birth | Appointed | Resigned | Nationality | Country of residence | Occupation |")
+    lines.append("|---|---|---|---|---|---|---|---|")
+    for officer in COMPANIES_HOUSE_HARDCODED["officers"]:
+        lines.append(
+            f"| {officer['name']} | {officer['role']} | {officer['date_of_birth']} | "
+            f"{officer['appointed']} | {officer['resigned']} | {officer['nationality']} | "
+            f"{officer['country_of_residence']} | {officer['occupation']} |"
+        )
+    lines.append("")
+    lines.append(f"- **Total officers:** {COMPANIES_HOUSE_HARDCODED['total_officers']}")
+    lines.append(f"- **Company secretary:** {COMPANIES_HOUSE_HARDCODED['company_secretary']}")
+    lines.append(f"- **Changes in company management:** {COMPANIES_HOUSE_HARDCODED['management_changes']}")
+    lines.append(f"- **Source:** {COMPANIES_HOUSE_HARDCODED['source']}")
+    lines.append("")
+
     lines.append("## Socials & Directory Listings")
     lines.append("")
     for platform, info in socials.items():
@@ -528,6 +601,13 @@ def render_markdown(gmaps: dict[str, Any], socials: dict[str, Any]) -> str:
         if info.get("name") and info.get("name") != socials.get(platform, {}).get("visible_name"):
             lines.append(f"- **Listing name:** {info.get('name')}")
         lines.append(f"- **Source:** {info.get('source')}")
+        if platform == "trustpilot":
+            lines.append(f"- **Company:** {info.get('company_name')}")
+            lines.append(f"- **Website:** {info.get('website')}")
+            lines.append(f"- **TrustScore:** {info.get('trust_score')}")
+            lines.append(f"- **Total reviews:** {info.get('total_reviews')}")
+            lines.append(f"- **Star rating breakdown:** {info.get('star_breakdown')}")
+            lines.append(f"- **Recent review:** {info.get('recent_review')}")
         lines.append("")
 
     lines.append("## Meta")
