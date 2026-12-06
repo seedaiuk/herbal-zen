@@ -323,6 +323,9 @@ details {
     overflow: hidden;
 }
 summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
     padding: 0.6em 1em;
     background: #eef2f7;
     font-weight: 600;
