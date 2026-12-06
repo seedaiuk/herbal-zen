@@ -239,18 +239,47 @@ GOOGLE_MAPS_DETAILS_HARDCODED: dict[str, Any] = {
 }
 
 
+def _load_dotenv() -> None:
+    """
+    Load GOOGLE_PLACES_API_KEY from a .env file in the project root if not
+    already set in the environment. This lets you store your key once in
+    C:/Users/vivobook/Projects/redress/.env and never have to set it again.
+    """
+    if os.getenv("GOOGLE_PLACES_API_KEY"):
+        return
+    script_dir = Path(__file__).resolve().parent
+    project_root = script_dir.parent
+    env_file = project_root / ".env"
+    if not env_file.exists():
+        return
+    try:
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key == "GOOGLE_PLACES_API_KEY" and value:
+                os.environ["GOOGLE_PLACES_API_KEY"] = value
+    except OSError:
+        pass
+
+
 def get_google_maps_details() -> dict[str, Any]:
     """
     Return Google Maps business details for Herbal Zen.
 
-    When GOOGLE_PLACES_API_KEY is set and USE_LIVE_API is True, this calls the
-    Google Places API to find Herbal Zen by name+address (text search) and
-    then fetch its details. No Place ID is needed from you.
+    When GOOGLE_PLACES_API_KEY is set (via environment or .env file) and
+    USE_LIVE_API is True, this calls the Google Places API to find Herbal
+    Zen by name+address (text search) and then fetch its details. No Place
+    ID is needed from you.
 
     Otherwise returns the hardcoded observed details, flagged as such.
     Any live-lookup failure falls back silently to the hardcoded details and
     records the error.
     """
+    _load_dotenv()
     api_key = os.getenv("GOOGLE_PLACES_API_KEY", "")
 
     if USE_LIVE_API and api_key:
