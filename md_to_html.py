@@ -239,7 +239,7 @@ const dots = document.querySelectorAll('.carousel-dot');
 
 function showSlide(idx) {{
     currentSlide = (idx + totalSlides) % totalSlides;
-    track.style.transform = `translateX(-{{currentSlide * 100}}%)`;
+    track.style.transform = `translateX(-${{currentSlide * 100}}%)`;
     dots.forEach((dot, i) => {{
         dot.classList.toggle('active', i === currentSlide);
     }});
@@ -408,6 +408,7 @@ footer {
 }
 .carousel-track {
     display: flex;
+    width: 100%;
     transition: transform 0.5s ease;
     height: 300px;
 }
@@ -451,8 +452,9 @@ footer {
 .carousel-dots {
     display: flex;
     justify-content: center;
-    gap: 6px;
-    margin-top: 8px;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 20px;
 }
 .carousel-dot {
     width: 10px;
