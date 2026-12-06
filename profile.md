@@ -1,4 +1,4 @@
-# ![Herbal Zen logo](media/Herbal-Zen-02-01.png) Herbal Zen (Fulham) — OSINT Profile
+# ![Herbal Zen logo](media/Herbal-Zen-02-01.png) Herbal Zen (Fulham) — Profile
 
 ## 🎯 Target identification
 
