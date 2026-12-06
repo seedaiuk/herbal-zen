@@ -48,10 +48,20 @@ def md_to_html(markdown: str) -> str:
             paragraph_buffer = []
 
     def inline(text: str) -> str:
+        # Protect collapsible tags so they pass through escaping untouched.
+        text = text.replace("<details>", "\x00DETAILS\x00")
+        text = text.replace("</details>", "\x00/DETAILS\x00")
+        text = text.replace("<summary>", "\x00SUMMARY\x00")
+        text = text.replace("</summary>", "\x00/SUMMARY\x00")
         # Escape first so any literal HTML in the markdown is safe and won't
         # be rendered as tags. Markdown syntax chars (*, [, ], !, etc.) are
         # unaffected by html.escape, so conversions below still work.
         text = html.escape(text, quote=False)
+        # Restore protected tags.
+        text = text.replace("\x00DETAILS\x00", "<details>")
+        text = text.replace("\x00/DETAILS\x00", "</details>")
+        text = text.replace("\x00SUMMARY\x00", "<summary>")
+        text = text.replace("\x00/SUMMARY\x00", "</summary>")
         # Images: ![alt](url)
         text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', text)
         # Bold: **text** or __text__
@@ -263,6 +273,51 @@ h1, h2, h3, h4, h5, h6 {
 h1 {
     border-bottom: 2px solid #1a3c5a;
     padding-bottom: 0.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+}
+h1 img {
+    width: 32px;
+    height: 32px;
+    border: none;
+    margin: 0;
+}
+
+/* Collapsible details (OSINT findings accordion) */
+details {
+    margin: 1.2em 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+}
+summary {
+    padding: 0.75em 1em;
+    background: #eef2f7;
+    font-weight: 600;
+    color: #1a3c5a;
+    cursor: pointer;
+    outline: none;
+    list-style: none;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary::before {
+    content: "▶ ";
+    font-size: 0.8em;
+}
+details[open] summary::before {
+    content: "▼ ";
+}
+details[open] {
+    background: #fafbfc;
+}
+details summary:hover {
+    background: #e4e9f0;
+}
+details > * {
+    padding: 0 1em 1em 1em;
 }
 a {
     color: #0066cc;
@@ -427,6 +482,10 @@ from public pages. No scraping, no login, no unauthorised access. Review before 
 
 def render_page(markdown: str, title: str, carousel_html: str = "") -> str:
     body = md_to_html(markdown)
+    # Insert carousel at the CAROUSEL marker if present; otherwise append at end.
+    if "<!-- CAROUSEL -->" in body:
+        body = body.replace("<!-- CAROUSEL -->", carousel_html)
+        carousel_html = ""
     return WRAPPER.format(title=title, css=CSS, body=body, carousel=carousel_html)
 
 

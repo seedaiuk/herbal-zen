@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Herbal Zen (Fulham) — OSINT Profile</title>
+<title>![Herbal Zen logo](media/Herbal-Zen-02-01.png) Herbal Zen (Fulham) — OSINT Profile</title>
 <style>
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -23,6 +23,51 @@ h1, h2, h3, h4, h5, h6 {
 h1 {
     border-bottom: 2px solid #1a3c5a;
     padding-bottom: 0.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+}
+h1 img {
+    width: 32px;
+    height: 32px;
+    border: none;
+    margin: 0;
+}
+
+/* Collapsible details (OSINT findings accordion) */
+details {
+    margin: 1.2em 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+}
+summary {
+    padding: 0.75em 1em;
+    background: #eef2f7;
+    font-weight: 600;
+    color: #1a3c5a;
+    cursor: pointer;
+    outline: none;
+    list-style: none;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary::before {
+    content: "▶ ";
+    font-size: 0.8em;
+}
+details[open] summary::before {
+    content: "▼ ";
+}
+details[open] {
+    background: #fafbfc;
+}
+details summary:hover {
+    background: #e4e9f0;
+}
+details > * {
+    padding: 0 1em 1em 1em;
 }
 a {
     color: #0066cc;
@@ -166,8 +211,8 @@ footer {
 </style>
 </head>
 <body>
-<h1>Herbal Zen (Fulham) — OSINT Profile</h1>
-<h2>Target identification</h2>
+<h1><img src="media/Herbal-Zen-02-01.png" alt="Herbal Zen logo"> Herbal Zen (Fulham) — OSINT Profile</h1>
+<h2>🎯 Target identification</h2>
 <ul>
 <li><strong>Name:</strong> Herbal Zen (also "Herbal Zen Acupuncture Chinese Massage TCM Clinic")</li>
 <li><strong>Location:</strong> 415 North End Road, London (Fulham), SW6 1NS</li>
@@ -176,7 +221,7 @@ footer {
 <li><strong>Related subdomain:</strong> `new.herbalzen.co.uk` (homepage and About Us)</li>
 <li><strong>Website:</strong> <a href="https://new.herbalzen.co.uk/" target="_blank" rel="noopener noreferrer">https://new.herbalzen.co.uk/</a> (redirects from <a href="https://www.herbalzen.co.uk/)" target="_blank" rel="noopener noreferrer">https://www.herbalzen.co.uk/)</a></li>
 </ul>
-<h2>Business services (scraped from website)</h2>
+<h2>💼 Business services (scraped from website)</h2>
 <p>All content below was fetched passively from <a href="https://new.herbalzen.co.uk/" target="_blank" rel="noopener noreferrer">https://new.herbalzen.co.uk/</a> — no login, no scraping tools, no active enumeration.</p>
 <h3>Business identity</h3>
 <ul>
@@ -211,110 +256,8 @@ footer {
 <p><strong>Autoimmune diseases:</strong> Multiple sclerosis, Systemic lupus erythematosus (SLE), Rheumatoid arthritis, Sjogren's Syndrome, Hashimoto Thyroiditis, Graves' Disease, Crohn's Disease.</p>
 <h3>Clinic statement</h3>
 <p>"RESTORE YOUR HEALTH" — The acupuncture clinic provides a variety of therapies, dietary and nutritional counseling.</p>
-<h3>Website images (downloaded to `media/`)</h3>
-<table>
-<thead><tr>
-<th>Image</th>
-<th>File</th>
-<th>Description</th>
-</tr></thead><tbody>
-<tr>
-<td>---</td>
-<td>---</td>
-<td>---</td>
-</tr>
-<tr>
-<td>Logo</td>
-<td>`media/Herbal-Zen-02-01.png`</td>
-<td>Herbal Zen logo</td>
-</tr>
-<tr>
-<td>Doctor taking pulse</td>
-<td>`media/chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg`</td>
-<td>Chinese medical doctor takes the pulse of a patient</td>
-</tr>
-<tr>
-<td>Herbal medicine wrapping</td>
-<td>`media/doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg`</td>
-<td>Chinese medical doctor wraps traditional herbal medicine</td>
-</tr>
-<tr>
-<td>Acupuncture needle close-up</td>
-<td>`media/close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg`</td>
-<td>Close-up view of woman holding a needle in acupuncture</td>
-</tr>
-<tr>
-<td>Moxibustion therapy</td>
-<td>`media/chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg`</td>
-<td>Chinese traditional medicine moxibustion therapy</td>
-</tr>
-<tr>
-<td>Cupping therapy</td>
-<td>`media/cupping-therapy-on-womens-back-JWRP4S3.jpg`</td>
-<td>Cupping therapy on woman's back</td>
-</tr>
-<tr>
-<td>Pregnancy belly massage</td>
-<td>`media/masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg`</td>
-<td>Masseur doing belly massage to pregnant woman with orchid in hair</td>
-</tr>
-<tr>
-<td>Back massage</td>
-<td>`media/back-massage-PLRXZ8C.jpg`</td>
-<td>Back massage</td>
-</tr>
-<tr>
-<td>Hypnotherapy / psychotherapy</td>
-<td>`media/cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg`</td>
-<td>Psychotherapist writing on clipboard</td>
-</tr>
-<tr>
-<td>Ear candling</td>
-<td>`media/young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg`</td>
-<td>Young woman getting ear candling treatment</td>
-</tr>
-<tr>
-<td>Acupressure and reflexology</td>
-<td>`media/acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg`</td>
-<td>Acupressure and reflexology concept — foot massage</td>
-</tr>
-<tr>
-<td>Gallery image 1</td>
-<td>`media/1.jpg`</td>
-<td>Gallery image</td>
-</tr>
-<tr>
-<td>Gallery image 2</td>
-<td>`media/2.jpg`</td>
-<td>Gallery image</td>
-</tr>
-<tr>
-<td>Gallery image 4</td>
-<td>`media/4.jpg`</td>
-<td>Gallery image</td>
-</tr>
-<tr>
-<td>Gallery image 7</td>
-<td>`media/7.jpg`</td>
-<td>Gallery image</td>
-</tr>
-<tr>
-<td>Gallery image 8</td>
-<td>`media/8.jpg`</td>
-<td>Gallery image</td>
-</tr>
-<tr>
-<td>Gallery image 11</td>
-<td>`media/11.jpg`</td>
-<td>Gallery image</td>
-</tr>
-<tr>
-<td>Decorative flower</td>
-<td>`media/flower-decor.png`</td>
-<td>Decorative flower graphic</td>
-</tr>
-</tbody></table>
-<h2>Socials &amp; directory listings — visible content</h2>
+<p>&lt;!-- CAROUSEL --&gt;</p>
+<h2>📱 Socials &amp; directory listings — visible content</h2>
 <p>All fetched passively; no login, no scraping, no active enumeration.</p>
 <table>
 <thead><tr>
@@ -355,7 +298,7 @@ footer {
 <td>Not fetched beyond the search-result link.</td>
 </tr>
 </tbody></table>
-<h2>Google Maps business details</h2>
+<h2>📍 Google Maps business details</h2>
 <ul>
 <li><strong>Name:</strong> Herbal Zen</li>
 <li><strong>Also known as:</strong> Herbal Zen Acupuncture Chinese Massage, Herbal Zen Acupuncture Chinese Massage TCM Clinic, Herbal zen Fulham (Dr China)</li>
@@ -389,7 +332,7 @@ footer {
 <li>Fresha: Open daily, Monday through Sunday, 10:00 AM – 11:00 PM</li>
 <li>Chamber of Commerce listing shows inconsistent hours (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).</li>
 </ul>
-<h2>OSINT findings (passive, keyless)</h2>
+<p><details> <summary>🔍 OSINT findings (passive, keyless) — click to expand</summary></p>
 <p><strong>Exposure grade: D — score 52/100</strong> [exposure herbalzen.co.uk]</p>
 <table>
 <thead><tr>
@@ -495,7 +438,8 @@ footer {
 <td>[dns herbalzen.co.uk]</td>
 </tr>
 </tbody></table>
-<h2>Tools used</h2>
+<p></details></p>
+<h2>🛠️ Tools used</h2>
 <p>All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json &lt;tool&gt; &lt;target&gt;`:</p>
 <ul>
 <li>`exposure herbalzen.co.uk` — grade D, email/registration/TLS/HTTP-header checks</li>
@@ -505,7 +449,7 @@ footer {
 <li>`dorks herbalzen.co.uk` — builds Google dork search URLs only; sends nothing to the target</li>
 </ul>
 <p><strong>Deliberately not done:</strong> active scanning, subdomain brute-forcing, scraping beyond passive website fetch for this profile, social-media lookups beyond the web-search results already returned, and keyed tools (Shodan, Censys, VirusTotal, AbuseIPDB, HIBP breach).</p>
-<h2>Errors / not checked</h2>
+<h2>⚠️ Errors / not checked</h2>
 <ul>
 <li><strong>whois</strong> — `Whois command returned no output` for `herbalzen.co.uk` [whois herbalzen.co.uk]. Registration details above come from RDAP instead, so nothing is lost.</li>
 <li><strong>GDELT news search</strong> — unavailable; SSL/EOF error reaching `data.gdeltproject.org` [gdelt "herbal zen fulham": service_unavailable]. No news-layer data gathered.</li>
@@ -513,9 +457,9 @@ footer {
 <li><strong>DKIM active probing</strong> — not performed (enumeration; requires `--allow-active`).</li>
 <li><strong>About Us page</strong> — `new.herbalzen.co.uk/about-us/` could not be fetched via WebFetch (auto-mode blocked); content above comes from earlier passive observation.</li>
 </ul>
-<h2>Leads to verify</h2>
+<h2>🔎 Leads to verify</h2>
 <p>1. Open the passive dork URLs for `herbalzen.co.uk` manually if deeper footprinting is wanted (they only build Google search URLs; they send nothing): [dorks herbalzen.co.uk] 2. Inspect subdomain `new.herbalzen.co.uk` directly (About Us page found in search results). 3. Review the Facebook page `facebook.com/herbalzenuk/` and the directory listings (Fresha, Treatwell, All In London, chamberofcommerce.uk, findglocal) for contact details and hours. 4. Consider re-running GDELT news search once the service recovers.</p>
-<h2>Bottom line</h2>
+<h2>📋 Bottom line</h2>
 <p>Herbal Zen is a small Fulham TCM/acupuncture clinic whose domain is ~6.8 years old on One.com with working TLS, but its email authentication is weak — <strong>no SPF and no DMARC</strong>, so `@herbalzen.co.uk` is spoofable, and several basic HTTP security headers are missing. That is the clearest actionable exposure.</p>
 <p><em>Generated as part of the Project Redress evidence folder (UK jurisdiction). All gathering passive and lawful under the Computer Misuse Act 1990 — no unauthorised access, no hack-back.</em></p>
 
