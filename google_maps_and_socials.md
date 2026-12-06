@@ -4,17 +4,18 @@ _Generated 06 December 2026 by Project Redress (UK jurisdiction). Read-only prof
 
 ## Google Maps Business Details
 
-- **Source:** hardcoded (observed from public listings; not live Places API)
-- **Live API:** False
-- **Name:** Herbal Zen
+- **Source:** live Places API
+- **Live API:** True
+- **Name:** Herbal zen Acupuncture Chinese Massage
 - **Also known as:** Herbal Zen Acupuncture Chinese Massage, Herbal Zen Acupuncture Chinese Massage TCM Clinic, Herbal zen Fulham (Dr China)
-- **Address:** 415 North End Road, West Kensington / Fulham Broadway, London, SW6 1NS, United Kingdom
-- **Postcode:** SW6 1NS
-- **Phone:** 020 7386 0888  (+44 20 7386 0888)
-- **Website:** https://www.herbalzen.co.uk/
-- **About Us:** https://new.herbalzen.co.uk/about-us/
-- **Category:** Acupuncture Clinic / Alternative & Complementary Medicines
-- **Place ID:** None
+- **Address:** 415 North End Rd, London SW6 1NS, UK
+- **Postcode:** None
+- **Phone:** +44 20 7386 0888  (+44 20 7386 0888)
+- **Website:** None
+- **About Us:** None
+- **Category:** point_of_interest, medical_clinic, health, establishment
+- **Place ID:** 
+- **Rating:** 4.4
 
 ### Services observed
 - Acupuncture
@@ -31,16 +32,14 @@ _Generated 06 December 2026 by Project Redress (UK jurisdiction). Read-only prof
 - FREE Consultation
 - 21 Day Metabolic Cleanse
 
-### Hours observed (approximate, varies by listing)
-- Note: Hours vary across listings; treat as approximate.
-- Fresha: Open daily, Monday through Sunday, 10:00 AM - 11:00 PM
-- Sunday: 10:00 AM - 10:00 AM (likely data error)
-- Monday: 10:00 AM - 7:00 PM
-- Tuesday: 10:00 AM - 7:00 PM
-- Wednesday: 10:00 AM - 10:00 AM (likely data error)
-- Thursday: 10:00 AM - 10:00 AM (likely data error)
-- Friday: 10:00 AM - 10:00 AM (likely data error)
-- Saturday: 10:00 AM - 10:00 AM (likely data error)
+### Hours (from live Places API)
+- Monday: 10:00 AM – 11:00 PM
+- Tuesday: 10:00 AM – 11:00 PM
+- Wednesday: 10:00 AM – 11:00 PM
+- Thursday: 10:00 AM – 11:00 PM
+- Friday: 10:00 AM – 11:00 PM
+- Saturday: 10:00 AM – 11:00 PM
+- Sunday: 10:00 AM – 11:00 PM
 
 ## Socials & Directory Listings
 

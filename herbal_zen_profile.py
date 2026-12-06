@@ -92,7 +92,7 @@ def _fetch_places_details(api_key: str, place_id: str) -> dict[str, Any]:
     url = f"https://places.googleapis.com/v1/places/{place_id}"
     headers = {
         "X-Goog-Api-Key": api_key,
-        "X-Goog-FieldMask": "displayName,formattedAddress,internationalPhoneNumber,website,types,rating,currentOpeningHours",
+        "X-Goog-FieldMask": "displayName,formattedAddress,internationalPhoneNumber,types,rating,currentOpeningHours",
     }
     req = urllib.request.Request(url, headers=headers, method="GET")
     try:
