@@ -258,7 +258,77 @@ footer {
 <p><strong>Autoimmune diseases:</strong> Multiple sclerosis, Systemic lupus erythematosus (SLE), Rheumatoid arthritis, Sjogren's Syndrome, Hashimoto Thyroiditis, Graves' Disease, Crohn's Disease.</p>
 <h3>Clinic statement</h3>
 <p>"RESTORE YOUR HEALTH" — The acupuncture clinic provides a variety of therapies, dietary and nutritional counseling.</p>
-<p>&lt;!-- CAROUSEL --&gt;</p>
+<p>
+<!-- Image carousel -->
+<section class="carousel-section">
+    <h2>Website Images</h2>
+    <div class="carousel">
+        <div class="carousel-track">
+            <div class="carousel-slide"><img src="media/1.jpg" alt="1.jpg"></div>
+<div class="carousel-slide"><img src="media/11.jpg" alt="11.jpg"></div>
+<div class="carousel-slide"><img src="media/2.jpg" alt="2.jpg"></div>
+<div class="carousel-slide"><img src="media/4.jpg" alt="4.jpg"></div>
+<div class="carousel-slide"><img src="media/7.jpg" alt="7.jpg"></div>
+<div class="carousel-slide"><img src="media/8.jpg" alt="8.jpg"></div>
+<div class="carousel-slide"><img src="media/acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg" alt="acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg"></div>
+<div class="carousel-slide"><img src="media/back-massage-PLRXZ8C.jpg" alt="back-massage-PLRXZ8C.jpg"></div>
+<div class="carousel-slide"><img src="media/chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg" alt="chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg"></div>
+<div class="carousel-slide"><img src="media/chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg" alt="chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg"></div>
+<div class="carousel-slide"><img src="media/close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg" alt="close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg"></div>
+<div class="carousel-slide"><img src="media/cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg" alt="cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg"></div>
+<div class="carousel-slide"><img src="media/cupping-therapy-on-womens-back-JWRP4S3.jpg" alt="cupping-therapy-on-womens-back-JWRP4S3.jpg"></div>
+<div class="carousel-slide"><img src="media/doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg" alt="doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg"></div>
+<div class="carousel-slide"><img src="media/flower-decor.png" alt="flower-decor.png"></div>
+<div class="carousel-slide"><img src="media/Herbal-Zen-02-01.png" alt="Herbal-Zen-02-01.png"></div>
+<div class="carousel-slide"><img src="media/masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg" alt="masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg"></div>
+<div class="carousel-slide"><img src="media/young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg" alt="young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg"></div>
+        </div>
+        <button class="carousel-btn carousel-prev" onclick="prevSlide()">&#10094;</button>
+        <button class="carousel-btn carousel-next" onclick="nextSlide()">&#10095;</button>
+        <div class="carousel-dots"><span class="carousel-dot" onclick="goToSlide(0)" aria-label="Slide 1"></span>
+<span class="carousel-dot" onclick="goToSlide(1)" aria-label="Slide 2"></span>
+<span class="carousel-dot" onclick="goToSlide(2)" aria-label="Slide 3"></span>
+<span class="carousel-dot" onclick="goToSlide(3)" aria-label="Slide 4"></span>
+<span class="carousel-dot" onclick="goToSlide(4)" aria-label="Slide 5"></span>
+<span class="carousel-dot" onclick="goToSlide(5)" aria-label="Slide 6"></span>
+<span class="carousel-dot" onclick="goToSlide(6)" aria-label="Slide 7"></span>
+<span class="carousel-dot" onclick="goToSlide(7)" aria-label="Slide 8"></span>
+<span class="carousel-dot" onclick="goToSlide(8)" aria-label="Slide 9"></span>
+<span class="carousel-dot" onclick="goToSlide(9)" aria-label="Slide 10"></span>
+<span class="carousel-dot" onclick="goToSlide(10)" aria-label="Slide 11"></span>
+<span class="carousel-dot" onclick="goToSlide(11)" aria-label="Slide 12"></span>
+<span class="carousel-dot" onclick="goToSlide(12)" aria-label="Slide 13"></span>
+<span class="carousel-dot" onclick="goToSlide(13)" aria-label="Slide 14"></span>
+<span class="carousel-dot" onclick="goToSlide(14)" aria-label="Slide 15"></span>
+<span class="carousel-dot" onclick="goToSlide(15)" aria-label="Slide 16"></span>
+<span class="carousel-dot" onclick="goToSlide(16)" aria-label="Slide 17"></span>
+<span class="carousel-dot" onclick="goToSlide(17)" aria-label="Slide 18"></span></div>
+    </div>
+    <p class="note">18 images passively downloaded from new.herbalzen.co.uk</p>
+</section>
+
+<script>
+let currentSlide = 0;
+const totalSlides = 18;
+const track = document.querySelector('.carousel-track');
+const dots = document.querySelectorAll('.carousel-dot');
+
+function showSlide(idx) {
+    currentSlide = (idx + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-{currentSlide * 100}%)`;
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+    });
+}
+
+function nextSlide() { showSlide(currentSlide + 1); }
+function prevSlide() { showSlide(currentSlide - 1); }
+function goToSlide(idx) { showSlide(idx); }
+
+// Auto-advance every 5 seconds
+setInterval(() => nextSlide(), 5000);
+</script>
+</p>
 <h2>📱 Socials &amp; directory listings — visible content</h2>
 <p>All fetched passively; no login, no scraping, no active enumeration.</p>
 <table>
@@ -464,76 +534,6 @@ footer {
 <h2>📋 Bottom line</h2>
 <p>Herbal Zen is a small Fulham TCM/acupuncture clinic whose domain is ~6.8 years old on One.com with working TLS, but its email authentication is weak — <strong>no SPF and no DMARC</strong>, so `@herbalzen.co.uk` is spoofable, and several basic HTTP security headers are missing. That is the clearest actionable exposure.</p>
 <p><em>Generated as part of the Project Redress evidence folder (UK jurisdiction). All gathering passive and lawful under the Computer Misuse Act 1990 — no unauthorised access, no hack-back.</em></p>
-
-<!-- Image carousel -->
-<section class="carousel-section">
-    <h2>Website Images</h2>
-    <div class="carousel">
-        <div class="carousel-track">
-            <div class="carousel-slide"><img src="media/1.jpg" alt="1.jpg"></div>
-<div class="carousel-slide"><img src="media/11.jpg" alt="11.jpg"></div>
-<div class="carousel-slide"><img src="media/2.jpg" alt="2.jpg"></div>
-<div class="carousel-slide"><img src="media/4.jpg" alt="4.jpg"></div>
-<div class="carousel-slide"><img src="media/7.jpg" alt="7.jpg"></div>
-<div class="carousel-slide"><img src="media/8.jpg" alt="8.jpg"></div>
-<div class="carousel-slide"><img src="media/acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg" alt="acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg"></div>
-<div class="carousel-slide"><img src="media/back-massage-PLRXZ8C.jpg" alt="back-massage-PLRXZ8C.jpg"></div>
-<div class="carousel-slide"><img src="media/chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg" alt="chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg"></div>
-<div class="carousel-slide"><img src="media/chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg" alt="chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg"></div>
-<div class="carousel-slide"><img src="media/close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg" alt="close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg"></div>
-<div class="carousel-slide"><img src="media/cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg" alt="cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg"></div>
-<div class="carousel-slide"><img src="media/cupping-therapy-on-womens-back-JWRP4S3.jpg" alt="cupping-therapy-on-womens-back-JWRP4S3.jpg"></div>
-<div class="carousel-slide"><img src="media/doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg" alt="doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg"></div>
-<div class="carousel-slide"><img src="media/flower-decor.png" alt="flower-decor.png"></div>
-<div class="carousel-slide"><img src="media/Herbal-Zen-02-01.png" alt="Herbal-Zen-02-01.png"></div>
-<div class="carousel-slide"><img src="media/masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg" alt="masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg"></div>
-<div class="carousel-slide"><img src="media/young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg" alt="young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg"></div>
-        </div>
-        <button class="carousel-btn carousel-prev" onclick="prevSlide()">&#10094;</button>
-        <button class="carousel-btn carousel-next" onclick="nextSlide()">&#10095;</button>
-        <div class="carousel-dots"><span class="carousel-dot" onclick="goToSlide(0)" aria-label="Slide 1"></span>
-<span class="carousel-dot" onclick="goToSlide(1)" aria-label="Slide 2"></span>
-<span class="carousel-dot" onclick="goToSlide(2)" aria-label="Slide 3"></span>
-<span class="carousel-dot" onclick="goToSlide(3)" aria-label="Slide 4"></span>
-<span class="carousel-dot" onclick="goToSlide(4)" aria-label="Slide 5"></span>
-<span class="carousel-dot" onclick="goToSlide(5)" aria-label="Slide 6"></span>
-<span class="carousel-dot" onclick="goToSlide(6)" aria-label="Slide 7"></span>
-<span class="carousel-dot" onclick="goToSlide(7)" aria-label="Slide 8"></span>
-<span class="carousel-dot" onclick="goToSlide(8)" aria-label="Slide 9"></span>
-<span class="carousel-dot" onclick="goToSlide(9)" aria-label="Slide 10"></span>
-<span class="carousel-dot" onclick="goToSlide(10)" aria-label="Slide 11"></span>
-<span class="carousel-dot" onclick="goToSlide(11)" aria-label="Slide 12"></span>
-<span class="carousel-dot" onclick="goToSlide(12)" aria-label="Slide 13"></span>
-<span class="carousel-dot" onclick="goToSlide(13)" aria-label="Slide 14"></span>
-<span class="carousel-dot" onclick="goToSlide(14)" aria-label="Slide 15"></span>
-<span class="carousel-dot" onclick="goToSlide(15)" aria-label="Slide 16"></span>
-<span class="carousel-dot" onclick="goToSlide(16)" aria-label="Slide 17"></span>
-<span class="carousel-dot" onclick="goToSlide(17)" aria-label="Slide 18"></span></div>
-    </div>
-    <p class="note">18 images passively downloaded from new.herbalzen.co.uk</p>
-</section>
-
-<script>
-let currentSlide = 0;
-const totalSlides = 18;
-const track = document.querySelector('.carousel-track');
-const dots = document.querySelectorAll('.carousel-dot');
-
-function showSlide(idx) {
-    currentSlide = (idx + totalSlides) % totalSlides;
-    track.style.transform = `translateX(-{currentSlide * 100}%)`;
-    dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentSlide);
-    });
-}
-
-function nextSlide() { showSlide(currentSlide + 1); }
-function prevSlide() { showSlide(currentSlide - 1); }
-function goToSlide(idx) { showSlide(idx); }
-
-// Auto-advance every 5 seconds
-setInterval(() => nextSlide(), 5000);
-</script>
 
 <footer>
 <p>Generated by Project Redress (UK jurisdiction). All data passively observed

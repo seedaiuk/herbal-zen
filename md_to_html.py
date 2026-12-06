@@ -484,11 +484,13 @@ from public pages. No scraping, no login, no unauthorised access. Review before 
 
 def render_page(markdown: str, title: str, carousel_html: str = "") -> str:
     body = md_to_html(markdown)
-    # Insert carousel at the CAROUSEL marker if present; otherwise append at end.
-    if "<!-- CAROUSEL -->" in body:
-        body = body.replace("<!-- CAROUSEL -->", carousel_html)
-        carousel_html = ""
-    return WRAPPER.format(title=title, css=CSS, body=body, carousel=carousel_html)
+    # The CAROUSEL marker was escaped by html.escape() during conversion, so
+    # look for the escaped form and replace it with the real carousel HTML.
+    if carousel_html:
+        body = body.replace("&lt;!-- CAROUSEL --&gt;", carousel_html)
+    elif "<!-- CAROUSEL -->" in body:
+        body = body.replace("<!-- CAROUSEL -->", "")
+    return WRAPPER.format(title=title, css=CSS, body=body, carousel="")
 
 
 def parse_args() -> argparse.Namespace:
