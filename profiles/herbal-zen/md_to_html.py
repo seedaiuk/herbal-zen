@@ -22,11 +22,15 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 import re
 import sys
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from PIL import Image
 
 
 def _heading_id(text: str) -> str:
@@ -35,6 +39,68 @@ def _heading_id(text: str) -> str:
     clean = re.sub(r"[^\w\s-]", "", text)
     clean = re.sub(r"[-\s]+", "-", clean).strip("-").lower()
     return clean or "section"
+
+
+# ---------------------------------------------------------------------------
+# Social-media logo substitution
+# ---------------------------------------------------------------------------
+# Map an emoji used in the markdown to a social platform. The emoji is replaced
+# by a small logo image (sized to match the surrounding text via CSS) in the
+# generated HTML.
+SOCIAL_LOGOS = {
+    "📘": "facebook",
+}
+
+# Publicly available logo sources (Wikimedia Commons). Add more platforms here
+# as needed; each value is a direct PNG URL.
+LOGO_URLS = {
+    "facebook": (
+        "https://upload.wikimedia.org/wikipedia/commons/"
+        "thumb/0/05/Facebook_Logo_%282019%29.png/120px-Facebook_Logo_%282019%29.png"
+    ),
+}
+
+LOGO_SIZE = 32  # logo files are downscaled to this max side; CSS displays at 1em
+
+# Set by main() before conversion: the directory logos are written to and the
+# URL prefix used in `` src`` (relative to the output HTML file).
+_LOGOS_DIR: Path | None = None
+_LOGO_SRC_PREFIX = "logos"
+
+
+def ensure_social_logo(platform: str, logos_dir: Path) -> str | None:
+    """Return a local path to a social platform's logo PNG.
+
+    If the logo already exists in ``logos_dir`` it is reused. Otherwise it is
+    downloaded from :data:`LOGO_URLS`, downscaled to :data:`LOGO_SIZE`, and
+    saved to ``logos_dir / f"{platform}.png"`` so it ships with the site.
+    Returns None (and the caller keeps the emoji) if the logo cannot be
+    obtained.
+    """
+    if platform not in LOGO_URLS:
+        return None
+    logos_dir.mkdir(parents=True, exist_ok=True)
+    dest = logos_dir / f"{platform}.png"
+    if dest.exists():
+        return dest
+    tmp = dest.with_suffix(".tmp")
+    try:
+        req = urllib.request.Request(
+            LOGO_URLS[platform],
+            headers={"User-Agent": "Mozilla/5.0 (compatible; redress-bot/1.0)"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            tmp.write_bytes(resp.read())
+        with Image.open(tmp) as im:
+            im = im.convert("RGBA")
+            im.thumbnail((LOGO_SIZE, LOGO_SIZE), Image.LANCZOS)
+            im.save(dest, "PNG")
+        tmp.unlink(missing_ok=True)
+        return dest
+    except Exception as exc:  # network down, bad image, etc.
+        print(f"Warning: could not fetch logo for {platform}: {exc}")
+        tmp.unlink(missing_ok=True)
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -103,6 +169,20 @@ def md_to_html(markdown: str) -> str:
             _wrap_url,
             text,
         )
+        # Replace social-media emojis with small logo images sized to match the
+        # surrounding text (like an emoji). Logos are fetched/resized once at
+        # build time via ensure_social_logo(); here we just reference them.
+        if _LOGOS_DIR is not None:
+            for emoji, platform in SOCIAL_LOGOS.items():
+                if emoji in text:
+                    logo_path = ensure_social_logo(platform, _LOGOS_DIR)
+                    if logo_path is not None:
+                        text = text.replace(
+                            emoji,
+                            f'<img src="{_LOGO_SRC_PREFIX}/{platform}.png" '
+                            f'class="social-logo" alt="{platform}" '
+                            f'title="{platform}" loading="lazy">',
+                        )
         return text
 
     i = 0
@@ -133,6 +213,13 @@ def md_to_html(markdown: str) -> str:
         # without content between the tags).
         if stripped == "<details>" or stripped == "</details>":
             flush_paragraph()
+            # A details tag can land directly after a table (e.g. a pricing
+            # panel following a table); close any open table first so the
+            # markup stays well formed.
+            if in_table:
+                out.append("</tbody></table></div>")
+                in_table = False
+                table_header_done = False
             out.append(stripped)
             i += 1
             continue
@@ -149,6 +236,10 @@ def md_to_html(markdown: str) -> str:
         if stripped.startswith("|") and stripped.endswith("|"):
             flush_paragraph()
             cells = [c.strip() for c in stripped.strip("|").split("|")]
+            # Skip markdown table separator rows (e.g. |---|---|---|---|).
+            if cells and all(re.fullmatch(r":?-+:?", c) for c in cells):
+                i += 1
+                continue
             if not in_table:
                 out.append('<div class="table-wrap"><table>')
                 in_table = True
@@ -563,6 +654,17 @@ footer.seedai-footer {
 .carousel-btn:focus-visible {
     outline: 2px solid #0066cc;
 }
+
+	/* Social-media logo used in place of an emoji (sized to match text) */
+	.social-logo {
+	    height: 1em;
+	    width: auto;
+	    vertical-align: middle;
+	    border: none;
+	    margin: 0 0.1em;
+	    display: inline;
+	    box-shadow: none;
+	}
 """
 
 
@@ -711,6 +813,12 @@ def parse_args() -> argparse.Namespace:
         help="Directory containing images for the carousel (defaults to "
              "sibling 'media' folder next to the output file)",
     )
+    parser.add_argument(
+        "--logos-dir",
+        default=None,
+        help="Directory to store fetched social-media logos (defaults to "
+             "sibling 'logos' folder next to the output file)",
+    )
     return parser.parse_args()
 
 
@@ -718,6 +826,15 @@ def main() -> None:
     args = parse_args()
     input_path = Path(args.input)
     output_path = Path(args.output)
+
+    # Directory logos are written to, and the URL prefix used in img src
+    # (relative to the output HTML file).
+    global _LOGOS_DIR, _LOGO_SRC_PREFIX
+    if args.logos_dir:
+        _LOGOS_DIR = Path(args.logos_dir)
+    else:
+        _LOGOS_DIR = output_path.parent / "logos"
+    _LOGO_SRC_PREFIX = os.path.relpath(_LOGOS_DIR, output_path.parent)
 
     markdown = input_path.read_text(encoding="utf-8")
     # Use the first H1 as the page title
@@ -734,6 +851,11 @@ def main() -> None:
         media_dir = output_path.parent / "media"
 
     carousel_html = build_carousel(media_dir)
+
+    # Fetch/resize social logos referenced in the profile so they ship with
+    # the generated HTML.
+    for platform in SOCIAL_LOGOS.values():
+        ensure_social_logo(platform, _LOGOS_DIR)
 
     html_out = render_page(markdown, title, carousel_html, timestamp)
     output_path.parent.mkdir(parents=True, exist_ok=True)
