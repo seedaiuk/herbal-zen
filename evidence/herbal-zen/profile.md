@@ -75,6 +75,10 @@ All fetched passively; no login, no scraping, no active enumeration.
 
 Only the page name "Herbal Zen | London" is visible. No address, phone, hours, description, posts, website, or category — the rest is behind Facebook's login wall.
 
+**Account status:** Old account — no posts since 2022. The business was taken over but the Facebook page name had to remain due to leasing issues.
+
+**Trading-as note:** The operating name "Herbal Zen" may be a trading-as name rather than the registered legal entity. Companies House records show HERBAL ZEN LTD (no. 13421282) dissolved 21 March 2023, while the clinic continues to operate under the "Herbal Zen" name at both the Fulham and Hackney branches. Confirm the current legal trading entity before relying on this name for any formal correspondence.
+
 **URL:** [facebook.com/herbalzenuk/](https://www.facebook.com/herbalzenuk/)
 </details>
 
