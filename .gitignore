@@ -1,0 +1,2 @@
+# Environment variables (never commit real API keys)
+.env

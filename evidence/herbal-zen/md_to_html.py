@@ -1,0 +1,653 @@
+#!/usr/bin/env python3
+"""
+md_to_html.py — Convert a Markdown profile into a standalone HTML page.
+
+Reads profile.md and writes index.html with embedded CSS for a clean,
+readable layout suitable for GitHub Pages hosting from the repository root.
+
+All external links open in a new window. Images from a media directory are
+rendered as a slideshow carousel.
+
+Usage:
+    python scripts/md_to_html.py \
+        --input evidence/herbal-zen/profile.md \
+        --output evidence/herbal-zen/index.html \
+        --media-dir evidence/herbal-zen/media
+
+Read-only: reads the Markdown file and writes HTML to disk. No network
+calls, no emails, no external submissions.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+
+# ---------------------------------------------------------------------------
+# Minimal Markdown → HTML converter (no external dependencies required)
+# ---------------------------------------------------------------------------
+def md_to_html(markdown: str) -> str:
+    """Convert basic Markdown to HTML. Handles headings, lists, bold/italic,
+    links, images, tables, horizontal rules, paragraphs, and line breaks."""
+    lines = markdown.split("\n")
+    out: list[str] = []
+    in_list = False
+    in_table = False
+    table_header_done = False
+    paragraph_buffer: list[str] = []
+
+    def flush_paragraph() -> None:
+        nonlocal paragraph_buffer
+        if paragraph_buffer:
+            text = " ".join(paragraph_buffer)
+            out.append(f"<p>{inline(text)}</p>")
+            paragraph_buffer = []
+
+    def inline(text: str) -> str:
+        # Protect collapsible tags so they pass through escaping untouched.
+        text = text.replace("<details>", "\x00DETAILS\x00")
+        text = text.replace("</details>", "\x00/DETAILS\x00")
+        text = text.replace("<summary>", "\x00SUMMARY\x00")
+        text = text.replace("</summary>", "\x00/SUMMARY\x00")
+        # Escape first so any literal HTML in the markdown is safe and won't
+        # be rendered as tags. Markdown syntax chars (*, [, ], !, etc.) are
+        # unaffected by html.escape, so conversions below still work.
+        text = html.escape(text, quote=False)
+        # Restore protected tags.
+        text = text.replace("\x00DETAILS\x00", "<details>")
+        text = text.replace("\x00/DETAILS\x00", "</details>")
+        text = text.replace("\x00SUMMARY\x00", "<summary>")
+        text = text.replace("\x00/SUMMARY\x00", "</summary>")
+        # Images: ![alt](url)
+        text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', text)
+        # Bold: **text** or __text__
+        text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+        text = re.sub(r"__(.+?)__", r"<strong>\1</strong>", text)
+        # Italic: *text* — do NOT convert inside [...] citation brackets.
+        text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
+        # Links: [text](url) — open in new window
+        text = re.sub(
+            r"\[([^\]]+)\]\(([^)]+)\)",
+            r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>',
+            text,
+        )
+        # Bare URLs not already inside an HTML attribute — open in new window.
+        def _wrap_url(match: "re.Match[str]") -> str:
+            url = match.group(0)
+            return (
+                f'<a href="{html.escape(url, quote=True)}" '
+                f'target="_blank" rel="noopener noreferrer">{url}</a>'
+            )
+
+        text = re.sub(
+            r'(?<!href=")(?<!src=")(https?://[^\s<>"\]]+)',
+            _wrap_url,
+            text,
+        )
+        return text
+
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+
+        # Horizontal rule
+        if re.match(r"^(\*\*\*|---|___)$", stripped):
+            flush_paragraph()
+            out.append("<hr>")
+            i += 1
+            continue
+
+        # Headings
+        m = re.match(r"^(#{1,6})\s+(.+)", stripped)
+        if m:
+            flush_paragraph()
+            level = len(m.group(1))
+            heading_text = inline(m.group(2).strip())
+            out.append(f"<h{level}>{heading_text}</h{level}>")
+            i += 1
+            continue
+
+        # Details/summary blocks — flush paragraph, output as standalone block.
+        # Matches <details>, </details>, and <summary>...</summary> (with or
+        # without content between the tags).
+        if stripped == "<details>" or stripped == "</details>":
+            flush_paragraph()
+            out.append(stripped)
+            i += 1
+            continue
+        m_summary = re.match(r"^<summary>(.+?)</summary>$", stripped)
+        if m_summary:
+            flush_paragraph()
+            out.append(f"<summary>{inline(m_summary.group(1))}</summary>")
+            i += 1
+            continue
+
+        # Table row
+        if stripped.startswith("|") and stripped.endswith("|"):
+            flush_paragraph()
+            cells = [c.strip() for c in stripped.strip("|").split("|")]
+            if not in_table:
+                out.append("<table>")
+                in_table = True
+                table_header_done = False
+            if not table_header_done:
+                out.append("<thead><tr>")
+                for c in cells:
+                    out.append(f"<th>{inline(c)}</th>")
+                out.append("</tr></thead><tbody>")
+                table_header_done = True
+            else:
+                out.append("<tr>")
+                for c in cells:
+                    out.append(f"<td>{inline(c)}</td>")
+                out.append("</tr>")
+            i += 1
+            continue
+
+        # End of table
+        if in_table and not stripped.startswith("|"):
+            out.append("</tbody></table>")
+            in_table = False
+            table_header_done = False
+
+        # List items
+        m = re.match(r"^([*\-])\s+(.+)", stripped)
+        if m:
+            if not in_list:
+                flush_paragraph()
+                out.append("<ul>")
+                in_list = True
+            out.append(f"<li>{inline(m.group(2).strip())}</li>")
+            i += 1
+            continue
+
+        # End of list
+        if in_list and not re.match(r"^([*\-])\s+", stripped):
+            out.append("</ul>")
+            in_list = False
+
+        # Blank line
+        if stripped == "":
+            flush_paragraph()
+            i += 1
+            continue
+
+        # Paragraph text
+        paragraph_buffer.append(stripped)
+        i += 1
+
+    # Flush any remaining open blocks
+    flush_paragraph()
+    if in_list:
+        out.append("</ul>")
+    if in_table:
+        out.append("</tbody></table>")
+
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Image carousel generator
+# ---------------------------------------------------------------------------
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".svg"}
+
+
+def build_carousel(media_dir: Path) -> str:
+    """
+    Build a self-contained CSS/JS image slideshow carousel from the images
+    found in media_dir. Returns an HTML string (empty string if no images).
+    """
+    if not media_dir or not media_dir.is_dir():
+        return ""
+
+    images = sorted(
+        p for p in media_dir.iterdir()
+        if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
+    )
+    if not images:
+        return ""
+
+    slides = "\n".join(
+        f'<div class="carousel-slide"><img src="media/{html.escape(p.name)}" '
+        f'alt="{html.escape(p.name)}"></div>'
+        for p in images
+    )
+
+    dots = "\n".join(
+        f'<span class="carousel-dot" onclick="goToSlide({idx})" '
+        f'aria-label="Slide {idx + 1}"></span>'
+        for idx in range(len(images))
+    )
+
+    return f"""
+<!-- Image carousel -->
+<section class="carousel-section">
+    <h2>Website Images</h2>
+    <div class="carousel">
+        <div class="carousel-track">
+            {slides}
+        </div>
+        <button class="carousel-btn carousel-prev" onclick="prevSlide()">&#10094;</button>
+        <button class="carousel-btn carousel-next" onclick="nextSlide()">&#10095;</button>
+        <div class="carousel-dots">{dots}</div>
+    </div>
+    <p class="note">{len(images)} images passively downloaded from new.herbalzen.co.uk</p>
+</section>
+
+<script>
+let currentSlide = 0;
+const totalSlides = {len(images)};
+const track = document.querySelector('.carousel-track');
+const dots = document.querySelectorAll('.carousel-dot');
+
+function showSlide(idx) {{
+    currentSlide = (idx + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-${{currentSlide * 100}}%)`;
+    dots.forEach((dot, i) => {{
+        dot.classList.toggle('active', i === currentSlide);
+    }});
+}}
+
+function nextSlide() {{ showSlide(currentSlide + 1); }}
+function prevSlide() {{ showSlide(currentSlide - 1); }}
+function goToSlide(idx) {{ showSlide(idx); }}
+
+// Auto-advance every 5 seconds
+setInterval(() => nextSlide(), 5000);
+</script>
+"""
+
+
+# ---------------------------------------------------------------------------
+# HTML page wrapper
+# ---------------------------------------------------------------------------
+CSS = """
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: #fff;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: #1a3c5a;
+    margin-top: 1.5em;
+}
+h1 {
+    border-bottom: 2px solid #1a3c5a;
+    padding-bottom: 0.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+}
+h1 img {
+    width: 32px;
+    height: 32px;
+    border: none;
+    margin: 0;
+}
+
+/* Top-right datetime panel (London timezone) */
+.top-panel {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1em;
+}
+.timestamp-panel {
+    background: #eef2f7;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0.5em 1em;
+    font-size: 0.9em;
+    color: #1a3c5a;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Collapsible details (OSINT findings accordion) */
+details {
+    margin: 0.5em 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+}
+summary {
+    padding: 0.6em 1em;
+    background: #eef2f7;
+    font-weight: 600;
+    color: #1a3c5a;
+    font-size: 1.15em;
+    cursor: pointer;
+    outline: none;
+    list-style: none;
+    margin: 0.5em 0 0.5em 0;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary::before {
+    content: "▶ ";
+    font-size: 0.7em;
+}
+details[open] summary::before {
+    content: "▼ ";
+}
+details[open] {
+    background: #fafbfc;
+}
+details summary:hover {
+    background: #e4e9f0;
+}
+details > * {
+    padding: 0 1em 1em 1em;
+}
+details > p, details > table, details > ul {
+    margin-top: 0.5em;
+}
+/* Align bullet text with paragraph text above in details panels */
+details ul {
+    margin-left: 0;
+    padding-left: 1.2em;
+}
+details ul li {
+    margin-left: 0;
+}
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+a[target="_blank"]::after {
+    content: "↪";
+    font-size: 0.6em;
+    color: #888;
+    margin-left: 0.1em;
+    position: relative;
+    top: -1px;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+    font-size: 0.95em;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 0.6em 0.8em;
+    text-align: left;
+}
+th {
+    background: #f4f4f4;
+    font-weight: 600;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1em auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.meta, .bottom-line {
+    background: #f9f9f9;
+    border-left: 4px solid #1a3c5a;
+    padding: 1em;
+    margin: 1.5em 0;
+    font-size: 0.9em;
+}
+.note {
+    font-size: 0.85em;
+    color: #666;
+    font-style: italic;
+}
+footer.seedai-footer {
+    margin-top: 3em;
+    padding: 1.5em 1em;
+    border-top: 1px solid #ccc;
+    background: #f4f6f8;
+    text-align: center;
+}
+.seedai-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 0.75em;
+    justify-content: center;
+}
+.seedai-icon {
+    font-size: 1.5em;
+}
+.seedai-name {
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1.1em;
+    color: #1a3c5a;
+    text-transform: uppercase;
+}
+.seedai-notice {
+    font-size: 0.85em;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Carousel styles */
+.carousel-section {
+    margin: 2.5em 0;
+    padding: 1.5em;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+.carousel-section h2 {
+    margin-top: 0;
+    font-size: 1.4em;
+}
+.carousel {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    margin: 1em 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.carousel-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.5s ease;
+    height: 300px;
+}
+.carousel-slide {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+.carousel-slide img {
+    max-height: 280px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0;
+    border: none;
+}
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ccc;
+    color: #333;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+.carousel-btn:hover {
+    background: #fff;
+}
+.carousel-prev { left: 8px; }
+.carousel-next { right: 8px; }
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+.carousel-dot.active {
+    background: #0066cc;
+}
+.carousel-dot:focus-visible,
+.carousel-btn:focus-visible {
+    outline: 2px solid #0066cc;
+}
+"""
+
+
+SEEDAI_FOOTER = """
+<footer class="seedai-footer">
+    <div class="seedai-brand">
+        <span class="seedai-icon">🌱</span>
+        <span class="seedai-name">seedAI</span>
+    </div>
+    <div class="seedai-notice">
+        Generated by <strong>Project Redress</strong> (UK jurisdiction).
+        All data passively observed from public pages.
+        No scraping, no login, no unauthorised access.
+        Review before use.
+    </div>
+</footer>
+"""
+
+WRAPPER = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>{css}</style>
+</head>
+<body>
+<div class="top-panel">
+    <div class="timestamp-panel">{timestamp}</div>
+</div>
+{body}
+{carousel}
+{footer}
+</body>
+</html>"""
+
+
+def extract_title(markdown: str) -> str:
+    """Extract a clean page title from the first H1 heading.
+
+    Strips markdown image syntax and trailing section descriptors so the
+    title reads as '<Company> Report'.
+    """
+    m = re.search(r"^#\s+(.+)", markdown, re.MULTILINE)
+    if not m:
+        return "Profile"
+    text = m.group(1).strip()
+    # Remove markdown image syntax: ![alt](url)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)\s*", "", text).strip()
+    # Remove trailing em-dash descriptors like " — OSINT Profile"
+    text = re.sub(r"\s*—.*$", "", text).strip()
+    # Remove trailing parenthetical like "(Fulham)"
+    text = re.sub(r"\s*\([^)]*\)$", "", text).strip()
+    return text + " Profile" if "Profile" not in text else text
+
+
+def render_page(markdown: str, title: str, carousel_html: str = "", timestamp: str = "") -> str:
+    body = md_to_html(markdown)
+    # The CAROUSEL marker was escaped by html.escape() during conversion, so
+    # look for the escaped form and replace it with the real carousel HTML.
+    if carousel_html:
+        body = body.replace("&lt;!-- CAROUSEL --&gt;", carousel_html)
+    elif "<!-- CAROUSEL -->" in body:
+        body = body.replace("<!-- CAROUSEL -->", "")
+    return WRAPPER.format(
+        title=title,
+        css=CSS,
+        body=body,
+        carousel="",
+        timestamp=timestamp,
+        footer=SEEDAI_FOOTER,
+    )
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Convert a Markdown profile into a standalone HTML page"
+    )
+    parser.add_argument("--input", required=True, help="Input Markdown file path")
+    parser.add_argument("--output", required=True, help="Output HTML file path")
+    parser.add_argument(
+        "--media-dir",
+        default=None,
+        help="Directory containing images for the carousel (defaults to "
+             "sibling 'media' folder next to the output file)",
+    )
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    input_path = Path(args.input)
+    output_path = Path(args.output)
+
+    markdown = input_path.read_text(encoding="utf-8")
+    # Use the first H1 as the page title
+    title = extract_title(markdown)
+
+    # London timestamp, no seconds
+    now_london = datetime.now(ZoneInfo("Europe/London"))
+    timestamp = now_london.strftime("%d %b %Y %H:%M GMT")
+
+    # Determine media directory for carousel images
+    if args.media_dir:
+        media_dir = Path(args.media_dir)
+    else:
+        media_dir = output_path.parent / "media"
+
+    carousel_html = build_carousel(media_dir)
+
+    html_out = render_page(markdown, title, carousel_html, timestamp)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(html_out, encoding="utf-8")
+    print(f"HTML written to {output_path}")
+    print(f"Title: {title}")
+    print(f"Timestamp: {timestamp}")
+    if carousel_html:
+        print(f"Carousel includes images from: {media_dir}")
+
+
+if __name__ == "__main__":
+    main()
