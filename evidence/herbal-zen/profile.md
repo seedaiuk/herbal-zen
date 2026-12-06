@@ -167,6 +167,6 @@ All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json 
 
 Herbal Zen is a Traditional Chinese Medicine (TCM) clinic based at 415 North End Road, Fulham Broadway, London SW6 1NS, offering acupuncture, Chinese herbal therapy, moxibustion, cupping therapy, pregnancy massage, medical massage (acupressure), hypnotherapy, ear candle treatment, reflexology, and a FREE consultation. The clinic treats a wide range of conditions including gastrointestinal diseases, arthritis, sciatica, stress, depression, insomnia, diabetes, eczema, infertility, and autoimmune disorders. Operating hours are approximately 9:30 am–6:30 pm Mon–Thu and 11:00 am–5:00 pm Fri–Sun. The clinic maintains a web presence at herbalzen.co.uk and is listed on directory platforms including All In London, Fresha, Treatwell, and chamberofcommerce.uk, with a Facebook page at facebook.com/herbalzenuk/. Contact phone: 020 7386 0888.
 
-**Google Maps rating:** {STARS:4.4} (4.4 out of 5, live Places API lookup)
+**Google Maps rating:** {STARS:4.4} 4.4 out of 5
 
 *Generated as part of the Project Redress evidence folder (UK jurisdiction). All gathering passive and lawful under the Computer Misuse Act 1990 — no unauthorised access, no hack-back.*
