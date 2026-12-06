@@ -10,7 +10,7 @@ Read-only: writes files to disk only. Never sends emails, never submits web
 forms, never contacts any organisation. No scraping, no active enumeration,
 no unauthorised access (Computer Misuse Act 1990 ss.1-3).
 
-Live Google Maps lookups call the Google Places API via read-only GETs.
+Live Places API lookups call the Google Places API via read-only GETs.
 Enable the "Places API" in Google Cloud Console, set GOOGLE_MAPS_API_KEY
 in your environment, and flip USE_LIVE_API = True.
 Until then the functions return the hardcoded observed details.
@@ -36,7 +36,7 @@ from typing import Any
 
 
 # ---------------------------------------------------------------------------
-# Live Google Maps / Places API wiring
+# Places API wiring
 # ---------------------------------------------------------------------------
 # Flip this to True once you have enabled the Places API in Google Cloud and
 # set GOOGLE_MAPS_API_KEY in your environment. No Place ID is needed now —
@@ -224,7 +224,7 @@ GOOGLE_MAPS_DETAILS_HARDCODED: dict[str, Any] = {
     "rating": None,
     "reviews": None,
     "google_maps_url": None,
-    "source": "hardcoded (observed from public listings; not live Google Maps API)",
+    "source": "hardcoded (observed from public listings; not live Places API)",
     "collected_on": "2026-12-06",
 }
 

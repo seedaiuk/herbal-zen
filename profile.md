@@ -81,7 +81,7 @@ All fetched passively; no login, no scraping, no active enumeration.
 - **Website:** https://www.herbalzen.co.uk/
 - **About Us:** https://new.herbalzen.co.uk/about-us/
 - **Category:** Acupuncture Clinic / Alternative & Complementary Medicines
-- **Source:** hardcoded (observed from public listings; not live Google Maps API)
+- **Source:** hardcoded (observed from public listings; not live Places API)
 
 ### Services observed
 
