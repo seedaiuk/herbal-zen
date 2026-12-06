@@ -201,7 +201,7 @@ def build_carousel(media_dir: Path) -> str:
         return ""
 
     slides = "\n".join(
-        f'<div class="carousel-slide"><img src="{html.escape(str(p))}" '
+        f'<div class="carousel-slide"><img src="media/{html.escape(p.name)}" '
         f'alt="{html.escape(p.name)}"></div>'
         for p in images
     )
@@ -296,9 +296,11 @@ summary {
     background: #eef2f7;
     font-weight: 600;
     color: #1a3c5a;
+    font-size: 1.5em;
     cursor: pointer;
     outline: none;
     list-style: none;
+    margin-top: 1.5em;
 }
 summary::-webkit-details-marker {
     display: none;

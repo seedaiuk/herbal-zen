@@ -106,7 +106,7 @@ All fetched passively; no login, no scraping, no active enumeration.
 - Chamber of Commerce listing shows inconsistent hours (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).
 
 <details>
-<summary>🔍 OSINT findings (passive, keyless) — click to expand</summary>
+<summary>🔍 OSINT findings (passive, keyless)</summary>
 
 **Exposure grade: D — score 52/100** [exposure herbalzen.co.uk]
 
