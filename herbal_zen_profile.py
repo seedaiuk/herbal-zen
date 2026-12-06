@@ -161,7 +161,7 @@ def _map_place_result(result: dict[str, Any]) -> dict[str, Any]:
         ),
         "hours": opening.get("weekday_text") if opening.get("weekday_text") else None,
         "live": True,
-        "source": "live Google Places API",
+        "source": "live Places API",
         "collected_on": date.today().isoformat(),
     }
 
@@ -220,7 +220,7 @@ GOOGLE_MAPS_DETAILS_HARDCODED: dict[str, Any] = {
             "saturday": "10:00 AM - 10:00 AM (likely data error)",
         },
     },
-    "place_id": os.getenv("GOOGLE_MAPS_PLACE_ID", "") or "ChIJ-not-set",
+    "place_id": None,
     "rating": None,
     "reviews": None,
     "google_maps_url": None,
