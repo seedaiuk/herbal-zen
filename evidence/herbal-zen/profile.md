@@ -41,10 +41,11 @@ All content below was fetched passively from https://new.herbalzen.co.uk/ — no
 
 | Treatment | Listed Duration & Price | Other Details | Source |
 |---|---|---|---|
-| Acupuncture | 30 mins — £40 | Also offered alongside TCM, moxibustion, and herbal therapy | Treatwell |
-| Therapeutic / Chinese Massage | 1 hr — £65 | Includes deep tissue, back/neck/shoulders, foot, head, and face massage | Treatwell |
-| Cupping Therapy | 20 mins — £25 | Offered as standalone or alongside acupuncture/massage | Treatwell |
-| Acupuncture & Massage | 1 hr 30 mins — £105 | Combined treatment | Treatwell |
+| Acupuncture | 30 mins — £40 | Also offered alongside TCM, moxibustion, and herbal therapy | 💆 [Treatwell](#treatwell-directory) |
+| Therapeutic / Chinese Massage | 1 hr — £65 | Includes deep tissue, back/neck/shoulders, foot, head, and face massage | 💆 [Treatwell](#treatwell-directory) |
+| Cupping Therapy | 20 mins — £25 | Offered as standalone or alongside acupuncture/massage | 💆 [Treatwell](#treatwell-directory) |
+| Acupuncture & Massage | 1 hr 30 mins — £105 | Combined treatment | 💆 [Treatwell](#treatwell-directory) |
+| All other sources | Not listed | Fresha, All In London, chamberofcommerce.uk show no prices on their listings | 🏛️ [All In London](#all-in-london-directory) • 💇 [Fresha](#fresha-directory) • 🏢 [chamberofcommerce.uk](#chamberofcommerceuk-directory) |
 
 ### Conditions treated
 

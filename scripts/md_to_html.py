@@ -29,6 +29,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 
+def _heading_id(text: str) -> str:
+    """Generate a valid HTML id from heading text for anchor links."""
+    # Remove emoji and non-ASCII, convert to lowercase, replace spaces with hyphens
+    clean = re.sub(r"[^\w\s-]", "", text)
+    clean = re.sub(r"[-\s]+", "-", clean).strip("-").lower()
+    return clean or "section"
+
+
 # ---------------------------------------------------------------------------
 # Minimal Markdown → HTML converter (no external dependencies required)
 # ---------------------------------------------------------------------------
@@ -71,12 +79,17 @@ def md_to_html(markdown: str) -> str:
         text = re.sub(r"__(.+?)__", r"<strong>\1</strong>", text)
         # Italic: *text* — do NOT convert inside [...] citation brackets.
         text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
-        # Links: [text](url) — open in new window
-        text = re.sub(
-            r"\[([^\]]+)\]\(([^)]+)\)",
-            r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>',
-            text,
-        )
+        # Links: [text](url) — open in new window, unless internal anchor
+        def _link_repl(match: "re.Match[str]") -> str:
+            url = match.group(2)
+            if url.startswith("#"):
+                return f'<a href="{url}">{match.group(1)}</a>'
+            return (
+                f'<a href="{url}" target="_blank" rel="noopener noreferrer">'
+                f"{match.group(1)}</a>"
+            )
+
+        text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link_repl, text)
         # Bare URLs not already inside an HTML attribute — open in new window.
         def _wrap_url(match: "re.Match[str]") -> str:
             url = match.group(0)
@@ -110,7 +123,8 @@ def md_to_html(markdown: str) -> str:
             flush_paragraph()
             level = len(m.group(1))
             heading_text = inline(m.group(2).strip())
-            out.append(f"<h{level}>{heading_text}</h{level}>")
+            heading_id = _heading_id(m.group(2).strip())
+            out.append(f"<h{level} id=\"{heading_id}\">{heading_text}</h{level}>")
             i += 1
             continue
 
@@ -125,7 +139,9 @@ def md_to_html(markdown: str) -> str:
         m_summary = re.match(r"^<summary>(.+?)</summary>$", stripped)
         if m_summary:
             flush_paragraph()
-            out.append(f"<summary>{inline(m_summary.group(1))}</summary>")
+            summary_text = m_summary.group(1)
+            summary_id = _heading_id(summary_text)
+            out.append(f"<summary id=\"{summary_id}\">{inline(summary_text)}</summary>")
             i += 1
             continue
 
