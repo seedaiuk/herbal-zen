@@ -116,6 +116,14 @@ Name: "Herbal zen Fulham (Dr China) Acupuncture Chinese Massage TCM Clinic SW6".
 Link only; not fetched beyond the search-result link.
 </details>
 
+<details>
+<summary>⭐ Trustpilot (directory)</summary>
+
+Listing searched via Trustpilot directory. No public Trustpilot profile page found for Herbal Zen at the time of collection — if a page exists it would appear at trustpilot.com/review/herbalzen.co.uk or via Trustpilot search.
+
+**URL:** [trustpilot.com](https://www.trustpilot.com/)
+</details>
+
 ## 📍 Google Maps business details
 
 - **Name:** Herbal Zen
