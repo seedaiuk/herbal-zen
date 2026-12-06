@@ -36,7 +36,7 @@ h1 img {
 
 /* Collapsible details (OSINT findings accordion) */
 details {
-    margin: 1.2em 0;
+    margin: 0.5em 0;
     border: 1px solid #ccc;
     border-radius: 6px;
     overflow: hidden;
@@ -50,7 +50,7 @@ summary {
     cursor: pointer;
     outline: none;
     list-style: none;
-    margin: 1em 0 0.5em 0;
+    margin: 0.5em 0 0.5em 0;
 }
 summary::-webkit-details-marker {
     display: none;
@@ -61,12 +61,6 @@ summary::before {
 }
 details[open] summary::before {
     content: "▼ ";
-}
-details {
-    margin: 0.5em 0;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    overflow: hidden;
 }
 details[open] {
     background: #fafbfc;
@@ -89,10 +83,11 @@ a:hover {
 }
 a[target="_blank"]::after {
     content: "↪";
-    font-size: 0.65em;
+    font-size: 0.6em;
     color: #888;
     margin-left: 0.1em;
-    vertical-align: middle;
+    position: relative;
+    top: -1px;
 }
 table {
     border-collapse: collapse;
@@ -415,7 +410,8 @@ setInterval(() => nextSlide(), 5000);
 <li>Fresha: Open daily, Monday through Sunday, 10:00 AM – 11:00 PM</li>
 <li>Chamber of Commerce listing shows inconsistent hours (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).</li>
 </ul>
-<p><details> <summary>🔍 OSINT findings (passive, keyless)</summary></p>
+<details>
+<p><summary>🔍 OSINT findings (passive, keyless)</summary></p>
 <p><strong>Exposure grade: D — score 52/100</strong> [exposure herbalzen.co.uk]</p>
 <table>
 <thead><tr>
@@ -446,7 +442,7 @@ setInterval(() => nextSlide(), 5000);
 <td>DKIM not found on common selectors</td>
 <td>info</td>
 <td>best-effort only; a custom selector would not be found</td>
-<td>[exposure dkim<em>not</em>found<em>common</em>selectors]</td>
+<td>[exposure dkim_not_found_common_selectors]</td>
 </tr>
 <tr>
 <td>HSTS header missing</td>
@@ -464,19 +460,19 @@ setInterval(() => nextSlide(), 5000);
 <td>X-Content-Type-Options: nosniff missing</td>
 <td>low</td>
 <td>header not present in HTTP response</td>
-<td>[exposure x<em>content</em>type<em>options</em>missing]</td>
+<td>[exposure x_content_type_options_missing]</td>
 </tr>
 <tr>
 <td>No clickjacking protection</td>
 <td>low</td>
 <td>no X-Frame-Options / CSP frame-ancestors</td>
-<td>[exposure frame<em>protection</em>missing]</td>
+<td>[exposure frame_protection_missing]</td>
 </tr>
 <tr>
 <td>Referrer-Policy header missing</td>
 <td>info</td>
 <td>header not present in HTTP response</td>
-<td>[exposure referrer<em>policy</em>missing]</td>
+<td>[exposure referrer_policy_missing]</td>
 </tr>
 <tr>
 <td>Domain age</td>
@@ -521,8 +517,9 @@ setInterval(() => nextSlide(), 5000);
 <td>[dns herbalzen.co.uk]</td>
 </tr>
 </tbody></table>
-<p></details></p>
-<p><details> <summary>🛠️ Tools used</summary></p>
+</details>
+<details>
+<p><summary>🛠️ Tools used</summary></p>
 <p>All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json &lt;tool&gt; &lt;target&gt;`:</p>
 <ul>
 <li>`exposure herbalzen.co.uk` — grade D, email/registration/TLS/HTTP-header checks</li>
@@ -532,16 +529,17 @@ setInterval(() => nextSlide(), 5000);
 <li>`dorks herbalzen.co.uk` — builds Google dork search URLs only; sends nothing to the target</li>
 </ul>
 <p><strong>Deliberately not done:</strong> active scanning, subdomain brute-forcing, scraping beyond passive website fetch for this profile, social-media lookups beyond the web-search results already returned, and keyed tools (Shodan, Censys, VirusTotal, AbuseIPDB, HIBP breach).</p>
-<p></details></p>
-<p><details> <summary>⚠️ Errors / not checked</summary></p>
+</details>
+<details>
+<p><summary>⚠️ Errors / not checked</summary></p>
 <ul>
 <li><strong>whois</strong> — `Whois command returned no output` for `herbalzen.co.uk` [whois herbalzen.co.uk]. Registration details above come from RDAP instead, so nothing is lost.</li>
 <li><strong>GDELT news search</strong> — unavailable; SSL/EOF error reaching `data.gdeltproject.org` [gdelt "herbal zen fulham": service_unavailable]. No news-layer data gathered.</li>
-<li><strong>Keyed tools not run:</strong> `search<em>shodan`, `search</em>censys`, `search<em>virustotal`, `search</em>abuseipdb`, `search_breach` — none keyed here; not needed for this passive look-up.</li>
+<li><strong>Keyed tools not run:</strong> `search_shodan`, `search_censys`, `search_virustotal`, `search_abuseipdb`, `search_breach` — none keyed here; not needed for this passive look-up.</li>
 <li><strong>DKIM active probing</strong> — not performed (enumeration; requires `--allow-active`).</li>
 <li><strong>About Us page</strong> — `new.herbalzen.co.uk/about-us/` could not be fetched via WebFetch (auto-mode blocked); content above comes from earlier passive observation.</li>
 </ul>
-<p></details></p>
+</details>
 <h2>🔎 Leads to verify</h2>
 <p>1. Open the passive dork URLs for `herbalzen.co.uk` manually if deeper footprinting is wanted (they only build Google search URLs; they send nothing): [dorks herbalzen.co.uk] 2. Inspect subdomain `new.herbalzen.co.uk` directly (About Us page found in search results). 3. Review the Facebook page `facebook.com/herbalzenuk/` and the directory listings (Fresha, Treatwell, All In London, chamberofcommerce.uk, findglocal) for contact details and hours. 4. Consider re-running GDELT news search once the service recovers.</p>
 <h2>📋 Bottom line</h2>

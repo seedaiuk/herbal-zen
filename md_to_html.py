@@ -67,10 +67,8 @@ def md_to_html(markdown: str) -> str:
         # Bold: **text** or __text__
         text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
         text = re.sub(r"__(.+?)__", r"<strong>\1</strong>", text)
-        # Italic: *text* or _text_  (must run BEFORE bare-URL wrapping so that
-        # target="_blank" is not mangled by the _text_ italic rule).
+        # Italic: *text* — do NOT convert inside [...] citation brackets.
         text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
-        text = re.sub(r"_(.+?)_", r"<em>\1</em>", text)
         # Links: [text](url) — open in new window
         text = re.sub(
             r"\[([^\]]+)\]\(([^)]+)\)",
@@ -78,7 +76,6 @@ def md_to_html(markdown: str) -> str:
             text,
         )
         # Bare URLs not already inside an HTML attribute — open in new window.
-        # Match http(s)://... that are not preceded by href=" or src=".
         def _wrap_url(match: "re.Match[str]") -> str:
             url = match.group(0)
             return (
@@ -112,6 +109,13 @@ def md_to_html(markdown: str) -> str:
             level = len(m.group(1))
             heading_text = inline(m.group(2).strip())
             out.append(f"<h{level}>{heading_text}</h{level}>")
+            i += 1
+            continue
+
+        # Details/summary blocks — flush paragraph, output as standalone block
+        if stripped == "<details>" or stripped == "</details>" or stripped == "<summary>" or stripped == "</summary>":
+            flush_paragraph()
+            out.append(stripped)
             i += 1
             continue
 
@@ -286,7 +290,7 @@ h1 img {
 
 /* Collapsible details (OSINT findings accordion) */
 details {
-    margin: 1.2em 0;
+    margin: 0.5em 0;
     border: 1px solid #ccc;
     border-radius: 6px;
     overflow: hidden;
@@ -300,7 +304,7 @@ summary {
     cursor: pointer;
     outline: none;
     list-style: none;
-    margin: 1em 0 0.5em 0;
+    margin: 0.5em 0 0.5em 0;
 }
 summary::-webkit-details-marker {
     display: none;
@@ -311,12 +315,6 @@ summary::before {
 }
 details[open] summary::before {
     content: "▼ ";
-}
-details {
-    margin: 0.5em 0;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    overflow: hidden;
 }
 details[open] {
     background: #fafbfc;
@@ -339,10 +337,11 @@ a:hover {
 }
 a[target="_blank"]::after {
     content: "↪";
-    font-size: 0.65em;
+    font-size: 0.6em;
     color: #888;
     margin-left: 0.1em;
-    vertical-align: middle;
+    position: relative;
+    top: -1px;
 }
 table {
     border-collapse: collapse;
