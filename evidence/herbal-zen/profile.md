@@ -105,10 +105,6 @@ All fetched passively; no login, no scraping, no active enumeration.
 - Fresha: Open daily, Monday through Sunday, 10:00 AM – 11:00 PM
 - Chamber of Commerce listing shows inconsistent hours (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).
 
-### Google Maps reviews summary (live Places API)
-
-The live Places API lookup returned an overall rating of 4.4 out of 5 (⭐⭐⭐⭐) for Herbal Zen. No individual review text was available from the Places API response for this place, so the summary is based on the aggregate rating alone. The 4.4/5 score indicates generally positive customer feedback on Google Maps.
-
 <details>
 <summary>🔍 OSINT findings (passive, keyless)</summary>
 
