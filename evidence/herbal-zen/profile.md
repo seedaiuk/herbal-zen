@@ -209,6 +209,31 @@ All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json 
 
 </details>
 
+## 🏢 Second Branch — Hackney Clinic
+
+Found on the contact page at https://new.herbalzen.co.uk/contact/?goigsrc=ai-uk:
+
+- **Name:** Herbal Zen — Hackney Clinic
+- **Address:** 419 Mare Street, Hackney, London, E8 1HY
+- **Phone:** 07572438582; 020 8986 6223
+- **Email:** info@herbalzen.co.uk
+- **Hours:** Mon – Sun, 10:00 AM – 8:00 PM
+- **Services:** FREE Consultation, Chinese Herbal Therapy, Acupuncture, Moxibustion, Cupping Therapy, Pregnancy Massage, Medical Massage (Acupressure), Hypnotherapy, Ear Candle Treatment, Reflexology
+- **Source:** contact page [new.herbalzen.co.uk/contact/?goigsrc=ai-uk]
+
+## 📋 Companies House — HERBAL ZEN LTD
+
+Registered at Companies House (UK):
+
+- **Company name:** HERBAL ZEN LTD
+- **Company number:** 13421282
+- **Incorporation date:** 26 May 2021
+- **Registered office address:** 419 Mare Street, London, England, E8 1HY (same as Hackney Clinic branch)
+- **Company status:** Dissolved (21 March 2023)
+- **Nature of business (SIC):** 86900 — Other human health activities
+- **Latest accounts made up to:** 30 November 2022
+- **Source:** Companies House [find-and-update.company-information.service.gov.uk/company/13421282]
+
 ## 🔎 Leads to verify
 
 1. Open the passive dork URLs for `herbalzen.co.uk` manually if deeper footprinting is wanted (they only build Google search URLs; they send nothing): [dorks herbalzen.co.uk]
