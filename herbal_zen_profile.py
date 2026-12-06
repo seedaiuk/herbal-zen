@@ -17,7 +17,7 @@ Until then the functions return the hardcoded observed details.
 
 Usage:
     python scripts/herbal_zen_profile.py \
-        --output matters/herbal-zen/google_maps_and_socials.md
+        --output profiles/herbal-zen/google_maps_and_socials.md
 
 Outputs a Markdown profile ready for your review. Nothing is sent automatically.
 """
@@ -549,7 +549,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         required=True,
-        help="Output Markdown file path (e.g. matters/herbal-zen/google_maps_and_socials.md)",
+        help="Output Markdown file path (e.g. profiles/herbal-zen/google_maps_and_socials.md)",
     )
     return parser.parse_args()
 
