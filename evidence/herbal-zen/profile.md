@@ -37,6 +37,15 @@ All content below was fetched passively from https://new.herbalzen.co.uk/ — no
 - Ear Candle Treatment
 - Reflexology
 
+### Pricing (Fulham)
+
+| Treatment | Listed Duration & Price | Other Details |
+|---|---|---|
+| Acupuncture | 30 mins — £40 | Also offered alongside TCM, moxibustion, and herbal therapy |
+| Therapeutic / Chinese Massage | 1 hr — £65 | Includes deep tissue, back/neck/shoulders, foot, head, and face massage |
+| Cupping Therapy | 20 mins — £25 | Offered as standalone or alongside acupuncture/massage |
+| Acupuncture & Massage | — | Combined treatment available |
+
 ### Conditions treated
 
 **Internal diseases:** Gastrointestinal Diseases, IBS, Constipation, Hepatitis, Jaundice, Bronchitis, Asthma, Bladder Infection, Prostate Gland Infection, Kidney Infection, High blood pressure.
