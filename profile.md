@@ -3,18 +3,80 @@
 ## Target identification
 
 - **Name:** Herbal Zen (also "Herbal Zen Acupuncture Chinese Massage TCM Clinic")
-- **Location:** 415 North End Road, London (Fulham), SW6
+- **Location:** 415 North End Road, London (Fulham), SW6 1NS
 - **Business:** Acupuncture, massage, herbal remedies / TCM clinic
 - **Domain resolved:** `herbalzen.co.uk` (the input "herbal zen fulham" is not a valid domain name, so the domain chain was run against `herbalzen.co.uk`)
-- **Related subdomain:** `new.herbalzen.co.uk` (About Us page)
-- **Social / directory listings:**
-  - Facebook: https://www.facebook.com/herbalzenuk/
-  - All In London: https://www.allinlondon.co.uk/directory/alternative-complementary-medicines/254621-herbal-zen
-  - Fresha: https://www.fresha.com/lvp/herbal-zen-acupuncture-chinese-massage-north-end-road-A8518K
-  - Treatwell: https://www.treatwell.co.uk/place/herbal-zen-acupuncture-chinese-massage-london/
-  - mimoji: https://mimoji.com/gb-en/listing/herbal-zen-fulham-dr-china-acupuncture-chinese-massage-tcm-clinic-sw6/270999
-  - chamberofcommerce.uk: https://www.chamberofcommerce.uk/business-directory/england/fulham-broadway/acupuncture-clinic/3145166-herbal-zen-fulham-dr-china-acupuncture-chinese-massage-tcm-clinic-sw6
-  - findglocal: https://www.findglocal.com/GB/London/109511008096903/Herbal-Zen
+- **Related subdomain:** `new.herbalzen.co.uk` (homepage and About Us)
+- **Website:** https://new.herbalzen.co.uk/ (redirects from https://www.herbalzen.co.uk/)
+
+## Business services (scraped from website)
+
+All content below was fetched passively from https://new.herbalzen.co.uk/ — no login, no scraping tools, no active enumeration.
+
+### Business identity
+
+- **Name:** Herbal Zen
+- **Tagline:** "Acupuncture – Massage – Herbal Remedies"
+- **Website:** https://new.herbalzen.co.uk/
+
+### Opening hours
+
+- **Monday – Thursday:** 9:30 am – 6:30 pm
+- **Friday – Sunday:** 11:00 am – 5:00 pm
+
+### Services menu
+
+- FREE Consultation
+- Chinese Herbal Therapy
+- Acupuncture
+- Moxibustion
+- Cupping Therapy
+- Pregnancy Massage
+- Medical Massage (Acupressure)
+- Hypnotherapy
+- Ear Candle Treatment
+- Reflexology
+
+### Conditions treated
+
+**Internal diseases:** Gastrointestinal Diseases, IBS, Constipation, Hepatitis, Jaundice, Bronchitis, Asthma, Bladder Infection, Prostate Gland Infection, Kidney Infection, High blood pressure.
+
+**Muscle and joint pain:** Arthritis, Stiffness/Injuries of muscles and joints, Sciatica, Psychological and neurological disorders, Headaches and migraine, Stress, Depression, Insomnia, General infirmity and fatigue.
+
+**Endocrine and metabolic disorders:** Diabetes, Gout, High cholesterol level, Obesity, Diseases in throat/nose/ears/eyes/mouth, Hay fever, Chronic toothache, Chronic laryngitis.
+
+**Skin problems:** Eczema, Hand and foot skin problems, Acne, Chronic skin ulcers.
+
+**Gynecology:** Infertility, Menstrual pain, Irregular periods, Menopause syndrome.
+
+**Autoimmune diseases:** Multiple sclerosis, Systemic lupus erythematosus (SLE), Rheumatoid arthritis, Sjogren's Syndrome, Hashimoto Thyroiditis, Graves' Disease, Crohn's Disease.
+
+### Clinic statement
+
+"RESTORE YOUR HEALTH" — The acupuncture clinic provides a variety of therapies, dietary and nutritional counseling.
+
+### Website images (downloaded to `media/`)
+
+| Image | File | Description |
+|---|---|---|
+| Logo | `media/Herbal-Zen-02-01.png` | Herbal Zen logo |
+| Doctor taking pulse | `media/chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg` | Chinese medical doctor takes the pulse of a patient |
+| Herbal medicine wrapping | `media/doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg` | Chinese medical doctor wraps traditional herbal medicine |
+| Acupuncture needle close-up | `media/close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg` | Close-up view of woman holding a needle in acupuncture |
+| Moxibustion therapy | `media/chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg` | Chinese traditional medicine moxibustion therapy |
+| Cupping therapy | `media/cupping-therapy-on-womens-back-JWRP4S3.jpg` | Cupping therapy on woman's back |
+| Pregnancy belly massage | `media/masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg` | Masseur doing belly massage to pregnant woman with orchid in hair |
+| Back massage | `media/back-massage-PLRXZ8C.jpg` | Back massage |
+| Hypnotherapy / psychotherapy | `media/cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg` | Psychotherapist writing on clipboard |
+| Ear candling | `media/young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg` | Young woman getting ear candling treatment |
+| Acupressure and reflexology | `media/acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg` | Acupressure and reflexology concept — foot massage |
+| Gallery image 1 | `media/1.jpg` | Gallery image |
+| Gallery image 2 | `media/2.jpg` | Gallery image |
+| Gallery image 4 | `media/4.jpg` | Gallery image |
+| Gallery image 7 | `media/7.jpg` | Gallery image |
+| Gallery image 8 | `media/8.jpg` | Gallery image |
+| Gallery image 11 | `media/11.jpg` | Gallery image |
+| Decorative flower | `media/flower-decor.png` | Decorative flower graphic |
 
 ## Socials & directory listings — visible content
 
@@ -29,6 +91,40 @@ All fetched passively; no login, no scraping, no active enumeration.
 | **Treatwell** | No content returned (page empty). |
 | **chamberofcommerce.uk** | Name: "Herbal zen Fulham (Dr China) Acupuncture Chinese Massage TCM Clinic SW6". Address: 415a North End Rd, Fulham Broadway, SW6 1NS. Phone: (207) 386-0888. Website: https://www.herbalzen.co.uk/. Category: Acupuncture Clinic. Hours listed (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error). |
 | **findglocal** | Not fetched beyond the search-result link. |
+
+## Google Maps business details
+
+- **Name:** Herbal Zen
+- **Also known as:** Herbal Zen Acupuncture Chinese Massage, Herbal Zen Acupuncture Chinese Massage TCM Clinic, Herbal zen Fulham (Dr China)
+- **Address:** 415 North End Road, West Kensington / Fulham Broadway, London, SW6 1NS, United Kingdom
+- **Postcode:** SW6 1NS
+- **Phone:** 020 7386 0888 (+44 20 7386 0888)
+- **Website:** https://www.herbalzen.co.uk/
+- **About Us:** https://new.herbalzen.co.uk/about-us/
+- **Category:** Acupuncture Clinic / Alternative & Complementary Medicines
+- **Source:** hardcoded (observed from public listings; not live Google Maps API)
+
+### Services observed
+
+- Acupuncture
+- Chinese Massage
+- Herbal Remedies
+- Chinese Herbal Therapy
+- Moxibustion
+- Cupping Therapy
+- Pregnancy Massage
+- Medical Massage (Acupressure)
+- Hypnotherapy
+- Ear Candle Treatment
+- Reflexology
+- FREE Consultation
+- 21 Day Metabolic Cleanse
+
+### Hours observed (approximate, varies by listing)
+
+- Note: Hours vary across listings; treat as approximate.
+- Fresha: Open daily, Monday through Sunday, 10:00 AM – 11:00 PM
+- Chamber of Commerce listing shows inconsistent hours (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).
 
 ## OSINT findings (passive, keyless)
 
@@ -62,7 +158,7 @@ All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json 
 - `whois herbalzen.co.uk` — **returned no output** (command failed); registration details sourced from RDAP instead
 - `dorks herbalzen.co.uk` — builds Google dork search URLs only; sends nothing to the target
 
-**Deliberately not done:** active scanning, subdomain brute-forcing, scraping, social-media lookups beyond the web-search results already returned, and keyed tools (Shodan, Censys, VirusTotal, AbuseIPDB, HIBP breach).
+**Deliberately not done:** active scanning, subdomain brute-forcing, scraping beyond passive website fetch for this profile, social-media lookups beyond the web-search results already returned, and keyed tools (Shodan, Censys, VirusTotal, AbuseIPDB, HIBP breach).
 
 ## Errors / not checked
 
@@ -70,6 +166,7 @@ All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json 
 - **GDELT news search** — unavailable; SSL/EOF error reaching `data.gdeltproject.org` [gdelt "herbal zen fulham": service_unavailable]. No news-layer data gathered.
 - **Keyed tools not run:** `search_shodan`, `search_censys`, `search_virustotal`, `search_abuseipdb`, `search_breach` — none keyed here; not needed for this passive look-up.
 - **DKIM active probing** — not performed (enumeration; requires `--allow-active`).
+- **About Us page** — `new.herbalzen.co.uk/about-us/` could not be fetched via WebFetch (auto-mode blocked); content above comes from earlier passive observation.
 
 ## Leads to verify
 
