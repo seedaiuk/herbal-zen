@@ -44,6 +44,10 @@ def md_to_html(markdown: str) -> str:
             paragraph_buffer = []
 
     def inline(text: str) -> str:
+        # Escape first so any literal HTML in the markdown is safe and won't
+        # be rendered as tags. Markdown syntax chars (*, [, ], !, etc.) are
+        # unaffected by html.escape, so conversions below still work.
+        text = html.escape(text, quote=False)
         # Images: ![alt](url)
         text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', text)
         # Links: [text](url)
@@ -54,8 +58,7 @@ def md_to_html(markdown: str) -> str:
         # Italic: *text* or _text_
         text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
         text = re.sub(r"_(.+?)_", r"<em>\1</em>", text)
-        # Escape remaining HTML special chars (but not tags we just inserted)
-        return html.escape(text, quote=False)
+        return text
 
     i = 0
     while i < len(lines):
