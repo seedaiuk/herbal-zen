@@ -292,25 +292,31 @@ details {
     overflow: hidden;
 }
 summary {
-    padding: 0.75em 1em;
+    padding: 0.6em 1em;
     background: #eef2f7;
     font-weight: 600;
     color: #1a3c5a;
-    font-size: 1.5em;
+    font-size: 1.15em;
     cursor: pointer;
     outline: none;
     list-style: none;
-    margin-top: 1.5em;
+    margin: 1em 0 0.5em 0;
 }
 summary::-webkit-details-marker {
     display: none;
 }
 summary::before {
     content: "▶ ";
-    font-size: 0.8em;
+    font-size: 0.7em;
 }
 details[open] summary::before {
     content: "▼ ";
+}
+details {
+    margin: 0.5em 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
 }
 details[open] {
     background: #fafbfc;
@@ -321,6 +327,9 @@ details summary:hover {
 details > * {
     padding: 0 1em 1em 1em;
 }
+details > p, details > table, details > ul {
+    margin-top: 0.5em;
+}
 a {
     color: #0066cc;
     text-decoration: none;
@@ -329,9 +338,11 @@ a:hover {
     text-decoration: underline;
 }
 a[target="_blank"]::after {
-    content: " ↪";
-    font-size: 0.75em;
+    content: "↪";
+    font-size: 0.65em;
     color: #888;
+    margin-left: 0.1em;
+    vertical-align: middle;
 }
 table {
     border-collapse: collapse;

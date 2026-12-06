@@ -42,25 +42,31 @@ details {
     overflow: hidden;
 }
 summary {
-    padding: 0.75em 1em;
+    padding: 0.6em 1em;
     background: #eef2f7;
     font-weight: 600;
     color: #1a3c5a;
-    font-size: 1.5em;
+    font-size: 1.15em;
     cursor: pointer;
     outline: none;
     list-style: none;
-    margin-top: 1.5em;
+    margin: 1em 0 0.5em 0;
 }
 summary::-webkit-details-marker {
     display: none;
 }
 summary::before {
     content: "▶ ";
-    font-size: 0.8em;
+    font-size: 0.7em;
 }
 details[open] summary::before {
     content: "▼ ";
+}
+details {
+    margin: 0.5em 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
 }
 details[open] {
     background: #fafbfc;
@@ -71,6 +77,9 @@ details summary:hover {
 details > * {
     padding: 0 1em 1em 1em;
 }
+details > p, details > table, details > ul {
+    margin-top: 0.5em;
+}
 a {
     color: #0066cc;
     text-decoration: none;
@@ -79,9 +88,11 @@ a:hover {
     text-decoration: underline;
 }
 a[target="_blank"]::after {
-    content: " ↪";
-    font-size: 0.75em;
+    content: "↪";
+    font-size: 0.65em;
     color: #888;
+    margin-left: 0.1em;
+    vertical-align: middle;
 }
 table {
     border-collapse: collapse;
@@ -511,7 +522,7 @@ setInterval(() => nextSlide(), 5000);
 </tr>
 </tbody></table>
 <p></details></p>
-<h2>🛠️ Tools used</h2>
+<p><details> <summary>🛠️ Tools used</summary></p>
 <p>All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json &lt;tool&gt; &lt;target&gt;`:</p>
 <ul>
 <li>`exposure herbalzen.co.uk` — grade D, email/registration/TLS/HTTP-header checks</li>
@@ -521,7 +532,8 @@ setInterval(() => nextSlide(), 5000);
 <li>`dorks herbalzen.co.uk` — builds Google dork search URLs only; sends nothing to the target</li>
 </ul>
 <p><strong>Deliberately not done:</strong> active scanning, subdomain brute-forcing, scraping beyond passive website fetch for this profile, social-media lookups beyond the web-search results already returned, and keyed tools (Shodan, Censys, VirusTotal, AbuseIPDB, HIBP breach).</p>
-<h2>⚠️ Errors / not checked</h2>
+<p></details></p>
+<p><details> <summary>⚠️ Errors / not checked</summary></p>
 <ul>
 <li><strong>whois</strong> — `Whois command returned no output` for `herbalzen.co.uk` [whois herbalzen.co.uk]. Registration details above come from RDAP instead, so nothing is lost.</li>
 <li><strong>GDELT news search</strong> — unavailable; SSL/EOF error reaching `data.gdeltproject.org` [gdelt "herbal zen fulham": service_unavailable]. No news-layer data gathered.</li>
@@ -529,6 +541,7 @@ setInterval(() => nextSlide(), 5000);
 <li><strong>DKIM active probing</strong> — not performed (enumeration; requires `--allow-active`).</li>
 <li><strong>About Us page</strong> — `new.herbalzen.co.uk/about-us/` could not be fetched via WebFetch (auto-mode blocked); content above comes from earlier passive observation.</li>
 </ul>
+<p></details></p>
 <h2>🔎 Leads to verify</h2>
 <p>1. Open the passive dork URLs for `herbalzen.co.uk` manually if deeper footprinting is wanted (they only build Google search URLs; they send nothing): [dorks herbalzen.co.uk] 2. Inspect subdomain `new.herbalzen.co.uk` directly (About Us page found in search results). 3. Review the Facebook page `facebook.com/herbalzenuk/` and the directory listings (Fresha, Treatwell, All In London, chamberofcommerce.uk, findglocal) for contact details and hours. 4. Consider re-running GDELT news search once the service recovers.</p>
 <h2>📋 Bottom line</h2>

@@ -130,7 +130,8 @@ All fetched passively; no login, no scraping, no active enumeration.
 
 </details>
 
-## 🛠️ Tools used
+<details>
+<summary>🛠️ Tools used</summary>
 
 All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json <tool> <target>`:
 
@@ -142,13 +143,18 @@ All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json 
 
 **Deliberately not done:** active scanning, subdomain brute-forcing, scraping beyond passive website fetch for this profile, social-media lookups beyond the web-search results already returned, and keyed tools (Shodan, Censys, VirusTotal, AbuseIPDB, HIBP breach).
 
-## ⚠️ Errors / not checked
+</details>
+
+<details>
+<summary>⚠️ Errors / not checked</summary>
 
 - **whois** — `Whois command returned no output` for `herbalzen.co.uk` [whois herbalzen.co.uk]. Registration details above come from RDAP instead, so nothing is lost.
 - **GDELT news search** — unavailable; SSL/EOF error reaching `data.gdeltproject.org` [gdelt "herbal zen fulham": service_unavailable]. No news-layer data gathered.
 - **Keyed tools not run:** `search_shodan`, `search_censys`, `search_virustotal`, `search_abuseipdb`, `search_breach` — none keyed here; not needed for this passive look-up.
 - **DKIM active probing** — not performed (enumeration; requires `--allow-active`).
 - **About Us page** — `new.herbalzen.co.uk/about-us/` could not be fetched via WebFetch (auto-mode blocked); content above comes from earlier passive observation.
+
+</details>
 
 ## 🔎 Leads to verify
 
