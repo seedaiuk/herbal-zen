@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Herbal Zen Profile</title>
 <style>
 body {
@@ -53,12 +56,15 @@ h1 img {
 
 /* Collapsible details (OSINT findings accordion) */
 details {
-    margin: 0.5em 0;
+    margin: 0;
     border: 1px solid #ccc;
     border-radius: 6px;
     overflow: hidden;
 }
 summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
     padding: 0.6em 1em;
     background: #eef2f7;
     font-weight: 600;
@@ -67,7 +73,7 @@ summary {
     cursor: pointer;
     outline: none;
     list-style: none;
-    margin: 0.5em 0 0.5em 0;
+    margin: 0;
 }
 summary::-webkit-details-marker {
     display: none;
@@ -89,7 +95,7 @@ details > * {
     padding: 0 1em 1em 1em;
 }
 details > p, details > table, details > ul {
-    margin-top: 0.5em;
+    margin-top: 0;
 }
 /* Align bullet text with paragraph text above in details panels */
 details ul {
@@ -114,16 +120,24 @@ a[target="_blank"]::after {
     position: relative;
     top: -1px;
 }
-table {
+.table-wrap {
+    overflow-x: auto;
+    margin: 1em 0;
+}
+.table-wrap table {
     border-collapse: collapse;
     width: 100%;
-    margin: 1em 0;
     font-size: 0.95em;
+    table-layout: fixed;
+    margin: 0;
 }
 th, td {
     border: 1px solid #ccc;
     padding: 0.6em 0.8em;
     text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 th {
     background: #f4f4f4;
@@ -177,6 +191,13 @@ footer.seedai-footer {
     font-size: 0.85em;
     color: #555;
     line-height: 1.5;
+}
+
+/* Star rating (inline SVG) */
+.stars {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
 }
 
 /* Carousel styles */
@@ -269,9 +290,9 @@ footer.seedai-footer {
 </head>
 <body>
 <div class="top-panel">
-    <div class="timestamp-panel">06 Dec 2026 14:35 GMT</div>
+    <div class="timestamp-panel">06 Dec 2026 15:28 GMT</div>
 </div>
-<h1><img src="media/Herbal-Zen-02-01.png" alt="Herbal Zen logo"> Herbal Zen (Fulham) — Profile</h1>
+<h1><img src="evidence/herbal-zen/media/Herbal-Zen-02-01.png" alt="Herbal Zen logo"> Herbal Zen (Fulham) — Profile</h1>
 <h2>🎯 Target identification</h2>
 <ul>
 <li><strong>Name:</strong> Herbal Zen (also "Herbal Zen Acupuncture Chinese Massage TCM Clinic")</li>
@@ -322,24 +343,24 @@ footer.seedai-footer {
     <h2>Website Images</h2>
     <div class="carousel">
         <div class="carousel-track">
-            <div class="carousel-slide"><img src="media/1.jpg" alt="1.jpg"></div>
-<div class="carousel-slide"><img src="media/11.jpg" alt="11.jpg"></div>
-<div class="carousel-slide"><img src="media/2.jpg" alt="2.jpg"></div>
-<div class="carousel-slide"><img src="media/4.jpg" alt="4.jpg"></div>
-<div class="carousel-slide"><img src="media/7.jpg" alt="7.jpg"></div>
-<div class="carousel-slide"><img src="media/8.jpg" alt="8.jpg"></div>
-<div class="carousel-slide"><img src="media/acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg" alt="acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg"></div>
-<div class="carousel-slide"><img src="media/back-massage-PLRXZ8C.jpg" alt="back-massage-PLRXZ8C.jpg"></div>
-<div class="carousel-slide"><img src="media/chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg" alt="chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg"></div>
-<div class="carousel-slide"><img src="media/chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg" alt="chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg"></div>
-<div class="carousel-slide"><img src="media/close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg" alt="close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg"></div>
-<div class="carousel-slide"><img src="media/cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg" alt="cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg"></div>
-<div class="carousel-slide"><img src="media/cupping-therapy-on-womens-back-JWRP4S3.jpg" alt="cupping-therapy-on-womens-back-JWRP4S3.jpg"></div>
-<div class="carousel-slide"><img src="media/doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg" alt="doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg"></div>
-<div class="carousel-slide"><img src="media/flower-decor.png" alt="flower-decor.png"></div>
-<div class="carousel-slide"><img src="media/Herbal-Zen-02-01.png" alt="Herbal-Zen-02-01.png"></div>
-<div class="carousel-slide"><img src="media/masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg" alt="masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg"></div>
-<div class="carousel-slide"><img src="media/young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg" alt="young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg"></div>
+            <div class="carousel-slide"><img src="evidence/herbal-zen/media/1.jpg" alt="1.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/11.jpg" alt="11.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/2.jpg" alt="2.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/4.jpg" alt="4.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/7.jpg" alt="7.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/8.jpg" alt="8.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg" alt="acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/back-massage-PLRXZ8C.jpg" alt="back-massage-PLRXZ8C.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg" alt="chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg" alt="chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg" alt="close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg" alt="cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/cupping-therapy-on-womens-back-JWRP4S3.jpg" alt="cupping-therapy-on-womens-back-JWRP4S3.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg" alt="doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/flower-decor.png" alt="flower-decor.png"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/Herbal-Zen-02-01.png" alt="Herbal-Zen-02-01.png"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg" alt="masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg"></div>
+<div class="carousel-slide"><img src="evidence/herbal-zen/media/young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg" alt="young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg"></div>
         </div>
         <button class="carousel-btn carousel-prev" onclick="prevSlide()">&#10094;</button>
         <button class="carousel-btn carousel-next" onclick="nextSlide()">&#10095;</button>
@@ -389,45 +410,36 @@ setInterval(() => nextSlide(), 5000);
 </p>
 <h2>📱 Socials &amp; directory listings — visible content</h2>
 <p>All fetched passively; no login, no scraping, no active enumeration.</p>
-<table>
-<thead><tr>
-<th>Source</th>
-<th>Visible info</th>
-</tr></thead><tbody>
-<tr>
-<td>---</td>
-<td>---</td>
-</tr>
-<tr>
-<td><strong>Facebook</strong> (`facebook.com/herbalzenuk/`)</td>
-<td>Only the page name "Herbal Zen</td>
-<td>London" is visible. No address, phone, hours, description, posts, website, or category — the rest is behind Facebook's login wall.</td>
-</tr>
-<tr>
-<td><strong>About Us</strong> (`new.herbalzen.co.uk/about-us/`)</td>
-<td>Business: Herbal Zen, a Traditional Chinese Medicine (TCM) clinic "reconnect[ing] you with your optimal health" using "techniques from ancient Chinese medicine and philosophy." Services: acupuncture, massage, herbal remedies, Chinese herbal therapy, moxibustion, cupping therapy, pregnancy massage, medical massage (acupressure), hypnotherapy, ear candle treatment, reflexology, FREE consultation, 21 Day Metabolic Cleanse. Staff: "highly experienced Chinese medical doctors and massage therapists" (no individual names). Location given as "London and Surrey" (no street address). No phone, email, hours, or social links visible.</td>
-</tr>
-<tr>
-<td><strong>All In London</strong></td>
-<td>Address: 415 North End Road, West Kensington, London, SW6 1NS. Phone: 020 7386 0888. Website: <a href="http://www.herbalzen.co.uk." target="_blank" rel="noopener noreferrer">http://www.herbalzen.co.uk.</a> Category: Alternative &amp; Complementary Medicines. Listed near Fulham Broadway Tube Station (0.27 miles). No hours or reviews shown.</td>
-</tr>
-<tr>
-<td><strong>Fresha</strong></td>
-<td>Address: 415 North End Rd, London SW6 1NS. Phone: +442073860888 ("Call to book"). Website: <a href="https://www.herbalzen.co.uk/." target="_blank" rel="noopener noreferrer">https://www.herbalzen.co.uk/.</a> Hours: open daily Mon–Sun, 10:00 AM – 11:00 PM. Services: acupuncture listed; Chinese Massage in business name. Note: "The business is not currently affiliated with or partnered with Fresha." No prices, description, reviews, or socials.</td>
-</tr>
-<tr>
-<td><strong>Treatwell</strong></td>
-<td>No content returned (page empty).</td>
-</tr>
-<tr>
-<td><strong>chamberofcommerce.uk</strong></td>
-<td>Name: "Herbal zen Fulham (Dr China) Acupuncture Chinese Massage TCM Clinic SW6". Address: 415a North End Rd, Fulham Broadway, SW6 1NS. Phone: (207) 386-0888. Website: <a href="https://www.herbalzen.co.uk/." target="_blank" rel="noopener noreferrer">https://www.herbalzen.co.uk/.</a> Category: Acupuncture Clinic. Hours listed (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).</td>
-</tr>
-<tr>
-<td><strong>findglocal</strong></td>
-<td>Not fetched beyond the search-result link.</td>
-</tr>
-</tbody></table>
+<details>
+<summary>📘 Facebook (herbalzenuk)</summary>
+<p>Only the page name "Herbal Zen | London" is visible. No address, phone, hours, description, posts, website, or category — the rest is behind Facebook's login wall.</p>
+<p><strong>URL:</strong> <a href="https://www.facebook.com/herbalzenuk/" target="_blank" rel="noopener noreferrer">facebook.com/herbalzenuk/</a></p>
+</details>
+<details>
+<summary>📄 About Us (subdomain)</summary>
+<p>Business: Herbal Zen, a Traditional Chinese Medicine (TCM) clinic "reconnect[ing] you with your optimal health" using "techniques from ancient Chinese medicine and philosophy." Services: acupuncture, massage, herbal remedies, Chinese herbal therapy, moxibustion, cupping therapy, pregnancy massage, medical massage (acupressure), hypnotherapy, ear candle treatment, reflexology, FREE consultation, 21 Day Metabolic Cleanse. Staff: "highly experienced Chinese medical doctors and massage therapists" (no individual names). Location given as "London and Surrey" (no street address). No phone, email, hours, or social links visible.</p>
+<p><strong>URL:</strong> <a href="https://new.herbalzen.co.uk/about-us/" target="_blank" rel="noopener noreferrer">new.herbalzen.co.uk/about-us/</a></p>
+</details>
+<details>
+<summary>🏛️ All In London (directory)</summary>
+<p>Address: 415 North End Road, West Kensington, London, SW6 1NS. Phone: 020 7386 0888. Website: <a href="http://www.herbalzen.co.uk." target="_blank" rel="noopener noreferrer">http://www.herbalzen.co.uk.</a> Category: Alternative &amp; Complementary Medicines. Listed near Fulham Broadway Tube Station (0.27 miles). No hours or reviews shown.</p>
+</details>
+<details>
+<summary>💇 Fresha (directory)</summary>
+<p>Address: 415 North End Rd, London SW6 1NS. Phone: +442073860888 ("Call to book"). Website: <a href="https://www.herbalzen.co.uk/." target="_blank" rel="noopener noreferrer">https://www.herbalzen.co.uk/.</a> Hours: open daily Mon–Sun, 10:00 AM – 11:00 PM. Services: acupuncture listed; Chinese Massage in business name. Note: "The business is not currently affiliated with or partnered with Fresha." No prices, description, reviews, or socials.</p>
+</details>
+<details>
+<summary>💆 Treatwell (directory)</summary>
+<p>No content returned (page empty).</p>
+</details>
+<details>
+<summary>🏢 chamberofcommerce.uk (directory)</summary>
+<p>Name: "Herbal zen Fulham (Dr China) Acupuncture Chinese Massage TCM Clinic SW6". Address: 415a North End Rd, Fulham Broadway, SW6 1NS. Phone: (207) 386-0888. Website: <a href="https://www.herbalzen.co.uk/." target="_blank" rel="noopener noreferrer">https://www.herbalzen.co.uk/.</a> Category: Acupuncture Clinic. Hours listed (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).</p>
+</details>
+<details>
+<summary>🔍 findglocal (directory)</summary>
+<p>Link only; not fetched beyond the search-result link.</p>
+</details>
 <h2>📍 Google Maps business details</h2>
 <ul>
 <li><strong>Name:</strong> Herbal Zen</li>
@@ -462,12 +474,10 @@ setInterval(() => nextSlide(), 5000);
 <li>Fresha: Open daily, Monday through Sunday, 10:00 AM – 11:00 PM</li>
 <li>Chamber of Commerce listing shows inconsistent hours (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).</li>
 </ul>
-<h3>Google Maps reviews summary (live Places API)</h3>
-<p>The live Places API lookup returned an overall rating of 4.4 out of 5 (⭐⭐⭐⭐) for Herbal Zen. No individual review text was available from the Places API response for this place, so the summary is based on the aggregate rating alone. The 4.4/5 score indicates generally positive customer feedback on Google Maps.</p>
 <details>
 <summary>🔍 OSINT findings (passive, keyless)</summary>
 <p><strong>Exposure grade: D — score 52/100</strong> [exposure herbalzen.co.uk]</p>
-<table>
+<div class="table-wrap"><table>
 <thead><tr>
 <th>Finding</th>
 <th>Severity</th>
@@ -570,7 +580,7 @@ setInterval(() => nextSlide(), 5000);
 <td>`google-site-verification=L09dNAc5-kRgh7xUCZSK9rUhtMwjtZOQ8tqplxmg12w`</td>
 <td>[dns herbalzen.co.uk]</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <details>
 <summary>🛠️ Tools used</summary>
@@ -598,7 +608,7 @@ setInterval(() => nextSlide(), 5000);
 <p>1. Open the passive dork URLs for `herbalzen.co.uk` manually if deeper footprinting is wanted (they only build Google search URLs; they send nothing): [dorks herbalzen.co.uk] 2. Inspect subdomain `new.herbalzen.co.uk` directly (About Us page found in search results). 3. Review the Facebook page `facebook.com/herbalzenuk/` and the directory listings (Fresha, Treatwell, All In London, chamberofcommerce.uk, findglocal) for contact details and hours. 4. Consider re-running GDELT news search once the service recovers.</p>
 <h2>🎁 The Wrap-up</h2>
 <p>Herbal Zen is a Traditional Chinese Medicine (TCM) clinic based at 415 North End Road, Fulham Broadway, London SW6 1NS, offering acupuncture, Chinese herbal therapy, moxibustion, cupping therapy, pregnancy massage, medical massage (acupressure), hypnotherapy, ear candle treatment, reflexology, and a FREE consultation. The clinic treats a wide range of conditions including gastrointestinal diseases, arthritis, sciatica, stress, depression, insomnia, diabetes, eczema, infertility, and autoimmune disorders. Operating hours are approximately 9:30 am–6:30 pm Mon–Thu and 11:00 am–5:00 pm Fri–Sun. The clinic maintains a web presence at herbalzen.co.uk and is listed on directory platforms including All In London, Fresha, Treatwell, and chamberofcommerce.uk, with a Facebook page at facebook.com/herbalzenuk/. Contact phone: 020 7386 0888.</p>
-<p><strong>Google Maps rating:</strong> 4.4 ⭐⭐⭐⭐ (4.4 out of 5, live Places API lookup)</p>
+<p><strong>Google Maps rating:</strong> <span class="stars" aria-label="Rating 4.4 out of 5"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="starclip-1"><rect x="0" y="0" width="21.00" height="24"/></clipPath></defs><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="none" stroke="#9ca3af" stroke-width="1.2"/><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="#fbbf24" clip-path="url(#starclip-1)"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="starclip-2"><rect x="0" y="0" width="21.00" height="24"/></clipPath></defs><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="none" stroke="#9ca3af" stroke-width="1.2"/><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="#fbbf24" clip-path="url(#starclip-2)"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="starclip-3"><rect x="0" y="0" width="21.00" height="24"/></clipPath></defs><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="none" stroke="#9ca3af" stroke-width="1.2"/><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="#fbbf24" clip-path="url(#starclip-3)"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="starclip-4"><rect x="0" y="0" width="21.00" height="24"/></clipPath></defs><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="none" stroke="#9ca3af" stroke-width="1.2"/><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="#fbbf24" clip-path="url(#starclip-4)"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="starclip-5"><rect x="0" y="0" width="10.20" height="24"/></clipPath></defs><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="none" stroke="#9ca3af" stroke-width="1.2"/><path d="M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 L10 13 L5 17 L7 11 L3 7 L9 7 Z" fill="#fbbf24" clip-path="url(#starclip-5)"/></svg></span> 4.4 out of 5</p>
 <p><em>Generated as part of the Project Redress evidence folder (UK jurisdiction). All gathering passive and lawful under the Computer Misuse Act 1990 — no unauthorised access, no hack-back.</em></p>
 
 
@@ -615,5 +625,13 @@ setInterval(() => nextSlide(), 5000);
     </div>
 </footer>
 
+<script>
+    // Force a fresh load from the server on first visit so iPhone Safari
+    // does not serve a stale cached copy. sessionStorage prevents a reload loop.
+    if (!sessionStorage.getItem('herbalZenRefreshed')) {
+        sessionStorage.setItem('herbalZenRefreshed', '1');
+        window.location.reload();
+    }
+</script>
 </body>
 </html>
