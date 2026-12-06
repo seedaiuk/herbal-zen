@@ -105,7 +105,9 @@ Address: 415 North End Rd, London SW6 1NS. Phone: +442073860888 ("Call to book")
 <details>
 <summary>💆 Treatwell (directory)</summary>
 
-No content returned (page empty).
+Holds a 4.8 rating across 60 reviews on Treatwell, with high marks for Chinese, back/neck/shoulder, face, and foot massage.
+
+**URL:** [treatwell.co.uk/place/herbal-zen-acupuncture-chinese-massage-london/](https://www.treatwell.co.uk/place/herbal-zen-acupuncture-chinese-massage-london/)
 </details>
 
 <details>
