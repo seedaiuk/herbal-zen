@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>![Herbal Zen logo](media/Herbal-Zen-02-01.png) Herbal Zen (Fulham) — OSINT Profile</title>
+<title>Herbal Zen Report</title>
 <style>
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -32,6 +32,23 @@ h1 img {
     height: 32px;
     border: none;
     margin: 0;
+}
+
+/* Top-right datetime panel (London timezone) */
+.top-panel {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1em;
+}
+.timestamp-panel {
+    background: #eef2f7;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0.5em 1em;
+    font-size: 0.9em;
+    color: #1a3c5a;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 /* Collapsible details (OSINT findings accordion) */
@@ -73,6 +90,14 @@ details > * {
 }
 details > p, details > table, details > ul {
     margin-top: 0.5em;
+}
+/* Align bullet text with paragraph text above in details panels */
+details ul {
+    margin-left: 0;
+    padding-left: 1.2em;
+}
+details ul li {
+    margin-left: 0;
 }
 a {
     color: #0066cc;
@@ -221,6 +246,9 @@ footer {
 </style>
 </head>
 <body>
+<div class="top-panel">
+    <div class="timestamp-panel">06 Dec 2026 14:03 GMT</div>
+</div>
 <h1><img src="media/Herbal-Zen-02-01.png" alt="Herbal Zen logo"> Herbal Zen (Fulham) — OSINT Profile</h1>
 <h2>🎯 Target identification</h2>
 <ul>
@@ -413,7 +441,7 @@ setInterval(() => nextSlide(), 5000);
 <li>Chamber of Commerce listing shows inconsistent hours (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).</li>
 </ul>
 <details>
-<p><summary>🔍 OSINT findings (passive, keyless)</summary></p>
+<summary>🔍 OSINT findings (passive, keyless)</summary>
 <p><strong>Exposure grade: D — score 52/100</strong> [exposure herbalzen.co.uk]</p>
 <table>
 <thead><tr>
@@ -521,7 +549,7 @@ setInterval(() => nextSlide(), 5000);
 </tbody></table>
 </details>
 <details>
-<p><summary>🛠️ Tools used</summary></p>
+<summary>🛠️ Tools used</summary>
 <p>All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json &lt;tool&gt; &lt;target&gt;`:</p>
 <ul>
 <li>`exposure herbalzen.co.uk` — grade D, email/registration/TLS/HTTP-header checks</li>
@@ -533,7 +561,7 @@ setInterval(() => nextSlide(), 5000);
 <p><strong>Deliberately not done:</strong> active scanning, subdomain brute-forcing, scraping beyond passive website fetch for this profile, social-media lookups beyond the web-search results already returned, and keyed tools (Shodan, Censys, VirusTotal, AbuseIPDB, HIBP breach).</p>
 </details>
 <details>
-<p><summary>⚠️ Errors / not checked</summary></p>
+<summary>⚠️ Errors / not checked</summary>
 <ul>
 <li><strong>whois</strong> — `Whois command returned no output` for `herbalzen.co.uk` [whois herbalzen.co.uk]. Registration details above come from RDAP instead, so nothing is lost.</li>
 <li><strong>GDELT news search</strong> — unavailable; SSL/EOF error reaching `data.gdeltproject.org` [gdelt "herbal zen fulham": service_unavailable]. No news-layer data gathered.</li>

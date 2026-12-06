@@ -24,7 +24,9 @@ import argparse
 import html
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 
 # ---------------------------------------------------------------------------
@@ -112,10 +114,18 @@ def md_to_html(markdown: str) -> str:
             i += 1
             continue
 
-        # Details/summary blocks — flush paragraph, output as standalone block
-        if stripped == "<details>" or stripped == "</details>" or stripped == "<summary>" or stripped == "</summary>":
+        # Details/summary blocks — flush paragraph, output as standalone block.
+        # Matches <details>, </details>, and <summary>...</summary> (with or
+        # without content between the tags).
+        if stripped == "<details>" or stripped == "</details>":
             flush_paragraph()
             out.append(stripped)
+            i += 1
+            continue
+        m_summary = re.match(r"^<summary>(.+?)</summary>$", stripped)
+        if m_summary:
+            flush_paragraph()
+            out.append(f"<summary>{inline(m_summary.group(1))}</summary>")
             i += 1
             continue
 
@@ -288,6 +298,23 @@ h1 img {
     margin: 0;
 }
 
+/* Top-right datetime panel (London timezone) */
+.top-panel {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1em;
+}
+.timestamp-panel {
+    background: #eef2f7;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0.5em 1em;
+    font-size: 0.9em;
+    color: #1a3c5a;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 /* Collapsible details (OSINT findings accordion) */
 details {
     margin: 0.5em 0;
@@ -327,6 +354,14 @@ details > * {
 }
 details > p, details > table, details > ul {
     margin-top: 0.5em;
+}
+/* Align bullet text with paragraph text above in details panels */
+details ul {
+    margin-left: 0;
+    padding-left: 1.2em;
+}
+details ul li {
+    margin-left: 0;
 }
 a {
     color: #0066cc;
@@ -484,6 +519,9 @@ WRAPPER = """<!DOCTYPE html>
 <style>{css}</style>
 </head>
 <body>
+<div class="top-panel">
+    <div class="timestamp-panel">{timestamp}</div>
+</div>
 {body}
 {carousel}
 <footer>
@@ -494,7 +532,26 @@ from public pages. No scraping, no login, no unauthorised access. Review before 
 </html>"""
 
 
-def render_page(markdown: str, title: str, carousel_html: str = "") -> str:
+def extract_title(markdown: str) -> str:
+    """Extract a clean page title from the first H1 heading.
+
+    Strips markdown image syntax and trailing section descriptors so the
+    title reads as '<Company> Report'.
+    """
+    m = re.search(r"^#\s+(.+)", markdown, re.MULTILINE)
+    if not m:
+        return "Profile"
+    text = m.group(1).strip()
+    # Remove markdown image syntax: ![alt](url)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)\s*", "", text).strip()
+    # Remove trailing em-dash descriptors like " — OSINT Profile"
+    text = re.sub(r"\s*—.*$", "", text).strip()
+    # Remove trailing parenthetical like "(Fulham)"
+    text = re.sub(r"\s*\([^)]*\)$", "", text).strip()
+    return text + " Report" if "Report" not in text else text
+
+
+def render_page(markdown: str, title: str, carousel_html: str = "", timestamp: str = "") -> str:
     body = md_to_html(markdown)
     # The CAROUSEL marker was escaped by html.escape() during conversion, so
     # look for the escaped form and replace it with the real carousel HTML.
@@ -502,7 +559,7 @@ def render_page(markdown: str, title: str, carousel_html: str = "") -> str:
         body = body.replace("&lt;!-- CAROUSEL --&gt;", carousel_html)
     elif "<!-- CAROUSEL -->" in body:
         body = body.replace("<!-- CAROUSEL -->", "")
-    return WRAPPER.format(title=title, css=CSS, body=body, carousel="")
+    return WRAPPER.format(title=title, css=CSS, body=body, carousel="", timestamp=timestamp)
 
 
 def parse_args() -> argparse.Namespace:
@@ -527,8 +584,11 @@ def main() -> None:
 
     markdown = input_path.read_text(encoding="utf-8")
     # Use the first H1 as the page title
-    m = re.search(r"^#\s+(.+)", markdown, re.MULTILINE)
-    title = m.group(1).strip() if m else "Profile"
+    title = extract_title(markdown)
+
+    # London timestamp, no seconds
+    now_london = datetime.now(ZoneInfo("Europe/London"))
+    timestamp = now_london.strftime("%d %b %Y %H:%M GMT")
 
     # Determine media directory for carousel images
     if args.media_dir:
@@ -538,10 +598,12 @@ def main() -> None:
 
     carousel_html = build_carousel(media_dir)
 
-    html_out = render_page(markdown, title, carousel_html)
+    html_out = render_page(markdown, title, carousel_html, timestamp)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(html_out, encoding="utf-8")
     print(f"HTML written to {output_path}")
+    print(f"Title: {title}")
+    print(f"Timestamp: {timestamp}")
     if carousel_html:
         print(f"Carousel includes images from: {media_dir}")
 
