@@ -54,100 +54,110 @@ _PLACES_DETAILS_FIELDS = (
 _SEARCH_QUERY = "Herbal Zen Acupuncture Chinese Massage 415 North End Road London SW6 1NS"
 
 
-def _fetch_json(url: str) -> dict[str, Any]:
+def _fetch_places_textsearch(api_key: str, query: str) -> dict[str, Any]:
     """
-    Perform a read-only GET to the given URL and return the parsed JSON,
-    or a dict with an "_error" key on any network/API error.
+    Call Places API (New) Text Search via POST.
+    Returns the parsed JSON dict, or a dict with an "_error" key.
     """
+    url = "https://places.googleapis.com/v1/places:searchText"
+    headers = {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": api_key,
+        "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress",
+    }
+    body = json.dumps({"textQuery": query}).encode("utf-8")
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
     try:
-        with urllib.request.urlopen(url, timeout=20) as resp:
-            body = resp.read().decode("utf-8")
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            body_text = resp.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        body_text = exc.read().decode("utf-8", errors="replace")
+        return {"_error": f"HTTP error {exc.code}: {body_text}"}
     except (urllib.error.URLError, OSError) as exc:
         return {"_error": f"network error reaching Google Places API: {exc}"}
     except Exception as exc:  # noqa: BLE001
         return {"_error": f"unexpected error calling Places API: {exc}"}
 
     try:
-        return json.loads(body)
+        return json.loads(body_text)
+    except json.JSONDecodeError as exc:
+        return {"_error": f"invalid JSON from Places API: {exc}"}
+
+
+def _fetch_places_details(api_key: str, place_id: str) -> dict[str, Any]:
+    """
+    Call Places API (New) Place Details via GET.
+    Returns the parsed JSON dict, or a dict with an "_error" key.
+    """
+    url = f"https://places.googleapis.com/v1/places/{place_id}"
+    headers = {
+        "X-Goog-Api-Key": api_key,
+        "X-Goog-FieldMask": "displayName,formattedAddress,formattedPhoneNumber,internationalPhoneNumber,website,types,rating,currentOpeningHours",
+    }
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            body_text = resp.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        body_text = exc.read().decode("utf-8", errors="replace")
+        return {"_error": f"HTTP error {exc.code}: {body_text}"}
+    except (urllib.error.URLError, OSError) as exc:
+        return {"_error": f"network error reaching Google Places API: {exc}"}
+    except Exception as exc:  # noqa: BLE001
+        return {"_error": f"unexpected error calling Places API: {exc}"}
+
+    try:
+        return json.loads(body_text)
     except json.JSONDecodeError as exc:
         return {"_error": f"invalid JSON from Places API: {exc}"}
 
 
 def _find_place_id(api_key: str) -> dict[str, Any]:
     """
-    Use Places API Text Search to find Herbal Zen and return its place_id,
+    Use Places API (New) Text Search to find Herbal Zen and return its place_id,
     or a dict with an "_error" key.
     """
-    params = {
-        "query": _SEARCH_QUERY,
-        "key": api_key,
-        "language": "en-GB",
-        "region": "gb",
-    }
-    url = _PLACES_TEXTSEARCH_URL + "?" + urllib.parse.urlencode(params)
-    data = _fetch_json(url)
+    data = _fetch_places_textsearch(api_key, _SEARCH_QUERY)
 
     if "_error" in data:
         return data
 
-    status = data.get("status")
-    if status != "OK":
-        return {
-            "_error": (
-                f"Places textsearch status '{status}'"
-                + (f": {data.get('error_message', '')}" if data.get("error_message") else "")
-            )
-        }
-
-    results = data.get("results", []) or []
-    if not results:
+    places = data.get("places", []) or []
+    if not places:
         return {"_error": "Places textsearch returned no results for Herbal Zen"}
 
     # Pick the first result — it should be the Herbal Zen clinic in Fulham.
-    first = results[0]
-    return {"place_id": first.get("place_id"), "name": first.get("name")}
+    first = places[0]
+    display_name = first.get("displayName", {})
+    name = display_name.get("text") if isinstance(display_name, dict) else display_name
+    return {"place_id": first.get("id"), "name": name}
 
 
 def _fetch_place_details(api_key: str, place_id: str) -> dict[str, Any]:
     """
-    Fetch detailed info for a place_id via the Places API (legacy Place Details).
+    Fetch detailed info for a place_id via the Places API (New) Place Details.
     Returns the parsed 'result' dict, or a dict with an "_error" key.
     """
-    params = {
-        "place_id": place_id,
-        "fields": _PLACES_DETAILS_FIELDS,
-        "key": api_key,
-        "language": "en-GB",
-        "region": "gb",
-    }
-    url = _PLACES_DETAILS_URL + "?" + urllib.parse.urlencode(params)
-    data = _fetch_json(url)
-
-    if "_error" in data:
-        return data
-
-    status = data.get("status")
-    if status != "OK":
-        return {
-            "_error": (
-                f"Places details status '{status}'"
-                + (f": {data.get('error_message', '')}" if data.get("error_message") else "")
-            )
-        }
-
-    return data.get("result", {}) or {}
+    return _fetch_places_details(api_key, place_id)
 
 
 def _map_place_result(result: dict[str, Any]) -> dict[str, Any]:
-    """Map a Google Places API 'result' object onto the detail schema."""
-    opening = result.get("opening_hours") or {}
-    place_id = result.get("place_id", "")
+    """Map a Google Places API (New) 'result' object onto the detail schema."""
+    opening = result.get("currentOpeningHours") or {}
+    place_id = result.get("name", "")
+    # New API returns "places/ChIJ..." — strip the prefix.
+    if place_id.startswith("places/"):
+        place_id = place_id[len("places/"):]
+    display_name = result.get("displayName", {})
+    name = display_name.get("text") if isinstance(display_name, dict) else display_name
+    # New API uses weekdayDescriptions instead of weekdayText.
+    weekday_text = opening.get("weekdayDescriptions") or opening.get("weekdayText")
     return {
-        "name": result.get("name"),
-        "address": result.get("formatted_address"),
+        "name": name,
+        "address": result.get("formattedAddress"),
         "postcode": None,
-        "phone": result.get("formatted_phone_number"),
-        "international_phone": result.get("international_phone_number"),
+        "phone": result.get("formattedPhoneNumber"),
+        "international_phone": result.get("internationalPhoneNumber"),
         "website": result.get("website"),
         "category": (
             ", ".join(result.get("types", [])) if result.get("types") else None
@@ -159,7 +169,7 @@ def _map_place_result(result: dict[str, Any]) -> dict[str, Any]:
             if place_id
             else None
         ),
-        "hours": opening.get("weekday_text") if opening.get("weekday_text") else None,
+        "hours": weekday_text,
         "live": True,
         "source": "live Places API",
         "collected_on": date.today().isoformat(),

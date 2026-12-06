@@ -14,7 +14,7 @@ _Generated 06 December 2026 by Project Redress (UK jurisdiction). Read-only prof
 - **Website:** https://www.herbalzen.co.uk/
 - **About Us:** https://new.herbalzen.co.uk/about-us/
 - **Category:** Acupuncture Clinic / Alternative & Complementary Medicines
-- **Place ID:** ChIJ-not-set
+- **Place ID:** None
 
 ### Services observed
 - Acupuncture
