@@ -114,16 +114,24 @@ a[target="_blank"]::after {
     position: relative;
     top: -1px;
 }
-table {
+.table-wrap {
+    overflow-x: auto;
+    margin: 1em 0;
+}
+.table-wrap table {
     border-collapse: collapse;
     width: 100%;
-    margin: 1em 0;
     font-size: 0.95em;
+    table-layout: fixed;
+    margin: 0;
 }
 th, td {
     border: 1px solid #ccc;
     padding: 0.6em 0.8em;
     text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 th {
     background: #f4f4f4;
@@ -276,7 +284,7 @@ footer.seedai-footer {
 </head>
 <body>
 <div class="top-panel">
-    <div class="timestamp-panel">06 Dec 2026 15:09 GMT</div>
+    <div class="timestamp-panel">06 Dec 2026 15:14 GMT</div>
 </div>
 <h1><img src="media/Herbal-Zen-02-01.png" alt="Herbal Zen logo"> Herbal Zen (Fulham) — Profile</h1>
 <h2>🎯 Target identification</h2>
@@ -396,7 +404,7 @@ setInterval(() => nextSlide(), 5000);
 </p>
 <h2>📱 Socials &amp; directory listings — visible content</h2>
 <p>All fetched passively; no login, no scraping, no active enumeration.</p>
-<table>
+<div class="table-wrap"><table>
 <thead><tr>
 <th>Source</th>
 <th>Visible info</th>
@@ -434,7 +442,7 @@ setInterval(() => nextSlide(), 5000);
 <td><strong>findglocal</strong></td>
 <td>Not fetched beyond the search-result link.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h2>📍 Google Maps business details</h2>
 <ul>
 <li><strong>Name:</strong> Herbal Zen</li>
@@ -472,7 +480,7 @@ setInterval(() => nextSlide(), 5000);
 <details>
 <summary>🔍 OSINT findings (passive, keyless)</summary>
 <p><strong>Exposure grade: D — score 52/100</strong> [exposure herbalzen.co.uk]</p>
-<table>
+<div class="table-wrap"><table>
 <thead><tr>
 <th>Finding</th>
 <th>Severity</th>
@@ -575,7 +583,7 @@ setInterval(() => nextSlide(), 5000);
 <td>`google-site-verification=L09dNAc5-kRgh7xUCZSK9rUhtMwjtZOQ8tqplxmg12w`</td>
 <td>[dns herbalzen.co.uk]</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <details>
 <summary>🛠️ Tools used</summary>

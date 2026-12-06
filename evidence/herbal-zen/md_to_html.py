@@ -134,7 +134,7 @@ def md_to_html(markdown: str) -> str:
             flush_paragraph()
             cells = [c.strip() for c in stripped.strip("|").split("|")]
             if not in_table:
-                out.append("<table>")
+                out.append('<div class="table-wrap"><table>')
                 in_table = True
                 table_header_done = False
             if not table_header_done:
@@ -153,7 +153,7 @@ def md_to_html(markdown: str) -> str:
 
         # End of table
         if in_table and not stripped.startswith("|"):
-            out.append("</tbody></table>")
+            out.append("</tbody></table></div>")
             in_table = False
             table_header_done = False
 
@@ -188,7 +188,7 @@ def md_to_html(markdown: str) -> str:
     if in_list:
         out.append("</ul>")
     if in_table:
-        out.append("</tbody></table>")
+        out.append("</tbody></table></div>")
 
     return "\n".join(out)
 
@@ -378,16 +378,24 @@ a[target="_blank"]::after {
     position: relative;
     top: -1px;
 }
-table {
+.table-wrap {
+    overflow-x: auto;
+    margin: 1em 0;
+}
+.table-wrap table {
     border-collapse: collapse;
     width: 100%;
-    margin: 1em 0;
     font-size: 0.95em;
+    table-layout: fixed;
+    margin: 0;
 }
 th, td {
     border: 1px solid #ccc;
     padding: 0.6em 0.8em;
     text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 th {
     background: #f4f4f4;
