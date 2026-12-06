@@ -129,7 +129,7 @@ Trustpilot listing found for Herbalzen:
 - **Website:** www.herbalzen.co.uk
 - **TrustScore:** 3.7 (displayed as 3.5 out of 5 stars)
 - **Total reviews:** 1
-- **Star rating breakdown:** 5-star: 100%, 4-star: 0%, 3-star: 0%, 2-star: 0%, 1-star: 0%
+- **Star rating breakdown:** 5-star: 1 of 1 (100%), 4-star: 0 of 1 (0%), 3-star: 0 of 1 (0%), 2-star: 0 of 1 (0%), 1-star: 0 of 1 (0%)
 - **Recent review:** Tomasz Karasiewicz (GB), posted Feb 20, 2026 — 5 stars — "We will definitely come back – highly recommended acupuncture and massage." Attended the Hackney clinic at 419 Mare Street for several weeks; combined massage with acupuncture for spine and joint pain, muscle tension, and adhesions. Recommended Marie for massage and Dr Wong for acupuncture; called prices reasonable for quality provided.
 
 **URL:** [www.trustpilot.com/review/www.herbalzen.co.uk](https://www.trustpilot.com/review/www.herbalzen.co.uk)

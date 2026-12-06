@@ -427,7 +427,7 @@ SOCIALS_HARDCODED: dict[str, dict[str, Any]] = {
         "website": "www.herbalzen.co.uk",
         "trust_score": "3.7 (displayed as 3.5 out of 5 stars)",
         "total_reviews": 1,
-        "star_breakdown": "5-star: 100%, 4-star: 0%, 3-star: 0%, 2-star: 0%, 1-star: 0%",
+        "star_breakdown": "5-star: 1 of 1 (100%), 4-star: 0 of 1 (0%), 3-star: 0 of 1 (0%), 2-star: 0 of 1 (0%), 1-star: 0 of 1 (0%)",
         "recent_review": (
             "Tomasz Karasiewicz (GB), posted Feb 20, 2026 — 5 stars — "
             "'We will definitely come back – highly recommended acupuncture and massage.' "
