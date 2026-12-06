@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""
+herbal_zen_profile.py — Hardcoded OSINT profile for Herbal Zen (Fulham).
+
+Contains hardcoded functions returning the Google Maps business details and
+social/directory listings gathered for Herbal Zen, 415 North End Road,
+London (Fulham), SW6 1NS.
+
+Read-only: writes files to disk only. Never sends emails, never submits web
+forms, never contacts any organisation. No scraping, no active enumeration,
+no unauthorised access (Computer Misuse Act 1990 ss.1-3).
+
+Live Google Maps lookups require a Google Places API key
+(GOOGLE_MAPS_API_KEY env var) and a Place ID. Without a key, the function
+returns the hardcoded observed details and flags them as such.
+
+Usage:
+    python scripts/herbal_zen_profile.py \
+        --output evidence/herbal-zen/google_maps_and_socials.md
+
+Outputs a Markdown profile ready for your review. Nothing is sent automatically.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+
+# ---------------------------------------------------------------------------
+# Hardcoded Google Maps business details (observed via public listings).
+# ---------------------------------------------------------------------------
+# Note: These values were observed from public directory/listing pages
+# (All In London, Fresha, chamberofcommerce.uk). They are hardcoded here so
+# the function works offline. To refresh from live Google Maps, set
+# GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID and flip USE_LIVE_API = True.
+
+USE_LIVE_API = False
+GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "")
+GOOGLE_MAPS_PLACE_ID = os.getenv("GOOGLE_MAPS_PLACE_ID", "")
+
+GOOGLE_MAPS_DETAILS_HARDCODED: dict[str, Any] = {
+    "name": "Herbal Zen",
+    "also_known_as": [
+        "Herbal Zen Acupuncture Chinese Massage",
+        "Herbal Zen Acupuncture Chinese Massage TCM Clinic",
+        "Herbal zen Fulham (Dr China)",
+    ],
+    "address": "415 North End Road, West Kensington / Fulham Broadway, London, SW6 1NS, United Kingdom",
+    "street_number": "415",
+    "road": "North End Road",
+    "area": "Fulham Broadway / West Kensington",
+    "postcode": "SW6 1NS",
+    "country": "United Kingdom",
+    "phone": "020 7386 0888",
+    "international_phone": "+44 20 7386 0888",
+    "website": "https://www.herbalzen.co.uk/",
+    "about_us_url": "https://new.herbalzen.co.uk/about-us/",
+    "category": "Acupuncture Clinic / Alternative & Complementary Medicines",
+    "traditional_chinese_medicine": True,
+    "services_observed": [
+        "Acupuncture",
+        "Chinese Massage",
+        "Herbal Remedies",
+        "Chinese Herbal Therapy",
+        "Moxibustion",
+        "Cupping Therapy",
+        "Pregnancy Massage",
+        "Medical Massage (Acupressure)",
+        "Hypnotherapy",
+        "Ear Candle Treatment",
+        "Reflexology",
+        "FREE Consultation",
+        "21 Day Metabolic Cleanse",
+    ],
+    "hours_observed": {
+        "note": "Hours vary across listings; treat as approximate.",
+        "fresha": "Open daily, Monday through Sunday, 10:00 AM - 11:00 PM",
+        "chamberofcommerce": {
+            "sunday": "10:00 AM - 10:00 AM (likely data error)",
+            "monday": "10:00 AM - 7:00 PM",
+            "tuesday": "10:00 AM - 7:00 PM",
+            "wednesday": "10:00 AM - 10:00 AM (likely data error)",
+            "thursday": "10:00 AM - 10:00 AM (likely data error)",
+            "friday": "10:00 AM - 10:00 AM (likely data error)",
+            "saturday": "10:00 AM - 10:00 AM (likely data error)",
+        },
+    },
+    "place_id": GOOGLE_MAPS_PLACE_ID or "ChIJ-not-set",
+    "rating": None,
+    "reviews": None,
+    "source": "hardcoded (observed from public listings; not live Google Maps API)",
+    "collected_on": "2026-12-06",
+}
+
+
+def get_google_maps_details() -> dict[str, Any]:
+    """
+    Return Google Maps business details for Herbal Zen.
+
+    When GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID are set and
+    USE_LIVE_API is True, this would call the Google Places API. Otherwise it
+    returns the hardcoded observed details, flagged as such.
+    """
+    if USE_LIVE_API and GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID:
+        # Live lookup path — intentionally not implemented here to avoid an
+        # unauthenticated network call. Wire in requests to the Places API
+        # (places/details) with your own key if you want live data.
+        raise NotImplementedError(
+            "Live Google Maps lookups are not wired in. Set USE_LIVE_API=False "
+            "to use hardcoded observed details, or implement the Places API call "
+            "using GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID."
+        )
+
+    details = dict(GOOGLE_MAPS_DETAILS_HARDCODED)
+    details["live"] = False
+    details["note"] = (
+        "Returned hardcoded observed details. For live Google Maps data, provide "
+        "GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID and implement a Places API call."
+    )
+    return details
+
+
+# ---------------------------------------------------------------------------
+# Hardcoded socials & directory listings (observed via public pages).
+# ---------------------------------------------------------------------------
+SOCIALS_HARDCODED: dict[str, dict[str, Any]] = {
+    "facebook": {
+        "url": "https://www.facebook.com/herbalzenuk/",
+        "handle": "herbalzenuk",
+        "visible_name": "Herbal Zen | London",
+        "visible_details": (
+            "Only the page name is visible. Address, phone, hours, description, "
+            "posts, website, and category are behind Facebook's login wall."
+        ),
+        "source": "observed (public page, behind login wall)",
+    },
+    "about_us": {
+        "url": "https://new.herbalzen.co.uk/about-us/",
+        "type": "subdomain",
+        "visible_details": (
+            "Traditional Chinese Medicine (TCM) clinic. Services: acupuncture, "
+            "massage, herbal remedies, Chinese herbal therapy, moxibustion, "
+            "cupping therapy, pregnancy massage, medical massage (acupressure), "
+            "hypnotherapy, ear candle treatment, reflexology, FREE consultation, "
+            "21 Day Metabolic Cleanse. Staff: 'highly experienced Chinese medical "
+            "doctors and massage therapists' (no individual names). Location given "
+            "as 'London and Surrey' (no street address)."
+        ),
+        "source": "observed (public page)",
+    },
+    "all_in_london": {
+        "url": "https://www.allinlondon.co.uk/directory/alternative-complementary-medicines/254621-herbal-zen",
+        "address": "415 North End Road, West Kensington, London, SW6 1NS",
+        "phone": "020 7386 0888",
+        "website": "http://www.herbalzen.co.uk",
+        "category": "Alternative & Complementary Medicines",
+        "visible_details": "Listed near Fulham Broadway Tube Station (0.27 miles). No hours or reviews shown.",
+        "source": "observed (public directory)",
+    },
+    "fresha": {
+        "url": "https://www.fresha.com/lvp/herbal-zen-acupuncture-chinese-massage-north-end-road-A8518K",
+        "address": "415 North End Rd, London SW6 1NS, United Kingdom",
+        "phone": "+442073860888",
+        "website": "https://www.herbalzen.co.uk/",
+        "hours": "Open daily, Monday through Sunday, 10:00 AM - 11:00 PM",
+        "visible_details": (
+            "Acupuncture listed; Chinese Massage in business name. Note: 'The "
+            "business is not currently affiliated with or partnered with Fresha.' "
+            "No prices, description, reviews, or socials."
+        ),
+        "source": "observed (public listing)",
+    },
+    "treatwell": {
+        "url": "https://www.treatwell.co.uk/place/herbal-zen-acupuncture-chinese-massage-london/",
+        "visible_details": "No content returned (page empty).",
+        "source": "observed (no content)",
+    },
+    "chamberofcommerce_uk": {
+        "url": (
+            "https://www.chamberofcommerce.uk/business-directory/england/"
+            "fulham-broadway/acupuncture-clinic/3145166-herbal-zen-fulham-dr-china-"
+            "acupuncture-chinese-massage-tcm-clinic-sw6"
+        ),
+        "name": "Herbal zen Fulham (Dr China) Acupuncture Chinese Massage TCM Clinic SW6",
+        "address": "415a North End Rd, Fulham Broadway, SW6 1NS",
+        "phone": "(207) 386-0888",
+        "website": "https://www.herbalzen.co.uk/",
+        "category": "Acupuncture Clinic",
+        "visible_details": "Hours listed (Sunday and Wed-Sat show 10:00 AM-10:00 AM, likely a data error).",
+        "source": "observed (public directory)",
+    },
+    "findglocal": {
+        "url": "https://www.findglocal.com/GB/London/109511008096903/Herbal-Zen",
+        "visible_details": "Link only; not fetched.",
+        "source": "link only",
+    },
+}
+
+
+def get_socials() -> dict[str, dict[str, Any]]:
+    """
+    Return hardcoded socials & directory listings for Herbal Zen.
+
+    All entries were observed from public pages. None required login or scraping.
+    Entries marked 'behind login wall' or 'no content' reflect what was actually
+    visible at collection time.
+    """
+    socials = dict(SOCIALS_HARDCODED)
+    socials["_meta"] = {
+        "collected_on": "2026-12-06",
+        "method": "passive observation of public pages",
+        "note": "No scraping, no login, no active enumeration. Some platforms return "
+        "little or no content without authentication.",
+    }
+    return socials
+
+
+# ---------------------------------------------------------------------------
+# Output rendering
+# ---------------------------------------------------------------------------
+def render_markdown(gmaps: dict[str, Any], socials: dict[str, Any]) -> str:
+    lines: list[str] = []
+    lines.append("# Herbal Zen (Fulham) — Google Maps & Socials Profile")
+    lines.append("")
+    lines.append(
+        f"_Generated {date.today().strftime('%d %B %Y')} by Project Redress "
+        "(UK jurisdiction). Read-only profile; nothing is sent automatically._"
+    )
+    lines.append("")
+
+    lines.append("## Google Maps Business Details")
+    lines.append("")
+    lines.append(f"- **Source:** {gmaps.get('source')}")
+    lines.append(f"- **Live API:** {gmaps.get('live')}")
+    lines.append(f"- **Name:** {gmaps.get('name')}")
+    lines.append(f"- **Also known as:** {', '.join(gmaps.get('also_known_as', []))}")
+    lines.append(f"- **Address:** {gmaps.get('address')}")
+    lines.append(f"- **Postcode:** {gmaps.get('postcode')}")
+    lines.append(f"- **Phone:** {gmaps.get('phone')}  ({gmaps.get('international_phone')})")
+    lines.append(f"- **Website:** {gmaps.get('website')}")
+    lines.append(f"- **About Us:** {gmaps.get('about_us_url')}")
+    lines.append(f"- **Category:** {gmaps.get('category')}")
+    lines.append(f"- **Place ID:** {gmaps.get('place_id')}")
+    lines.append("")
+    if gmaps.get("services_observed"):
+        lines.append("### Services observed")
+        for svc in gmaps["services_observed"]:
+            lines.append(f"- {svc}")
+        lines.append("")
+    if gmaps.get("hours_observed"):
+        lines.append("### Hours observed (approximate, varies by listing)")
+        hours = gmaps["hours_observed"]
+        lines.append(f"- Note: {hours.get('note')}")
+        lines.append(f"- Fresha: {hours.get('fresha')}")
+        com = hours.get("chamberofcommerce", {})
+        for day in ("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"):
+            if com.get(day):
+                lines.append(f"- {day.capitalize()}: {com[day]}")
+        lines.append("")
+
+    lines.append("## Socials & Directory Listings")
+    lines.append("")
+    for platform, info in socials.items():
+        if platform == "_meta":
+            continue
+        lines.append(f"### {platform}")
+        lines.append(f"- **URL:** {info.get('url')}")
+        if info.get("handle"):
+            lines.append(f"- **Handle:** {info.get('handle')}")
+        if info.get("address"):
+            lines.append(f"- **Address:** {info.get('address')}")
+        if info.get("phone"):
+            lines.append(f"- **Phone:** {info.get('phone')}")
+        if info.get("website"):
+            lines.append(f"- **Website:** {info.get('website')}")
+        if info.get("category"):
+            lines.append(f"- **Category:** {info.get('category')}")
+        if info.get("hours"):
+            lines.append(f"- **Hours:** {info.get('hours')}")
+        if info.get("visible_name"):
+            lines.append(f"- **Visible name:** {info.get('visible_name')}")
+        if info.get("visible_details"):
+            lines.append(f"- **Visible details:** {info.get('visible_details')}")
+        if info.get("name") and info.get("name") != socials.get(platform, {}).get("visible_name"):
+            lines.append(f"- **Listing name:** {info.get('name')}")
+        lines.append(f"- **Source:** {info.get('source')}")
+        lines.append("")
+
+    lines.append("## Meta")
+    lines.append(f"- Collected on: {socials.get('_meta', {}).get('collected_on')}")
+    lines.append(f"- Method: {socials.get('_meta', {}).get('method')}")
+    lines.append(f"- Note: {socials.get('_meta', {}).get('note')}")
+    lines.append("")
+    lines.append(
+        "*All data passively observed from public pages. No scraping, no login, "
+        "no unauthorised access. Review before use.*"
+    )
+    return "\n".join(lines)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Render a hardcoded Google Maps + socials profile for Herbal Zen (Fulham)"
+    )
+    parser.add_argument(
+        "--output",
+        required=True,
+        help="Output Markdown file path (e.g. evidence/herbal-zen/google_maps_and_socials.md)",
+    )
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+
+    gmaps = get_google_maps_details()
+    socials = get_socials()
+
+    markdown = render_markdown(gmaps, socials)
+
+    out_path = Path(args.output)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(markdown, encoding="utf-8")
+
+    print(f"Profile written to {out_path}")
+    print(f"Business: {gmaps['name']} — {gmaps['address']}")
+    print(f"Phone: {gmaps['phone']}  Website: {gmaps['website']}")
+    print(f"Socials entries: {len([k for k in socials if k != '_meta'])}")
+    print("\nNext steps (you must do these yourself):")
+    print("  1. Review the output file")
+    print("  2. For live Google Maps data, set GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID")
+    print("     and implement a Places API call in get_google_maps_details()")
+
+
+if __name__ == "__main__":
+    main()
