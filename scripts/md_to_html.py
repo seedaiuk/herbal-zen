@@ -10,9 +10,9 @@ rendered as a slideshow carousel.
 
 Usage:
     python scripts/md_to_html.py \
-        --input evidence/herbal-zen/profile.md \
-        --output evidence/herbal-zen/index.html \
-        --media-dir evidence/herbal-zen/media
+        --input matters/herbal-zen/profile.md \
+        --output matters/herbal-zen/index.html \
+        --media-dir matters/herbal-zen/media
 
 Read-only: reads the Markdown file and writes HTML to disk. No network
 calls, no emails, no external submissions.
