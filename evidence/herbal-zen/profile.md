@@ -61,15 +61,51 @@ All content below was fetched passively from https://new.herbalzen.co.uk/ — no
 
 All fetched passively; no login, no scraping, no active enumeration.
 
-| Source | Visible info |
-|---|---|
-| **Facebook** [herbalzenuk](https://www.facebook.com/herbalzenuk/) | Only the page name "Herbal Zen | London" is visible. No address, phone, hours, description, posts, website, or category — the rest is behind Facebook's login wall. |
-| **About Us** [new.herbalzen.co.uk/about-us](https://new.herbalzen.co.uk/about-us/) | Business: Herbal Zen, a Traditional Chinese Medicine (TCM) clinic "reconnect[ing] you with your optimal health" using "techniques from ancient Chinese medicine and philosophy." Services: acupuncture, massage, herbal remedies, Chinese herbal therapy, moxibustion, cupping therapy, pregnancy massage, medical massage (acupressure), hypnotherapy, ear candle treatment, reflexology, FREE consultation, 21 Day Metabolic Cleanse. Staff: "highly experienced Chinese medical doctors and massage therapists" (no individual names). Location given as "London and Surrey" (no street address). No phone, email, hours, or social links visible. |
-| **All In London** | Address: 415 North End Road, West Kensington, London, SW6 1NS. Phone: 020 7386 0888. Website: http://www.herbalzen.co.uk. Category: Alternative & Complementary Medicines. Listed near Fulham Broadway Tube Station (0.27 miles). No hours or reviews shown. |
-| **Fresha** | Address: 415 North End Rd, London SW6 1NS. Phone: +442073860888 ("Call to book"). Website: https://www.herbalzen.co.uk/. Hours: open daily Mon–Sun, 10:00 AM – 11:00 PM. Services: acupuncture listed; Chinese Massage in business name. Note: "The business is not currently affiliated with or partnered with Fresha." No prices, description, reviews, or socials. |
-| **Treatwell** | No content returned (page empty). |
-| **chamberofcommerce.uk** | Name: "Herbal zen Fulham (Dr China) Acupuncture Chinese Massage TCM Clinic SW6". Address: 415a North End Rd, Fulham Broadway, SW6 1NS. Phone: (207) 386-0888. Website: https://www.herbalzen.co.uk/. Category: Acupuncture Clinic. Hours listed (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error). |
-| **findglocal** | Not fetched beyond the search-result link. |
+<details>
+<summary>📘 Facebook (herbalzenuk)</summary>
+
+Only the page name "Herbal Zen | London" is visible. No address, phone, hours, description, posts, website, or category — the rest is behind Facebook's login wall.
+
+**URL:** [facebook.com/herbalzenuk/](https://www.facebook.com/herbalzenuk/)
+</details>
+
+<details>
+<summary>📄 About Us (subdomain)</summary>
+
+Business: Herbal Zen, a Traditional Chinese Medicine (TCM) clinic "reconnect[ing] you with your optimal health" using "techniques from ancient Chinese medicine and philosophy." Services: acupuncture, massage, herbal remedies, Chinese herbal therapy, moxibustion, cupping therapy, pregnancy massage, medical massage (acupressure), hypnotherapy, ear candle treatment, reflexology, FREE consultation, 21 Day Metabolic Cleanse. Staff: "highly experienced Chinese medical doctors and massage therapists" (no individual names). Location given as "London and Surrey" (no street address). No phone, email, hours, or social links visible.
+
+**URL:** [new.herbalzen.co.uk/about-us/](https://new.herbalzen.co.uk/about-us/)
+</details>
+
+<details>
+<summary>🏛️ All In London (directory)</summary>
+
+Address: 415 North End Road, West Kensington, London, SW6 1NS. Phone: 020 7386 0888. Website: http://www.herbalzen.co.uk. Category: Alternative & Complementary Medicines. Listed near Fulham Broadway Tube Station (0.27 miles). No hours or reviews shown.
+</details>
+
+<details>
+<summary>💇 Fresha (directory)</summary>
+
+Address: 415 North End Rd, London SW6 1NS. Phone: +442073860888 ("Call to book"). Website: https://www.herbalzen.co.uk/. Hours: open daily Mon–Sun, 10:00 AM – 11:00 PM. Services: acupuncture listed; Chinese Massage in business name. Note: "The business is not currently affiliated with or partnered with Fresha." No prices, description, reviews, or socials.
+</details>
+
+<details>
+<summary>💆 Treatwell (directory)</summary>
+
+No content returned (page empty).
+</details>
+
+<details>
+<summary>🏢 chamberofcommerce.uk (directory)</summary>
+
+Name: "Herbal zen Fulham (Dr China) Acupuncture Chinese Massage TCM Clinic SW6". Address: 415a North End Rd, Fulham Broadway, SW6 1NS. Phone: (207) 386-0888. Website: https://www.herbalzen.co.uk/. Category: Acupuncture Clinic. Hours listed (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).
+</details>
+
+<details>
+<summary>🔍 findglocal (directory)</summary>
+
+Link only; not fetched beyond the search-result link.
+</details>
 
 ## 📍 Google Maps business details
 
