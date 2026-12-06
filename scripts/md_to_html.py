@@ -361,7 +361,7 @@ details > p, details > table, details > ul {
 /* Align bullet text with paragraph text above in details panels */
 details ul {
     margin-left: 0;
-    padding-left: 1.2em;
+    padding-left: 2em;
 }
 details ul li {
     margin-left: 0;
