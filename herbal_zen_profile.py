@@ -41,7 +41,7 @@ from typing import Any
 # Flip this to True once you have enabled the Places API in Google Cloud and
 # set GOOGLE_MAPS_API_KEY in your environment. No Place ID is needed now —
 # the script finds Herbal Zen by name + address automatically.
-USE_LIVE_API = False
+USE_LIVE_API = True
 
 _PLACES_TEXTSEARCH_URL = "https://maps.googleapis.com/maps/api/place/textsearch/json"
 _PLACES_DETAILS_URL = "https://maps.googleapis.com/maps/api/place/details/json"
