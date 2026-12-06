@@ -39,12 +39,12 @@ All content below was fetched passively from https://new.herbalzen.co.uk/ — no
 
 ### Pricing (Fulham)
 
-| Treatment | Listed Duration & Price | Other Details |
-|---|---|---|
-| Acupuncture | 30 mins — £40 | Also offered alongside TCM, moxibustion, and herbal therapy |
-| Therapeutic / Chinese Massage | 1 hr — £65 | Includes deep tissue, back/neck/shoulders, foot, head, and face massage |
-| Cupping Therapy | 20 mins — £25 | Offered as standalone or alongside acupuncture/massage |
-| Acupuncture & Massage | — | Combined treatment available |
+| Treatment | Listed Duration & Price | Other Details | Source |
+|---|---|---|---|
+| Acupuncture | 30 mins — £40 | Also offered alongside TCM, moxibustion, and herbal therapy | Treatwell |
+| Therapeutic / Chinese Massage | 1 hr — £65 | Includes deep tissue, back/neck/shoulders, foot, head, and face massage | Treatwell |
+| Cupping Therapy | 20 mins — £25 | Offered as standalone or alongside acupuncture/massage | Treatwell |
+| Acupuncture & Massage | 1 hr 30 mins — £105 | Combined treatment | Treatwell |
 
 ### Conditions treated
 
@@ -105,7 +105,13 @@ Address: 415 North End Rd, London SW6 1NS. Phone: +442073860888 ("Call to book")
 <details>
 <summary>💆 Treatwell (directory)</summary>
 
-Holds a 4.8 rating across 60 reviews on Treatwell, with high marks for Chinese, back/neck/shoulder, face, and foot massage.
+**Rating/reviews:** No reviews visible on the Treatwell page. A Google Gemini search previously returned "4.8 rating across 60 reviews" — this was incorrect; the Treatwell page shows no reviews.
+
+**Pricing from Treatwell:**
+- Cupping Therapy: 20 mins — £25
+- Acupuncture: 30 mins — £40
+- Therapeutic Massage: 1 hr — £65
+- Acupuncture & Massage: 1 hr 30 mins — £105
 
 **URL:** [treatwell.co.uk/place/herbal-zen-acupuncture-chinese-massage-london/](https://www.treatwell.co.uk/place/herbal-zen-acupuncture-chinese-massage-london/)
 </details>
