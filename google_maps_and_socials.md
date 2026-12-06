@@ -4,8 +4,45 @@ _Generated 06 December 2026 by Project Redress (UK jurisdiction). Read-only prof
 
 ## Google Maps Business Details
 
-- **Source:** hardcoded (observed from public listings; not live Places API)
+- **Source:** hardcoded (live Places details failed: HTTP error 400: {
+  "error": {
+    "code": 400,
+    "message": "Request contains an invalid argument.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.BadRequest",
+        "fieldViolations": [
+          {
+            "field": "displayName,formattedAddress,formattedPhoneNumber,internationalPhoneNumber,website,types,rating,currentOpeningHours",
+            "description": "Error expanding 'fields' parameter. Cannot find matching fields for path 'formattedPhoneNumber'."
+          }
+        ]
+      }
+    ]
+  }
+}
+); observed from public listings
 - **Live API:** False
+- **Live error:** HTTP error 400: {
+  "error": {
+    "code": 400,
+    "message": "Request contains an invalid argument.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.BadRequest",
+        "fieldViolations": [
+          {
+            "field": "displayName,formattedAddress,formattedPhoneNumber,internationalPhoneNumber,website,types,rating,currentOpeningHours",
+            "description": "Error expanding 'fields' parameter. Cannot find matching fields for path 'formattedPhoneNumber'."
+          }
+        ]
+      }
+    ]
+  }
+}
+
 - **Name:** Herbal Zen
 - **Also known as:** Herbal Zen Acupuncture Chinese Massage, Herbal Zen Acupuncture Chinese Massage TCM Clinic, Herbal zen Fulham (Dr China)
 - **Address:** 415 North End Road, West Kensington / Fulham Broadway, London, SW6 1NS, United Kingdom

@@ -92,7 +92,7 @@ def _fetch_places_details(api_key: str, place_id: str) -> dict[str, Any]:
     url = f"https://places.googleapis.com/v1/places/{place_id}"
     headers = {
         "X-Goog-Api-Key": api_key,
-        "X-Goog-FieldMask": "displayName,formattedAddress,formattedPhoneNumber,internationalPhoneNumber,website,types,rating,currentOpeningHours",
+        "X-Goog-FieldMask": "displayName,formattedAddress,internationalPhoneNumber,website,types,rating,currentOpeningHours",
     }
     req = urllib.request.Request(url, headers=headers, method="GET")
     try:
@@ -156,7 +156,7 @@ def _map_place_result(result: dict[str, Any]) -> dict[str, Any]:
         "name": name,
         "address": result.get("formattedAddress"),
         "postcode": None,
-        "phone": result.get("formattedPhoneNumber"),
+        "phone": result.get("internationalPhoneNumber"),
         "international_phone": result.get("internationalPhoneNumber"),
         "website": result.get("website"),
         "category": (
