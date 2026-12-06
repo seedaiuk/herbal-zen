@@ -159,6 +159,8 @@ All passive and keyless, run via `uvx --from openosint==2.38.2 openosint --json 
 
 ## 📋 Bottom line
 
-Herbal Zen is a small Fulham TCM/acupuncture clinic whose domain is ~6.8 years old on One.com with working TLS, but its email authentication is weak — **no SPF and no DMARC**, so `@herbalzen.co.uk` is spoofable, and several basic HTTP security headers are missing. That is the clearest actionable exposure.
+Herbal Zen is a Traditional Chinese Medicine (TCM) clinic based at 415 North End Road, Fulham Broadway, London SW6 1NS, offering acupuncture, Chinese herbal therapy, moxibustion, cupping therapy, pregnancy massage, medical massage (acupressure), hypnotherapy, ear candle treatment, reflexology, and a FREE consultation. The clinic treats a wide range of conditions including gastrointestinal diseases, arthritis, sciatica, stress, depression, insomnia, diabetes, eczema, infertility, and autoimmune disorders. Operating hours are approximately 9:30 am–6:30 pm Mon–Thu and 11:00 am–5:00 pm Fri–Sun. The clinic maintains a web presence at herbalzen.co.uk and is listed on directory platforms including All In London, Fresha, Treatwell, and chamberofcommerce.uk, with a Facebook page at facebook.com/herbalzenuk/. Contact phone: 020 7386 0888.
+
+**Google Maps rating:** Not retrieved — live Places API lookup was not enabled (no API key configured). The domain's TLS certificate is valid (Let's Encrypt, TLSv1.3) and the domain has been registered since 2020-03-02 with One.com A/S. Email authentication is weak: no SPF and no DMARC records are published, making `@herbalzen.co.uk` spoofable, and several basic HTTP security headers (HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy) are missing.
 
 *Generated as part of the Project Redress evidence folder (UK jurisdiction). All gathering passive and lawful under the Computer Misuse Act 1990 — no unauthorised access, no hack-back.*
