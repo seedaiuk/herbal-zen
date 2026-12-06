@@ -317,7 +317,7 @@ h1 img {
 
 /* Collapsible details (OSINT findings accordion) */
 details {
-    margin: 0.5em 0;
+    margin: 0;
     border: 1px solid #ccc;
     border-radius: 6px;
     overflow: hidden;
@@ -331,7 +331,7 @@ summary {
     cursor: pointer;
     outline: none;
     list-style: none;
-    margin: 0.5em 0 0.5em 0;
+    margin: 0;
 }
 summary::-webkit-details-marker {
     display: none;
@@ -353,7 +353,7 @@ details > * {
     padding: 0 1em 1em 1em;
 }
 details > p, details > table, details > ul {
-    margin-top: 0.5em;
+    margin-top: 0;
 }
 /* Align bullet text with paragraph text above in details panels */
 details ul {
@@ -441,6 +441,13 @@ footer.seedai-footer {
     font-size: 0.85em;
     color: #555;
     line-height: 1.5;
+}
+
+/* Star rating (inline SVG) */
+.stars {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
 }
 
 /* Carousel styles */
@@ -532,6 +539,51 @@ footer.seedai-footer {
 """
 
 
+# ---------------------------------------------------------------------------
+# Star rating SVG (supports fractional / half stars)
+# ---------------------------------------------------------------------------
+_star_counter = 0
+
+
+def _single_star(fill: float) -> str:
+    """Return one SVG star. `fill` is 0.0 (empty) to 1.0 (full)."""
+    global _star_counter
+    _star_counter += 1
+    cid = f"starclip-{_star_counter}"
+    clip_x = 3 + fill * 18
+    star_path = (
+        "M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 "
+        "L10 13 L5 17 L7 11 L3 7 L9 7 Z"
+    )
+    return (
+        f'<svg width="16" height="16" viewBox="0 0 24 24" '
+        f'aria-hidden="true" focusable="false">'
+        f'<defs><clipPath id="{cid}"><rect x="0" y="0" '
+        f'width="{clip_x:.2f}" height="24"/></clipPath></defs>'
+        f'<path d="{star_path}" fill="none" stroke="#9ca3af" stroke-width="1.2"/>'
+        f'<path d="{star_path}" fill="#fbbf24" clip-path="url(#{cid})"/>'
+        f'</svg>'
+    )
+
+
+def stars_svg_html(rating: float) -> str:
+    """Return inline HTML for a 5-star rating with fractional fill."""
+    full = int(rating)
+    frac = rating - full
+    parts = []
+    for i in range(5):
+        if i < full:
+            parts.append(_single_star(1.0))
+        elif i == full:
+            parts.append(_single_star(max(0.0, min(1.0, frac))))
+        else:
+            parts.append(_single_star(0.0))
+    return (
+        f'<span class="stars" aria-label="Rating {rating} out of 5">'
+        f"{''.join(parts)}</span>"
+    )
+
+
 SEEDAI_FOOTER = """
 <footer class="seedai-footer">
     <div class="seedai-brand">
@@ -587,6 +639,12 @@ def extract_title(markdown: str) -> str:
 
 def render_page(markdown: str, title: str, carousel_html: str = "", timestamp: str = "") -> str:
     body = md_to_html(markdown)
+    # Replace {STARS:X.X} placeholders with inline SVG star rating HTML.
+    body = re.sub(
+        r"\{STARS:([\d.]+)\}",
+        lambda m: stars_svg_html(float(m.group(1))),
+        body,
+    )
     # The CAROUSEL marker was escaped by html.escape() during conversion, so
     # look for the escaped form and replace it with the real carousel HTML.
     if carousel_html:
