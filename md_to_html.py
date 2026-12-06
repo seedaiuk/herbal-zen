@@ -5,10 +5,14 @@ md_to_html.py — Convert a Markdown profile into a standalone HTML page.
 Reads profile.md and writes index.html with embedded CSS for a clean,
 readable layout suitable for GitHub Pages hosting from the repository root.
 
+All external links open in a new window. Images from a media directory are
+rendered as a slideshow carousel.
+
 Usage:
     python scripts/md_to_html.py \
         --input evidence/herbal-zen/profile.md \
-        --output evidence/herbal-zen/index.html
+        --output evidence/herbal-zen/index.html \
+        --media-dir evidence/herbal-zen/media
 
 Read-only: reads the Markdown file and writes HTML to disk. No network
 calls, no emails, no external submissions.
@@ -50,14 +54,33 @@ def md_to_html(markdown: str) -> str:
         text = html.escape(text, quote=False)
         # Images: ![alt](url)
         text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', text)
-        # Links: [text](url)
-        text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
         # Bold: **text** or __text__
         text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
         text = re.sub(r"__(.+?)__", r"<strong>\1</strong>", text)
-        # Italic: *text* or _text_
+        # Italic: *text* or _text_  (must run BEFORE bare-URL wrapping so that
+        # target="_blank" is not mangled by the _text_ italic rule).
         text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
         text = re.sub(r"_(.+?)_", r"<em>\1</em>", text)
+        # Links: [text](url) — open in new window
+        text = re.sub(
+            r"\[([^\]]+)\]\(([^)]+)\)",
+            r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>',
+            text,
+        )
+        # Bare URLs not already inside an HTML attribute — open in new window.
+        # Match http(s)://... that are not preceded by href=" or src=".
+        def _wrap_url(match: "re.Match[str]") -> str:
+            url = match.group(0)
+            return (
+                f'<a href="{html.escape(url, quote=True)}" '
+                f'target="_blank" rel="noopener noreferrer">{url}</a>'
+            )
+
+        text = re.sub(
+            r'(?<!href=")(?<!src=")(https?://[^\s<>"\]]+)',
+            _wrap_url,
+            text,
+        )
         return text
 
     i = 0
@@ -147,6 +170,78 @@ def md_to_html(markdown: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Image carousel generator
+# ---------------------------------------------------------------------------
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".svg"}
+
+
+def build_carousel(media_dir: Path) -> str:
+    """
+    Build a self-contained CSS/JS image slideshow carousel from the images
+    found in media_dir. Returns an HTML string (empty string if no images).
+    """
+    if not media_dir or not media_dir.is_dir():
+        return ""
+
+    images = sorted(
+        p for p in media_dir.iterdir()
+        if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
+    )
+    if not images:
+        return ""
+
+    slides = "\n".join(
+        f'<div class="carousel-slide"><img src="{html.escape(str(p))}" '
+        f'alt="{html.escape(p.name)}"></div>'
+        for p in images
+    )
+
+    dots = "\n".join(
+        f'<span class="carousel-dot" onclick="goToSlide({idx})" '
+        f'aria-label="Slide {idx + 1}"></span>'
+        for idx in range(len(images))
+    )
+
+    return f"""
+<!-- Image carousel -->
+<section class="carousel-section">
+    <h2>Website Images</h2>
+    <div class="carousel">
+        <div class="carousel-track">
+            {slides}
+        </div>
+        <button class="carousel-btn carousel-prev" onclick="prevSlide()">&#10094;</button>
+        <button class="carousel-btn carousel-next" onclick="nextSlide()">&#10095;</button>
+        <div class="carousel-dots">{dots}</div>
+    </div>
+    <p class="note">{len(images)} images passively downloaded from new.herbalzen.co.uk</p>
+</section>
+
+<script>
+let currentSlide = 0;
+const totalSlides = {len(images)};
+const track = document.querySelector('.carousel-track');
+const dots = document.querySelectorAll('.carousel-dot');
+
+function showSlide(idx) {{
+    currentSlide = (idx + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-{{currentSlide * 100}}%)`;
+    dots.forEach((dot, i) => {{
+        dot.classList.toggle('active', i === currentSlide);
+    }});
+}}
+
+function nextSlide() {{ showSlide(currentSlide + 1); }}
+function prevSlide() {{ showSlide(currentSlide - 1); }}
+function goToSlide(idx) {{ showSlide(idx); }}
+
+// Auto-advance every 5 seconds
+setInterval(() => nextSlide(), 5000);
+</script>
+"""
+
+
+# ---------------------------------------------------------------------------
 # HTML page wrapper
 # ---------------------------------------------------------------------------
 CSS = """
@@ -175,6 +270,11 @@ a {
 }
 a:hover {
     text-decoration: underline;
+}
+a[target="_blank"]::after {
+    content: " ↪";
+    font-size: 0.75em;
+    color: #888;
 }
 table {
     border-collapse: collapse;
@@ -218,7 +318,93 @@ footer {
     font-size: 0.85em;
     color: #666;
 }
+
+/* Carousel styles */
+.carousel-section {
+    margin: 2.5em 0;
+    padding: 1.5em;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+.carousel-section h2 {
+    margin-top: 0;
+    font-size: 1.4em;
+}
+.carousel {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    margin: 1em 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    height: 300px;
+}
+.carousel-slide {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+.carousel-slide img {
+    max-height: 280px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0;
+    border: none;
+}
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ccc;
+    color: #333;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+.carousel-btn:hover {
+    background: #fff;
+}
+.carousel-prev { left: 8px; }
+.carousel-next { right: 8px; }
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+.carousel-dot.active {
+    background: #0066cc;
+}
+.carousel-dot:focus-visible,
+.carousel-btn:focus-visible {
+    outline: 2px solid #0066cc;
+}
 """
+
 
 WRAPPER = """<!DOCTYPE html>
 <html lang="en">
@@ -230,6 +416,7 @@ WRAPPER = """<!DOCTYPE html>
 </head>
 <body>
 {body}
+{carousel}
 <footer>
 <p>Generated by Project Redress (UK jurisdiction). All data passively observed
 from public pages. No scraping, no login, no unauthorised access. Review before use.</p>
@@ -238,9 +425,9 @@ from public pages. No scraping, no login, no unauthorised access. Review before 
 </html>"""
 
 
-def render_page(markdown: str, title: str) -> str:
+def render_page(markdown: str, title: str, carousel_html: str = "") -> str:
     body = md_to_html(markdown)
-    return WRAPPER.format(title=title, css=CSS, body=body)
+    return WRAPPER.format(title=title, css=CSS, body=body, carousel=carousel_html)
 
 
 def parse_args() -> argparse.Namespace:
@@ -249,6 +436,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--input", required=True, help="Input Markdown file path")
     parser.add_argument("--output", required=True, help="Output HTML file path")
+    parser.add_argument(
+        "--media-dir",
+        default=None,
+        help="Directory containing images for the carousel (defaults to "
+             "sibling 'media' folder next to the output file)",
+    )
     return parser.parse_args()
 
 
@@ -262,10 +455,20 @@ def main() -> None:
     m = re.search(r"^#\s+(.+)", markdown, re.MULTILINE)
     title = m.group(1).strip() if m else "Profile"
 
-    html_out = render_page(markdown, title)
+    # Determine media directory for carousel images
+    if args.media_dir:
+        media_dir = Path(args.media_dir)
+    else:
+        media_dir = output_path.parent / "media"
+
+    carousel_html = build_carousel(media_dir)
+
+    html_out = render_page(markdown, title, carousel_html)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(html_out, encoding="utf-8")
     print(f"HTML written to {output_path}")
+    if carousel_html:
+        print(f"Carousel includes images from: {media_dir}")
 
 
 if __name__ == "__main__":

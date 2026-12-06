@@ -31,6 +31,11 @@ a {
 a:hover {
     text-decoration: underline;
 }
+a[target="_blank"]::after {
+    content: " ↪";
+    font-size: 0.75em;
+    color: #888;
+}
 table {
     border-collapse: collapse;
     width: 100%;
@@ -73,6 +78,91 @@ footer {
     font-size: 0.85em;
     color: #666;
 }
+
+/* Carousel styles */
+.carousel-section {
+    margin: 2.5em 0;
+    padding: 1.5em;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+.carousel-section h2 {
+    margin-top: 0;
+    font-size: 1.4em;
+}
+.carousel {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    margin: 1em 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    height: 300px;
+}
+.carousel-slide {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+.carousel-slide img {
+    max-height: 280px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0;
+    border: none;
+}
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ccc;
+    color: #333;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+.carousel-btn:hover {
+    background: #fff;
+}
+.carousel-prev { left: 8px; }
+.carousel-next { right: 8px; }
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+.carousel-dot.active {
+    background: #0066cc;
+}
+.carousel-dot:focus-visible,
+.carousel-btn:focus-visible {
+    outline: 2px solid #0066cc;
+}
 </style>
 </head>
 <body>
@@ -84,15 +174,15 @@ footer {
 <li><strong>Business:</strong> Acupuncture, massage, herbal remedies / TCM clinic</li>
 <li><strong>Domain resolved:</strong> `herbalzen.co.uk` (the input "herbal zen fulham" is not a valid domain name, so the domain chain was run against `herbalzen.co.uk`)</li>
 <li><strong>Related subdomain:</strong> `new.herbalzen.co.uk` (homepage and About Us)</li>
-<li><strong>Website:</strong> https://new.herbalzen.co.uk/ (redirects from https://www.herbalzen.co.uk/)</li>
+<li><strong>Website:</strong> <a href="https://new.herbalzen.co.uk/" target="_blank" rel="noopener noreferrer">https://new.herbalzen.co.uk/</a> (redirects from <a href="https://www.herbalzen.co.uk/)" target="_blank" rel="noopener noreferrer">https://www.herbalzen.co.uk/)</a></li>
 </ul>
 <h2>Business services (scraped from website)</h2>
-<p>All content below was fetched passively from https://new.herbalzen.co.uk/ — no login, no scraping tools, no active enumeration.</p>
+<p>All content below was fetched passively from <a href="https://new.herbalzen.co.uk/" target="_blank" rel="noopener noreferrer">https://new.herbalzen.co.uk/</a> — no login, no scraping tools, no active enumeration.</p>
 <h3>Business identity</h3>
 <ul>
 <li><strong>Name:</strong> Herbal Zen</li>
 <li><strong>Tagline:</strong> "Acupuncture – Massage – Herbal Remedies"</li>
-<li><strong>Website:</strong> https://new.herbalzen.co.uk/</li>
+<li><strong>Website:</strong> <a href="https://new.herbalzen.co.uk/" target="_blank" rel="noopener noreferrer">https://new.herbalzen.co.uk/</a></li>
 </ul>
 <h3>Opening hours</h3>
 <ul>
@@ -246,11 +336,11 @@ footer {
 </tr>
 <tr>
 <td><strong>All In London</strong></td>
-<td>Address: 415 North End Road, West Kensington, London, SW6 1NS. Phone: 020 7386 0888. Website: http://www.herbalzen.co.uk. Category: Alternative &amp; Complementary Medicines. Listed near Fulham Broadway Tube Station (0.27 miles). No hours or reviews shown.</td>
+<td>Address: 415 North End Road, West Kensington, London, SW6 1NS. Phone: 020 7386 0888. Website: <a href="http://www.herbalzen.co.uk." target="_blank" rel="noopener noreferrer">http://www.herbalzen.co.uk.</a> Category: Alternative &amp; Complementary Medicines. Listed near Fulham Broadway Tube Station (0.27 miles). No hours or reviews shown.</td>
 </tr>
 <tr>
 <td><strong>Fresha</strong></td>
-<td>Address: 415 North End Rd, London SW6 1NS. Phone: +442073860888 ("Call to book"). Website: https://www.herbalzen.co.uk/. Hours: open daily Mon–Sun, 10:00 AM – 11:00 PM. Services: acupuncture listed; Chinese Massage in business name. Note: "The business is not currently affiliated with or partnered with Fresha." No prices, description, reviews, or socials.</td>
+<td>Address: 415 North End Rd, London SW6 1NS. Phone: +442073860888 ("Call to book"). Website: <a href="https://www.herbalzen.co.uk/." target="_blank" rel="noopener noreferrer">https://www.herbalzen.co.uk/.</a> Hours: open daily Mon–Sun, 10:00 AM – 11:00 PM. Services: acupuncture listed; Chinese Massage in business name. Note: "The business is not currently affiliated with or partnered with Fresha." No prices, description, reviews, or socials.</td>
 </tr>
 <tr>
 <td><strong>Treatwell</strong></td>
@@ -258,7 +348,7 @@ footer {
 </tr>
 <tr>
 <td><strong>chamberofcommerce.uk</strong></td>
-<td>Name: "Herbal zen Fulham (Dr China) Acupuncture Chinese Massage TCM Clinic SW6". Address: 415a North End Rd, Fulham Broadway, SW6 1NS. Phone: (207) 386-0888. Website: https://www.herbalzen.co.uk/. Category: Acupuncture Clinic. Hours listed (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).</td>
+<td>Name: "Herbal zen Fulham (Dr China) Acupuncture Chinese Massage TCM Clinic SW6". Address: 415a North End Rd, Fulham Broadway, SW6 1NS. Phone: (207) 386-0888. Website: <a href="https://www.herbalzen.co.uk/." target="_blank" rel="noopener noreferrer">https://www.herbalzen.co.uk/.</a> Category: Acupuncture Clinic. Hours listed (Sunday and Wed–Sat show "10:00 AM – 10:00 AM", likely a data error).</td>
 </tr>
 <tr>
 <td><strong>findglocal</strong></td>
@@ -272,8 +362,8 @@ footer {
 <li><strong>Address:</strong> 415 North End Road, West Kensington / Fulham Broadway, London, SW6 1NS, United Kingdom</li>
 <li><strong>Postcode:</strong> SW6 1NS</li>
 <li><strong>Phone:</strong> 020 7386 0888 (+44 20 7386 0888)</li>
-<li><strong>Website:</strong> https://www.herbalzen.co.uk/</li>
-<li><strong>About Us:</strong> https://new.herbalzen.co.uk/about-us/</li>
+<li><strong>Website:</strong> <a href="https://www.herbalzen.co.uk/" target="_blank" rel="noopener noreferrer">https://www.herbalzen.co.uk/</a></li>
+<li><strong>About Us:</strong> <a href="https://new.herbalzen.co.uk/about-us/" target="_blank" rel="noopener noreferrer">https://new.herbalzen.co.uk/about-us/</a></li>
 <li><strong>Category:</strong> Acupuncture Clinic / Alternative &amp; Complementary Medicines</li>
 <li><strong>Source:</strong> hardcoded (observed from public listings; not live Google Maps API)</li>
 </ul>
@@ -428,6 +518,77 @@ footer {
 <h2>Bottom line</h2>
 <p>Herbal Zen is a small Fulham TCM/acupuncture clinic whose domain is ~6.8 years old on One.com with working TLS, but its email authentication is weak — <strong>no SPF and no DMARC</strong>, so `@herbalzen.co.uk` is spoofable, and several basic HTTP security headers are missing. That is the clearest actionable exposure.</p>
 <p><em>Generated as part of the Project Redress evidence folder (UK jurisdiction). All gathering passive and lawful under the Computer Misuse Act 1990 — no unauthorised access, no hack-back.</em></p>
+
+<!-- Image carousel -->
+<section class="carousel-section">
+    <h2>Website Images</h2>
+    <div class="carousel">
+        <div class="carousel-track">
+            <div class="carousel-slide"><img src="evidence\herbal-zen\media\1.jpg" alt="1.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\11.jpg" alt="11.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\2.jpg" alt="2.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\4.jpg" alt="4.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\7.jpg" alt="7.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\8.jpg" alt="8.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg" alt="acupressure-and-reflexology-concept-masseur-3doing-WSQ2MGN-scaled.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\back-massage-PLRXZ8C.jpg" alt="back-massage-PLRXZ8C.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg" alt="chinese-medical-doctor-takes-the-pulse-of-a-patien-3P3FQAZ.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg" alt="chinese-traditional-medicine-moxibustion-therapy-U37AQ97.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg" alt="close-up-view-of-woman-holding-a-needle-in-an-acup-P2Z382V.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg" alt="cropped-shot-of-psychotherapist-writing-on-clipboa-LPL77Y2C-scaled.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\cupping-therapy-on-womens-back-JWRP4S3.jpg" alt="cupping-therapy-on-womens-back-JWRP4S3.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg" alt="doctor-wrapping-chinese-traditional-herbal-medicin-B864QVP.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\flower-decor.png" alt="flower-decor.png"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\Herbal-Zen-02-01.png" alt="Herbal-Zen-02-01.png"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg" alt="masseur-doing-belly-massage-to-pregnant-w1oman-with-X85XH8C-scaled.jpg"></div>
+<div class="carousel-slide"><img src="evidence\herbal-zen\media\young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg" alt="young-woman-getting-ear-candling-treatment-in-ther-PTJLLDK.jpg"></div>
+        </div>
+        <button class="carousel-btn carousel-prev" onclick="prevSlide()">&#10094;</button>
+        <button class="carousel-btn carousel-next" onclick="nextSlide()">&#10095;</button>
+        <div class="carousel-dots"><span class="carousel-dot" onclick="goToSlide(0)" aria-label="Slide 1"></span>
+<span class="carousel-dot" onclick="goToSlide(1)" aria-label="Slide 2"></span>
+<span class="carousel-dot" onclick="goToSlide(2)" aria-label="Slide 3"></span>
+<span class="carousel-dot" onclick="goToSlide(3)" aria-label="Slide 4"></span>
+<span class="carousel-dot" onclick="goToSlide(4)" aria-label="Slide 5"></span>
+<span class="carousel-dot" onclick="goToSlide(5)" aria-label="Slide 6"></span>
+<span class="carousel-dot" onclick="goToSlide(6)" aria-label="Slide 7"></span>
+<span class="carousel-dot" onclick="goToSlide(7)" aria-label="Slide 8"></span>
+<span class="carousel-dot" onclick="goToSlide(8)" aria-label="Slide 9"></span>
+<span class="carousel-dot" onclick="goToSlide(9)" aria-label="Slide 10"></span>
+<span class="carousel-dot" onclick="goToSlide(10)" aria-label="Slide 11"></span>
+<span class="carousel-dot" onclick="goToSlide(11)" aria-label="Slide 12"></span>
+<span class="carousel-dot" onclick="goToSlide(12)" aria-label="Slide 13"></span>
+<span class="carousel-dot" onclick="goToSlide(13)" aria-label="Slide 14"></span>
+<span class="carousel-dot" onclick="goToSlide(14)" aria-label="Slide 15"></span>
+<span class="carousel-dot" onclick="goToSlide(15)" aria-label="Slide 16"></span>
+<span class="carousel-dot" onclick="goToSlide(16)" aria-label="Slide 17"></span>
+<span class="carousel-dot" onclick="goToSlide(17)" aria-label="Slide 18"></span></div>
+    </div>
+    <p class="note">18 images passively downloaded from new.herbalzen.co.uk</p>
+</section>
+
+<script>
+let currentSlide = 0;
+const totalSlides = 18;
+const track = document.querySelector('.carousel-track');
+const dots = document.querySelectorAll('.carousel-dot');
+
+function showSlide(idx) {
+    currentSlide = (idx + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-{currentSlide * 100}%)`;
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+    });
+}
+
+function nextSlide() { showSlide(currentSlide + 1); }
+function prevSlide() { showSlide(currentSlide - 1); }
+function goToSlide(idx) { showSlide(idx); }
+
+// Auto-advance every 5 seconds
+setInterval(() => nextSlide(), 5000);
+</script>
+
 <footer>
 <p>Generated by Project Redress (UK jurisdiction). All data passively observed
 from public pages. No scraping, no login, no unauthorised access. Review before use.</p>
