@@ -10,9 +10,10 @@ Read-only: writes files to disk only. Never sends emails, never submits web
 forms, never contacts any organisation. No scraping, no active enumeration,
 no unauthorised access (Computer Misuse Act 1990 ss.1-3).
 
-Live Google Maps lookups require a Google Places API key
-(GOOGLE_MAPS_API_KEY env var) and a Place ID. Without a key, the function
-returns the hardcoded observed details and flags them as such.
+Live Google Maps lookups call the Google Places API (Place Details) via a
+read-only GET. Enable the "Places API" in Google Cloud Console, then set
+GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID and flip USE_LIVE_API = True.
+Until then the functions return the hardcoded observed details.
 
 Usage:
     python scripts/herbal_zen_profile.py \
@@ -24,24 +25,108 @@ Outputs a Markdown profile ready for your review. Nothing is sent automatically.
 from __future__ import annotations
 
 import argparse
+import json
 import os
-import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 
 # ---------------------------------------------------------------------------
+# Live Google Maps / Places API wiring
+# ---------------------------------------------------------------------------
+# Flip this to True once you have enabled the Places API in Google Cloud and
+# set GOOGLE_MAPS_API_KEY / GOOGLE_MAPS_PLACE_ID in your environment.
+USE_LIVE_API = False
+
+_PLACES_DETAILS_URL = "https://maps.googleapis.com/maps/api/place/details/json"
+
+_PLACES_FIELDS = (
+    "name,formatted_address,formatted_phone_number,"
+    "international_phone_number,website,types,rating,opening_hours,place_id"
+)
+
+
+def _fetch_places_details(api_key: str, place_id: str) -> dict[str, Any]:
+    """
+    Call the Google Places API (legacy Place Details) and return the parsed
+    'result' dict, or a dict with an "_error" key on any network/API error
+    (no exceptions raised).
+
+    This is a read-only GET to Google's Places API; it never contacts the
+    target organisation and never writes anything.
+    """
+    params = {
+        "place_id": place_id,
+        "fields": _PLACES_FIELDS,
+        "key": api_key,
+        "language": "en-GB",
+        "region": "gb",
+    }
+    url = _PLACES_DETAILS_URL + "?" + urllib.parse.urlencode(params)
+    try:
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            body = resp.read().decode("utf-8")
+    except (urllib.error.URLError, OSError) as exc:
+        return {"_error": f"network error reaching Google Places API: {exc}"}
+    except Exception as exc:  # noqa: BLE001 — any unexpected issue falls back
+        return {"_error": f"unexpected error calling Places API: {exc}"}
+
+    try:
+        data = json.loads(body)
+    except json.JSONDecodeError as exc:
+        return {"_error": f"invalid JSON from Places API: {exc}"}
+
+    status = data.get("status")
+    if status != "OK":
+        error_message = data.get("error_message", "")
+        return {
+            "_error": (
+                f"Places API status '{status}'"
+                + (f": {error_message}" if error_message else "")
+            )
+        }
+
+    return data.get("result", {}) or {}
+
+
+def _map_place_result(result: dict[str, Any]) -> dict[str, Any]:
+    """Map a Google Places API 'result' object onto the detail schema."""
+    opening = result.get("opening_hours") or {}
+    place_id = result.get("place_id", "")
+    return {
+        "name": result.get("name"),
+        "address": result.get("formatted_address"),
+        "postcode": None,  # embedded in formatted_address; not parsed out here
+        "phone": result.get("formatted_phone_number"),
+        "international_phone": result.get("international_phone_number"),
+        "website": result.get("website"),
+        "category": (
+            ", ".join(result.get("types", [])) if result.get("types") else None
+        ),
+        "rating": result.get("rating"),
+        "place_id": place_id,
+        "google_maps_url": (
+            f"https://www.google.com/maps/place/?q=place_id:{place_id}"
+            if place_id
+            else None
+        ),
+        "hours": opening.get("weekday_text") if opening.get("weekday_text") else None,
+        "live": True,
+        "source": "live Google Places API",
+        "collected_on": date.today().isoformat(),
+    }
+
+
+# ---------------------------------------------------------------------------
 # Hardcoded Google Maps business details (observed via public listings).
 # ---------------------------------------------------------------------------
-# Note: These values were observed from public directory/listing pages
-# (All In London, Fresha, chamberofcommerce.uk). They are hardcoded here so
-# the function works offline. To refresh from live Google Maps, set
-# GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID and flip USE_LIVE_API = True.
-
-USE_LIVE_API = False
-GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "")
-GOOGLE_MAPS_PLACE_ID = os.getenv("GOOGLE_MAPS_PLACE_ID", "")
+# These values were observed from public directory/listing pages
+# (All In London, Fresha, chamberofcommerce.uk). They are the fallback when
+# the live Places API is unavailable or not configured.
 
 GOOGLE_MAPS_DETAILS_HARDCODED: dict[str, Any] = {
     "name": "Herbal Zen",
@@ -90,9 +175,10 @@ GOOGLE_MAPS_DETAILS_HARDCODED: dict[str, Any] = {
             "saturday": "10:00 AM - 10:00 AM (likely data error)",
         },
     },
-    "place_id": GOOGLE_MAPS_PLACE_ID or "ChIJ-not-set",
+    "place_id": os.getenv("GOOGLE_MAPS_PLACE_ID", "") or "ChIJ-not-set",
     "rating": None,
     "reviews": None,
+    "google_maps_url": None,
     "source": "hardcoded (observed from public listings; not live Google Maps API)",
     "collected_on": "2026-12-06",
 }
@@ -103,25 +189,47 @@ def get_google_maps_details() -> dict[str, Any]:
     Return Google Maps business details for Herbal Zen.
 
     When GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID are set and
-    USE_LIVE_API is True, this would call the Google Places API. Otherwise it
-    returns the hardcoded observed details, flagged as such.
+    USE_LIVE_API is True, this calls the Google Places API (Place Details).
+    Otherwise it returns the hardcoded observed details, flagged as such.
+    Any live-lookup failure (key not enabled, quota exceeded, network error)
+    falls back silently to the hardcoded details and records the error.
     """
-    if USE_LIVE_API and GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID:
-        # Live lookup path — intentionally not implemented here to avoid an
-        # unauthenticated network call. Wire in requests to the Places API
-        # (places/details) with your own key if you want live data.
-        raise NotImplementedError(
-            "Live Google Maps lookups are not wired in. Set USE_LIVE_API=False "
-            "to use hardcoded observed details, or implement the Places API call "
-            "using GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID."
-        )
+    api_key = os.getenv("GOOGLE_MAPS_API_KEY", "")
+    place_id = os.getenv("GOOGLE_MAPS_PLACE_ID", "")
+
+    if USE_LIVE_API and api_key and place_id:
+        result = _fetch_places_details(api_key, place_id)
+        if "_error" in result:
+            # Fall back to hardcoded, recording the live error for transparency.
+            details = dict(GOOGLE_MAPS_DETAILS_HARDCODED)
+            details["live"] = False
+            details["source"] = (
+                "hardcoded (live Places API failed: "
+                f"{result['_error']}); observed from public listings"
+            )
+            details["live_error"] = result["_error"]
+            return details
+        mapped = _map_place_result(result)
+        # Preserve the services list we already know (Places types don't cover all).
+        mapped["services_observed"] = GOOGLE_MAPS_DETAILS_HARDCODED[
+            "services_observed"
+        ]
+        mapped["also_known_as"] = GOOGLE_MAPS_DETAILS_HARDCODED["also_known_as"]
+        return mapped
 
     details = dict(GOOGLE_MAPS_DETAILS_HARDCODED)
     details["live"] = False
-    details["note"] = (
-        "Returned hardcoded observed details. For live Google Maps data, provide "
-        "GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID and implement a Places API call."
-    )
+    if USE_LIVE_API and not (api_key and place_id):
+        details["note"] = (
+            "USE_LIVE_API=True but GOOGLE_MAPS_API_KEY / GOOGLE_MAPS_PLACE_ID not set. "
+            "Returned hardcoded observed details. Enable the Places API in "
+            "Google Cloud, set the env vars, and flip USE_LIVE_API to use live data."
+        )
+    else:
+        details["note"] = (
+            "Returned hardcoded observed details. Set USE_LIVE_API=True and provide "
+            "GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID to call the live Places API."
+        )
     return details
 
 
@@ -237,6 +345,8 @@ def render_markdown(gmaps: dict[str, Any], socials: dict[str, Any]) -> str:
     lines.append("")
     lines.append(f"- **Source:** {gmaps.get('source')}")
     lines.append(f"- **Live API:** {gmaps.get('live')}")
+    if gmaps.get("live_error"):
+        lines.append(f"- **Live error:** {gmaps.get('live_error')}")
     lines.append(f"- **Name:** {gmaps.get('name')}")
     lines.append(f"- **Also known as:** {', '.join(gmaps.get('also_known_as', []))}")
     lines.append(f"- **Address:** {gmaps.get('address')}")
@@ -246,6 +356,10 @@ def render_markdown(gmaps: dict[str, Any], socials: dict[str, Any]) -> str:
     lines.append(f"- **About Us:** {gmaps.get('about_us_url')}")
     lines.append(f"- **Category:** {gmaps.get('category')}")
     lines.append(f"- **Place ID:** {gmaps.get('place_id')}")
+    if gmaps.get("google_maps_url"):
+        lines.append(f"- **Google Maps URL:** {gmaps.get('google_maps_url')}")
+    if gmaps.get("rating") is not None:
+        lines.append(f"- **Rating:** {gmaps.get('rating')}")
     lines.append("")
     if gmaps.get("services_observed"):
         lines.append("### Services observed")
@@ -261,6 +375,11 @@ def render_markdown(gmaps: dict[str, Any], socials: dict[str, Any]) -> str:
         for day in ("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"):
             if com.get(day):
                 lines.append(f"- {day.capitalize()}: {com[day]}")
+        lines.append("")
+    if gmaps.get("hours"):
+        lines.append("### Hours (from live Places API)")
+        for entry in gmaps["hours"]:
+            lines.append(f"- {entry}")
         lines.append("")
 
     lines.append("## Socials & Directory Listings")
@@ -328,13 +447,17 @@ def main() -> None:
     out_path.write_text(markdown, encoding="utf-8")
 
     print(f"Profile written to {out_path}")
-    print(f"Business: {gmaps['name']} — {gmaps['address']}")
-    print(f"Phone: {gmaps['phone']}  Website: {gmaps['website']}")
+    print(f"Business: {gmaps['name']} — {gmaps.get('address')}")
+    print(f"Phone: {gmaps.get('phone')}  Website: {gmaps.get('website')}")
+    print(f"Live API: {gmaps.get('live')}  Source: {gmaps.get('source')}")
+    if gmaps.get("live_error"):
+        print(f"Live error: {gmaps['live_error']}")
     print(f"Socials entries: {len([k for k in socials if k != '_meta'])}")
     print("\nNext steps (you must do these yourself):")
     print("  1. Review the output file")
-    print("  2. For live Google Maps data, set GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID")
-    print("     and implement a Places API call in get_google_maps_details()")
+    print("  2. For live Google Maps data, enable the Places API in Google Cloud Console,")
+    print("     then set GOOGLE_MAPS_API_KEY and GOOGLE_MAPS_PLACE_ID and flip")
+    print("     USE_LIVE_API = True at the top of this script.")
 
 
 if __name__ == "__main__":
