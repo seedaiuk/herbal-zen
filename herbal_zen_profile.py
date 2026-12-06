@@ -11,7 +11,7 @@ forms, never contacts any organisation. No scraping, no active enumeration,
 no unauthorised access (Computer Misuse Act 1990 ss.1-3).
 
 Live Places API lookups call the Google Places API via read-only GETs.
-Enable the "Places API" in Google Cloud Console, set GOOGLE_MAPS_API_KEY
+Enable the "Places API" in Google Cloud Console, set GOOGLE_PLACES_API_KEY
 in your environment, and flip USE_LIVE_API = True.
 Until then the functions return the hardcoded observed details.
 
@@ -39,7 +39,7 @@ from typing import Any
 # Places API wiring
 # ---------------------------------------------------------------------------
 # Flip this to True once you have enabled the Places API in Google Cloud and
-# set GOOGLE_MAPS_API_KEY in your environment. No Place ID is needed now —
+# set GOOGLE_PLACES_API_KEY in your environment. No Place ID is needed now —
 # the script finds Herbal Zen by name + address automatically.
 USE_LIVE_API = True
 
@@ -233,7 +233,7 @@ def get_google_maps_details() -> dict[str, Any]:
     """
     Return Google Maps business details for Herbal Zen.
 
-    When GOOGLE_MAPS_API_KEY is set and USE_LIVE_API is True, this calls the
+    When GOOGLE_PLACES_API_KEY is set and USE_LIVE_API is True, this calls the
     Google Places API to find Herbal Zen by name+address (text search) and
     then fetch its details. No Place ID is needed from you.
 
@@ -241,7 +241,7 @@ def get_google_maps_details() -> dict[str, Any]:
     Any live-lookup failure falls back silently to the hardcoded details and
     records the error.
     """
-    api_key = os.getenv("GOOGLE_MAPS_API_KEY", "")
+    api_key = os.getenv("GOOGLE_PLACES_API_KEY", "")
 
     if USE_LIVE_API and api_key:
         found = _find_place_id(api_key)
@@ -285,15 +285,15 @@ def get_google_maps_details() -> dict[str, Any]:
     details["live"] = False
     if USE_LIVE_API and not api_key:
         details["note"] = (
-            "USE_LIVE_API=True but GOOGLE_MAPS_API_KEY not set. "
+            "USE_LIVE_API=True but GOOGLE_PLACES_API_KEY not set. "
             "Returned hardcoded observed details. Enable the Places API in "
-            "Google Cloud, set GOOGLE_MAPS_API_KEY, and flip USE_LIVE_API to "
+            "Google Cloud, set GOOGLE_PLACES_API_KEY, and flip USE_LIVE_API to "
             "use live data (no Place ID needed)."
         )
     else:
         details["note"] = (
             "Returned hardcoded observed details. Set USE_LIVE_API=True and "
-            "provide GOOGLE_MAPS_API_KEY to call the live Places API "
+            "provide GOOGLE_PLACES_API_KEY to call the live Places API "
             "(no Place ID needed)."
         )
     return details
@@ -522,7 +522,7 @@ def main() -> None:
     print("\nNext steps (you must do these yourself):")
     print("  1. Review the output file")
     print("  2. For live Google Maps data, enable the Places API in Google Cloud Console,")
-    print("     then set GOOGLE_MAPS_API_KEY and flip USE_LIVE_API = True at the top")
+    print("     then set GOOGLE_PLACES_API_KEY and flip USE_LIVE_API = True at the top")
     print("     of this script. No Place ID is needed.")
 
 
