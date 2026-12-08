@@ -201,4 +201,9 @@ CONFIG = ProfileConfig(
 
 
 if __name__ == "__main__":
-    main(CONFIG)
+    from pathlib import Path
+
+    main(
+        CONFIG,
+        output_path=Path(__file__).resolve().parent / CONFIG.output_filename,
+    )

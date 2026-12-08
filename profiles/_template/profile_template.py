@@ -728,9 +728,13 @@ def render_html(
 
 
 def main(config: ProfileConfig, output_path: str | Path | None = None) -> None:
-    """Generate the HTML profile for the given config and write to output_path."""
+    """Generate the HTML profile for the given config and write to output_path.
+
+    If output_path is None, writes to <cwd>/<output_filename>.
+    Each generate.py should pass its own output path explicitly.
+    """
     if output_path is None:
-        output_path = Path(__file__).resolve().parent.parent.parent / config.output_filename
+        output_path = Path(config.output_filename)
     else:
         output_path = Path(output_path)
 
