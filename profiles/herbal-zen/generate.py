@@ -1062,10 +1062,11 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Render a hardcoded Google Maps + socials profile for Herbal Zen (Fulham)"
     )
+    default_output = Path(__file__).resolve().parent.parent.parent / "index.html"
     parser.add_argument(
         "--output",
-        required=True,
-        help="Output HTML file path (e.g. profiles/herbal-zen/index.html)",
+        default=str(default_output),
+        help="Output HTML file path (defaults to repo-root index.html for GitHub Pages)",
     )
     return parser.parse_args()
 
