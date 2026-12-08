@@ -25,14 +25,16 @@ Outputs a Markdown profile ready for your review. Nothing is sent automatically.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 
 # ---------------------------------------------------------------------------
@@ -468,6 +470,440 @@ COMPANIES_HOUSE_HARDCODED: dict[str, Any] = {
 }
 
 
+# ---------------------------------------------------------------------------
+# HTML rendering (direct py → html, no Markdown intermediate)
+# ---------------------------------------------------------------------------
+
+HTML_CSS = """
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: #fff;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: #1a3c5a;
+    margin-top: 1.5em;
+}
+h1 {
+    border-bottom: 2px solid #1a3c5a;
+    padding-bottom: 0.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+}
+h1 img {
+    width: 32px;
+    height: 32px;
+    border: none;
+    margin: 0;
+}
+
+/* Top-right datetime panel (London timezone) */
+.top-panel {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1em;
+}
+.timestamp-panel {
+    background: #eef2f7;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0.5em 1em;
+    font-size: 0.9em;
+    color: #1a3c5a;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Collapsible details (accordion) */
+details {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+}
+summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.6em 1em;
+    background: #eef2f7;
+    font-weight: 600;
+    color: #1a3c5a;
+    font-size: 1.15em;
+    cursor: pointer;
+    outline: none;
+    list-style: none;
+    margin: 0;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary::before {
+    content: "▶ ";
+    font-size: 0.7em;
+}
+details[open] summary::before {
+    content: "▼ ";
+    font-size: 0.7em;
+}
+details[open] {
+    background: #fafbfc;
+}
+details summary:hover {
+    background: #e4e9f0;
+}
+details > * {
+    padding: 0 1em 1em 1em;
+}
+details > p, details > table, details > ul {
+    margin-top: 0;
+}
+details ul {
+    margin-left: 0;
+    padding-left: 2em;
+}
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+a[target="_blank"]::after {
+    content: "↪";
+    font-size: 0.6em;
+    color: #888;
+    margin-left: 0.1em;
+    position: relative;
+    top: -1px;
+}
+.table-wrap {
+    overflow-x: auto;
+    margin: 1em 0;
+}
+.table-wrap table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95em;
+    table-layout: fixed;
+    margin: 0;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 0.6em 0.8em;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+th {
+    background: #f4f4f4;
+    font-weight: 600;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1em auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.meta, .bottom-line {
+    background: #f9f9f9;
+    border-left: 4px solid #1a3c5a;
+    padding: 1em;
+    margin: 1.5em 0;
+    font-size: 0.9em;
+}
+.note {
+    font-size: 0.85em;
+    color: #666;
+    font-style: italic;
+}
+footer.seedai-footer {
+    margin-top: 3em;
+    padding: 1.5em 1em;
+    border-top: 1px solid #ccc;
+    background: #f4f6f8;
+    text-align: center;
+}
+.seedai-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 0.75em;
+    justify-content: center;
+}
+.seedai-icon {
+    font-size: 1.5em;
+}
+.seedai-name {
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1.1em;
+    color: #1a3c5a;
+    text-transform: uppercase;
+}
+.seedai-notice {
+    font-size: 0.85em;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Star rating (inline SVG, supports fractional) */
+.stars {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+}
+.social-logo {
+    height: 1em;
+    width: auto;
+    vertical-align: middle;
+    border: none;
+    margin: 0 0.1em;
+    display: inline;
+    box-shadow: none;
+}
+"""
+
+
+def _single_star(fill: float) -> str:
+    """Return one SVG star. `fill` is 0.0 (empty) to 1.0 (full)."""
+    star_path = (
+        "M12 1 L15 7 L21 7 L17 11 L19 17 L14 13 L12 20 "
+        "L10 13 L5 17 L7 11 L3 7 L9 7 Z"
+    )
+    clip_x = 3 + fill * 18
+    return (
+        f'<svg width="16" height="16" viewBox="0 0 24 24" '
+        f'aria-hidden="true" focusable="false">'
+        f'<defs><clipPath id="starclip"><rect x="0" y="0" '
+        f'width="{clip_x:.2f}" height="24"/></clipPath></defs>'
+        f'<path d="{star_path}" fill="none" stroke="#9ca3af" stroke-width="1.2"/>'
+        f'<path d="{star_path}" fill="#fbbf24" clip-path="url(#starclip)"/>'
+        f'</svg>'
+    )
+
+
+def stars_svg_html(rating: float | None) -> str:
+    """Return inline HTML for a 5-star rating with fractional fill."""
+    if rating is None:
+        return "<em>Not retrieved</em>"
+    full = int(rating)
+    frac = rating - full
+    parts = []
+    for i in range(5):
+        if i < full:
+            parts.append(_single_star(1.0))
+        elif i == full:
+            parts.append(_single_star(max(0.0, min(1.0, frac))))
+        else:
+            parts.append(_single_star(0.0))
+    return (
+        f'<span class="stars" aria-label="Rating {rating} out of 5">'
+        f"{''.join(parts)}</span>"
+        f' <span style="font-size:0.9em;color:#666;">({rating} out of 5)</span>'
+    )
+
+
+def _esc(text: str | None | int | float) -> str:
+    """Escape a string for safe HTML insertion."""
+    return html.escape(str(text or ""), quote=False)
+
+
+def _link(text: str, url: str | None) -> str:
+    """Render a link, opening in a new tab unless it's an internal anchor."""
+    if not url:
+        return _esc(text)
+    if url.startswith("#"):
+        return f'<a href="{html.escape(url, quote=True)}">{_esc(text)}</a>'
+    return (
+        f'<a href="{html.escape(url, quote=True)}" '
+        f'target="_blank" rel="noopener noreferrer">{_esc(text)}</a>'
+    )
+
+
+def render_html(gmaps: dict[str, Any], socials: dict[str, Any]) -> str:
+    """Render a complete standalone HTML page from gmaps + socials data.
+
+    No Markdown intermediate — direct Python → HTML output.
+    """
+    now_london = datetime.now(ZoneInfo("Europe/London"))
+    timestamp = now_london.strftime("%d %b %Y %H:%M GMT")
+
+    lines: list[str] = []
+    lines.append("<!DOCTYPE html>")
+    lines.append('<html lang="en">')
+    lines.append("<head>")
+    lines.append('<meta charset="utf-8">')
+    lines.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
+    lines.append('<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">')
+    lines.append('<meta http-equiv="Pragma" content="no-cache">')
+    lines.append('<meta http-equiv="Expires" content="0">')
+    lines.append("<title>Herbal Zen (Fulham) — OSINT Profile</title>")
+    lines.append("<style>")
+    lines.append(HTML_CSS)
+    lines.append("</style>")
+    lines.append("</head>")
+    lines.append("<body>")
+    lines.append('<div class="top-panel">')
+    lines.append(f'    <div class="timestamp-panel">{_esc(timestamp)}</div>')
+    lines.append("</div>")
+
+    # ---- Header ----
+    lines.append('<h1>🌿 Herbal Zen — Profile</h1>')
+    lines.append(f'<p><strong>Source:</strong> {_esc(gmaps.get("source"))}</p>')
+    lines.append(f'<p><strong>Live API:</strong> {gmaps.get("live")}</p>')
+    if gmaps.get("live_error"):
+        lines.append(f'<p><strong>Live error:</strong> {_esc(gmaps.get("live_error"))}</p>')
+    lines.append("")
+
+    # ---- Google Maps Business Details ----
+    lines.append('<h2 id="google-maps-business-details">📍 Google Maps Business Details</h2>')
+    lines.append(f'<p><strong>Name:</strong> {_esc(gmaps.get("name"))}</p>')
+    if gmaps.get("also_known_as"):
+        lines.append(f'<p><strong>Also known as:</strong> {_esc(", ".join(gmaps.get("also_known_as", [])))}</p>')
+    lines.append(f'<p><strong>Address:</strong> {_esc(gmaps.get("address"))}</p>')
+    if gmaps.get("postcode"):
+        lines.append(f'<p><strong>Postcode:</strong> {_esc(gmaps.get("postcode"))}</p>')
+    if gmaps.get("phone"):
+        lines.append(f'<p><strong>Phone:</strong> {_esc(gmaps.get("phone"))} ({_esc(gmaps.get("international_phone"))})</p>')
+    if gmaps.get("website"):
+        lines.append(f'<p><strong>Website:</strong> {_link("website", gmaps.get("website"))}</p>')
+    if gmaps.get("about_us_url"):
+        lines.append(f'<p><strong>About Us:</strong> {_link("About Us", gmaps.get("about_us_url"))}</p>')
+    if gmaps.get("category"):
+        lines.append(f'<p><strong>Category:</strong> {_esc(gmaps.get("category"))}</p>')
+    if gmaps.get("place_id"):
+        lines.append(f'<p><strong>Place ID:</strong> {_esc(gmaps.get("place_id"))}</p>')
+    if gmaps.get("google_maps_url"):
+        lines.append(f'<p><strong>Google Maps URL:</strong> {_link("Google Maps", gmaps.get("google_maps_url"))}</p>')
+    if gmaps.get("rating") is not None:
+        lines.append(f'<p><strong>Rating:</strong> {stars_svg_html(gmaps.get("rating"))}</p>')
+    if gmaps.get("review_summary"):
+        lines.append("<h3>Recent Google Maps reviews</h3>")
+        for rv in gmaps["review_summary"]:
+            lines.append(f'<p>{_esc(rv)}</p>')
+    if gmaps.get("services_observed"):
+        lines.append("<h3>Services observed</h3>")
+        lines.append("<ul>")
+        for svc in gmaps["services_observed"]:
+            lines.append(f"<li>{_esc(svc)}</li>")
+        lines.append("</ul>")
+    if gmaps.get("hours"):
+        lines.append("<h3>Hours (from live Places API)</h3>")
+        lines.append("<ul>")
+        for entry in gmaps["hours"]:
+            lines.append(f"<li>{_esc(entry)}</li>")
+        lines.append("</ul>")
+
+    # ---- Companies House ----
+    lines.append('<h2 id="companies-house">🏢 Companies House — HERBAL ZEN LTD</h2>')
+    lines.append("<p>Registered at Companies House (UK):</p>")
+    lines.append(f'<p><strong>Company name:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["company_name"])}</p>')
+    lines.append(f'<p><strong>Company number:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["company_number"])}</p>')
+    lines.append(f'<p><strong>Incorporation date:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["incorporation_date"])}</p>')
+    lines.append(f'<p><strong>Registered office address:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["registered_office_address"])}</p>')
+    lines.append(f'<p><strong>Company status:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["company_status"])}</p>')
+    lines.append(f'<p><strong>Nature of business (SIC):</strong> {_esc(COMPANIES_HOUSE_HARDCODED["nature_of_business"])}</p>')
+    lines.append(f'<p><strong>Latest accounts made up to:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["latest_accounts_made_up_to"])}</p>')
+    lines.append("")
+    lines.append("<h3>Company officers</h3>")
+    lines.append('<div class="table-wrap"><table>')
+    lines.append("<thead><tr>")
+    lines.append("<th>Officer</th><th>Role</th><th>Date of birth</th><th>Appointed</th><th>Resigned</th><th>Nationality</th><th>Country of residence</th><th>Occupation</th>")
+    lines.append("</tr></thead><tbody>")
+    for officer in COMPANIES_HOUSE_HARDCODED["officers"]:
+        lines.append("<tr>")
+        lines.append(f"<td>{_esc(officer['name'])}</td>")
+        lines.append(f"<td>{_esc(officer['role'])}</td>")
+        lines.append(f"<td>{_esc(officer['date_of_birth'])}</td>")
+        lines.append(f"<td>{_esc(officer['appointed'])}</td>")
+        lines.append(f"<td>{_esc(officer['resigned'])}</td>")
+        lines.append(f"<td>{_esc(officer['nationality'])}</td>")
+        lines.append(f"<td>{_esc(officer['country_of_residence'])}</td>")
+        lines.append(f"<td>{_esc(officer['occupation'])}</td>")
+        lines.append("</tr>")
+    lines.append("</tbody></table></div>")
+    lines.append(f'<p><strong>Total officers:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["total_officers"])}</p>')
+    lines.append(f'<p><strong>Company secretary:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["company_secretary"])}</p>')
+    lines.append(f'<p><strong>Changes in company management:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["management_changes"])}</p>')
+    lines.append(f'<p><strong>Source:</strong> {_esc(COMPANIES_HOUSE_HARDCODED["source"])}</p>')
+
+    # ---- Socials & Directory Listings ----
+    lines.append('<h2 id="socials-directory-listings">📱 Socials & Directories</h2>')
+    lines.append("<p>All fetched passively; no login, no scraping, no active enumeration.</p>")
+    for platform, info in socials.items():
+        if platform == "_meta":
+            continue
+        lines.append(f'<details><summary>{_esc(platform)}</summary>')
+        lines.append(f'<p><strong>URL:</strong> {_link(_esc(info.get("url")), info.get("url"))}</p>')
+        if info.get("handle"):
+            lines.append(f'<p><strong>Handle:</strong> {_esc(info.get("handle"))}</p>')
+        if info.get("address"):
+            lines.append(f'<p><strong>Address:</strong> {_esc(info.get("address"))}</p>')
+        if info.get("phone"):
+            lines.append(f'<p><strong>Phone:</strong> {_esc(info.get("phone"))}</p>')
+        if info.get("website"):
+            lines.append(f'<p><strong>Website:</strong> {_link("Website", info.get("website"))}</p>')
+        if info.get("category"):
+            lines.append(f'<p><strong>Category:</strong> {_esc(info.get("category"))}</p>')
+        if info.get("hours"):
+            lines.append(f'<p><strong>Hours:</strong> {_esc(info.get("hours"))}</p>')
+        if info.get("visible_name"):
+            lines.append(f'<p><strong>Visible name:</strong> {_esc(info.get("visible_name"))}</p>')
+        if info.get("visible_details"):
+            lines.append(f'<p><strong>Visible details:</strong> {_esc(info.get("visible_details"))}</p>')
+        if info.get("name") and info.get("name") != socials.get(platform, {}).get("visible_name"):
+            lines.append(f'<p><strong>Listing name:</strong> {_esc(info.get("name"))}</p>')
+        lines.append(f'<p><strong>Source:</strong> {_esc(info.get("source"))}</p>')
+        if platform == "trustpilot":
+            lines.append(f'<p><strong>Company:</strong> {_esc(info.get("company_name"))}</p>')
+            lines.append(f'<p><strong>Website:</strong> {_link("Website", info.get("website"))}</p>')
+            lines.append(f'<p><strong>TrustScore:</strong> {_esc(info.get("trust_score"))}</p>')
+            lines.append(f'<p><strong>Total reviews:</strong> {_esc(info.get("total_reviews"))}</p>')
+            lines.append(f'<p><strong>Star rating breakdown:</strong> {_esc(info.get("star_breakdown"))}</p>')
+            lines.append(f'<p><strong>Recent review:</strong> {_esc(info.get("recent_review"))}</p>')
+        lines.append("</details>")
+
+    # ---- Footer ----
+    lines.append("")
+    lines.append('<footer class="seedai-footer">')
+    lines.append('    <div class="seedai-brand">')
+    lines.append('        <span class="seedai-icon">🌱</span>')
+    lines.append('        <span class="seedai-name">seedAI</span>')
+    lines.append("    </div>")
+    lines.append('    <div class="seedai-notice">')
+    lines.append("        Generated by <strong>Project Redress</strong> (UK jurisdiction).")
+    lines.append("        All data passively observed from public pages.")
+    lines.append("        No scraping, no login, no unauthorised access.")
+    lines.append("        Review before use.")
+    lines.append("    </div>")
+    lines.append("</footer>")
+
+    # ---- Cache-busting reload for iOS Safari ----
+    lines.append("<script>")
+    lines.append("    // Force a fresh load from the server on first visit so iPhone Safari")
+    lines.append("    // does not serve a stale cached copy. sessionStorage prevents a reload loop.")
+    lines.append("    if (!sessionStorage.getItem('herbalZenRefreshed')) {")
+    lines.append("        sessionStorage.setItem('herbalZenRefreshed', '1');")
+    lines.append("        window.location.reload();")
+    lines.append("    }")
+    lines.append("</script>")
+    lines.append("</body>")
+    lines.append("</html>")
+
+    return "\n".join(lines)
+
+
 def get_socials() -> dict[str, dict[str, Any]]:
     """
     Return hardcoded socials & directory listings for Herbal Zen.
@@ -629,7 +1065,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         required=True,
-        help="Output Markdown file path (e.g. profiles/herbal-zen/google_maps_and_socials.md)",
+        help="Output HTML file path (e.g. profiles/herbal-zen/index.html)",
     )
     return parser.parse_args()
 
@@ -640,13 +1076,13 @@ def main() -> None:
     gmaps = get_google_maps_details()
     socials = get_socials()
 
-    markdown = render_markdown(gmaps, socials)
+    html_out = render_html(gmaps, socials)
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(markdown, encoding="utf-8")
+    out_path.write_text(html_out, encoding="utf-8")
 
-    print(f"Profile written to {out_path}")
+    print(f"HTML written to {out_path}")
     print(f"Business: {gmaps['name']} — {gmaps.get('address')}")
     print(f"Phone: {gmaps.get('phone')}  Website: {gmaps.get('website')}")
     print(f"Live API: {gmaps.get('live')}  Source: {gmaps.get('source')}")
