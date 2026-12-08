@@ -20,6 +20,7 @@ no unauthorised access (Computer Misuse Act 1990 ss.1-3).
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import os
@@ -553,9 +554,11 @@ def _link(text: str, url: str | None) -> str:
 
 
 def _emoji_to_favicon(emoji: str, size: int = 128) -> str:
-    """Return an SVG favicon data URI with the given emoji centered."""
-    # Map common emojis to hex-safe identifiers for the data URI
-    safe_emoji = emoji.replace("#", "%23").replace("?", "%3F")
+    """Return a base64-encoded SVG favicon data URI with the given emoji centered.
+
+    Base64-encoding the SVG keeps the emoji and angle brackets out of the HTML
+    attribute value, so nothing leaks as visible text at the top of the page.
+    """
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" '
         f'viewBox="0 0 {size} {size}">'
@@ -566,7 +569,8 @@ def _emoji_to_favicon(emoji: str, size: int = 128) -> str:
         f'dominant-baseline="central">{emoji}</text>'
         f'</svg>'
     )
-    return "data:image/svg+xml," + svg
+    svg_b64 = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+    return "data:image/svg+xml;base64," + svg_b64
 
 
 def _favicon_links(favicon_data_uri: str) -> str:
@@ -601,6 +605,9 @@ def render_html(
     lines.append('<meta http-equiv="Pragma" content="no-cache">')
     lines.append('<meta http-equiv="Expires" content="0">')
     lines.append(f"<title>{_esc(config.page_title)}</title>")
+    # ---- Favicon from H1 emoji ----
+    favicon_uri = _emoji_to_favicon(config.h1_emoji)
+    lines.append(_favicon_links(favicon_uri))
     lines.append("<style>")
     lines.append(HTML_CSS)
     lines.append("</style>")
