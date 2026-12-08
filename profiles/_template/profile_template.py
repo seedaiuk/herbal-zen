@@ -66,6 +66,11 @@ class ProfileConfig:
     footer_icon: str = "🌱"
     footer_brand: str = "seedAI"
 
+    # ---- Client background / recommended actions (profile-specific) ----
+    background_note: str | None = None
+    actions: list[str] = field(default_factory=list)
+    details_blocks: list[dict[str, str]] = field(default_factory=list)
+
     # ---- Output ----
     output_filename: str = "index.html"
 
@@ -595,10 +600,6 @@ def render_html(
     lines.append('<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">')
     lines.append('<meta http-equiv="Pragma" content="no-cache">')
     lines.append('<meta http-equiv="Expires" content="0">')
-    # ---- Favicon from H1 emoji ----
-    favicon_uri = _emoji_to_favicon(config.h1_emoji)
-    lines.append(_favicon_links(favicon_uri))
-
     lines.append(f"<title>{_esc(config.page_title)}</title>")
     lines.append("<style>")
     lines.append(HTML_CSS)
@@ -726,6 +727,32 @@ def render_html(
             lines.append(f'<p><strong>Star rating breakdown:</strong> {_esc(info.get("star_breakdown"))}</p>')
             lines.append(f'<p><strong>Recent review:</strong> {_esc(info.get("recent_review"))}</p>')
         lines.append("</details>")
+
+    # ---- Client background & recommended actions ----
+    if config.background_note or config.actions:
+        lines.append('<h2 id="background">Background</h2>')
+        lines.append(f'<p><strong>Background:</strong> {_esc(config.background_note)}</p>')
+        if config.actions:
+            lines.append('<h2 id="recommended-actions">Recommended actions</h2>')
+            lines.append("<ul>")
+            for action in config.actions:
+                lines.append(f"<li>{_esc(action)}</li>")
+            lines.append("</ul>")
+        lines.append("")
+
+    # ---- Expandable details blocks (e.g. act-specific explainers) ----
+    if config.details_blocks:
+        lines.append("")
+        for block in config.details_blocks:
+            lines.append('<details>')
+            lines.append(f'<summary>{_esc(block.get("summary", ""))}</summary>')
+            content = block.get("content", "")
+            if content.startswith("<"):
+                lines.append(content)
+            else:
+                lines.append(f"<p>{_esc(content)}</p>")
+            lines.append("</details>")
+            lines.append("")
 
     # ---- Footer ----
     lines.append("")
