@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" fill="#1a3c5a" rx="20.48"/><text x="50%" y="50%" font-size="70.4" text-anchor="middle" dominant-baseline="central">🌿</text></svg>"><link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" fill="#1a3c5a" rx="20.48"/><text x="50%" y="50%" font-size="70.4" text-anchor="middle" dominant-baseline="central">🌿</text></svg>"><link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" fill="#1a3c5a" rx="20.48"/><text x="50%" y="50%" font-size="70.4" text-anchor="middle" dominant-baseline="central">🌿</text></svg>">
 <title>Herbal Zen (Fulham) — OSINT Profile</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iIzFhM2M1YSIgcng9IjIwLjQ4Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iNzAuNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPvCfjL88L3RleHQ+PC9zdmc+">
 <style>
 
 body {
@@ -112,12 +112,17 @@ a:hover {
     text-decoration: underline;
 }
 a[target="_blank"]::after {
-    content: "↪";
-    font-size: 0.6em;
-    color: #888;
-    margin-left: 0.1em;
+    content: "";
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    margin-left: 0.15em;
     position: relative;
-    top: -1px;
+    top: 0.05em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1h4v4h1V0H0v1h4z' fill='%23666'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.7;
 }
 .table-wrap {
     overflow-x: auto;
@@ -208,17 +213,64 @@ footer.seedai-footer {
     box-shadow: none;
 }
 
+/* Legal term link with hover panel */
+.legal-term {
+    position: relative;
+    cursor: help;
+    border-bottom: 1px dotted #666;
+    text-decoration: none;
+    color: inherit;
+}
+.legal-term:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: 110%;
+    left: 0;
+    transform: none;
+    background: #1a3c5a;
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 6px;
+    white-space: normal;
+    max-width: 720px;
+    font-size: 0.9em;
+    line-height: 1.55;
+    text-align: left;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    pointer-events: none;
+}
+.legal-term:hover::before {
+    content: "";
+    position: absolute;
+    bottom: 118%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #1a3c5a;
+    z-index: 101;
+}
+.case-detail-link {
+    color: #0066cc;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+.case-detail-link:hover {
+    text-decoration: none;
+}
+
 </style>
 </head>
 <body>
 <div class="top-panel">
-    <div class="timestamp-panel">08 Dec 2026 10:50 GMT</div>
+    <div class="timestamp-panel">16 Dec 2026 14:08 GMT</div>
 </div>
 <h1>🌿 Herbal Zen — Profile</h1>
 <p><strong>Source:</strong> live Places API</p>
 <p><strong>Live API:</strong> True</p>
 
-<h2 id="google-maps-business-details">📍 Google Maps Business Details</h2>
+<h2 id="google-maps-business-details">📍 Google Maps only</h2>
 <p><strong>Name:</strong> Herbal zen Acupuncture Chinese Massage</p>
 <p><strong>Also known as:</strong> Herbal Zen Acupuncture Chinese Massage, Herbal Zen Acupuncture Chinese Massage TCM Clinic, Herbal zen Fulham (Dr China)</p>
 <p><strong>Address:</strong> 415 North End Rd, London SW6 1NS, UK</p>
