@@ -197,8 +197,8 @@ CONFIG = ProfileConfig(
     footer_icon="🌱",
     footer_brand="seedAI",
     output_filename="index.html",
-    css_url="global.css",
-    js_url="global.js",
+    css_url="https://seedaiuk.github.io/redress/global.css",
+    js_url="https://seedaiuk.github.io/redress/global.js",
 )
 
 
